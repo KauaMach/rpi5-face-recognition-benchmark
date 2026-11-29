@@ -25,7 +25,7 @@ ap.add_argument("--p-ociosa", type=float, default=2.699, help="W, F1-T6 (estimad
 ap.add_argument("--borda", type=float, default=5.0)
 a = ap.parse_args()
 sm = pd.concat([pd.read_csv(p) for p in sorted(a.dir.glob("sysmon_*.csv"))])
-sm["t"] = pd.to_datetime(sm["timestamp_utc"]).astype("int64") / 1e9
+sm["t"] = (pd.to_datetime(sm["timestamp_utc"], utc=True) - pd.Timestamp("1970-01-01", tz="UTC")).dt.total_seconds()  # independe da unidade interna do pandas
 sm = sm.sort_values("t")
 with gzip.open(a.dir / "brutos.csv.gz", "rt") as f:
     b = pd.read_csv(f, low_memory=False)

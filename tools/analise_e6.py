@@ -20,7 +20,7 @@ d = Path(sys.argv[1])
 ex = pd.read_csv(d / "execucoes.csv")
 part = pd.read_csv(d / "partidas.csv", header=None, names=["run_id", "inicio", "temp_partida_c", "espera_s", "partida"]) if (d / "partidas.csv").exists() else None
 sm = pd.concat([pd.read_csv(p) for p in sorted(d.glob("sysmon_*.csv"))])
-sm["t"] = pd.to_datetime(sm["timestamp_utc"]).astype("int64") / 1e9
+sm["t"] = (pd.to_datetime(sm["timestamp_utc"], utc=True) - pd.Timestamp("1970-01-01", tz="UTC")).dt.total_seconds()  # independe da unidade interna do pandas
 res, jan = [], []
 for arq in sorted((d / "brutos").glob("*.csv.gz")):
     run = arq.name[:-7]

@@ -37,7 +37,7 @@ def por_execucao(d: Path, p_ociosa: float, borda: float = 5.0) -> pd.DataFrame:
     validas = set(ex.loc[ex["valida"].astype(str) == "True", "run_id"])
     sm = pd.concat([pd.read_csv(p) for p in sorted(d.glob("sysmon_*.csv"))]) if list(d.glob("sysmon_*.csv")) else None
     if sm is not None:
-        sm["t"] = pd.to_datetime(sm["timestamp_utc"]).astype("int64") / 1e9
+        sm["t"] = (pd.to_datetime(sm["timestamp_utc"], utc=True) - pd.Timestamp("1970-01-01", tz="UTC")).dt.total_seconds()  # independe da unidade interna do pandas
         sm = sm.sort_values("t")
     linhas = []
     for arq in sorted((d / "brutos").glob("*.csv.gz")):
@@ -47,7 +47,7 @@ def por_execucao(d: Path, p_ociosa: float, borda: float = 5.0) -> pd.DataFrame:
         with gzip.open(arq, "rt") as f:
             b = pd.read_csv(f, low_memory=False)
         man = json.loads((d / "manifest" / f"{run}.json").read_text())
-        o, cfg = man["observacoes"], man["config"]["config"]
+        o, cfg = man["observacoes"], man["configuracao"]["config"]
         q = b[b["etapa"] == "quadro"]
         lat = q["ns"].to_numpy() / 1e6
         n_q = len(q)
