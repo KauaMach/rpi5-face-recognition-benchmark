@@ -2,7 +2,7 @@
 
 Código dos experimentos do TCC II *Pipeline de Reconhecimento Facial Otimizado para o Raspberry Pi 5: Avaliação de Desempenho, Acurácia e Energia* (Ciência da Computação, UFPI).
 
-> **Rascunho (F0-T3, 28/11/2026).** O pipeline ainda não foi implementado nem medido. Este README é completado no F10-T5.
+> **Estado em 29/11/2026:** pipeline implementado e medido no Raspberry Pi 5, com resultados **preliminares** (protocolo curto: 10 execuções no E1 e 5 por nível no vídeo). Energia sempre **estimada pelo PMIC**. Ambiente de 35 °C.
 
 ## Objetivo
 
@@ -36,33 +36,34 @@ Python 3.13 nas duas máquinas. As dependências ficam travadas em `requirements
 | `analise/` | Scripts que geram todas as tabelas e figuras a partir dos CSV |
 | `docs/` | `PROGRESSO.md`, `DECISOES.md`, `AMBIENTE.md`, `PROTOCOLO.md` e `LIMITACOES.md` |
 
-## Experimentos planejados
+## Experimentos e resultados (preliminares)
 
-| ID | O que mede | Hipótese |
-| --- | --- | --- |
-| E1 | Latência por etapa e memória: modelo × motor (ONNX Runtime, NCNN) × precisão (FP32, INT8) × *threads* | H1, H2 |
-| E2 | Acurácia no LFW por configuração do extrator; concordância dos detectores | Portão, H2 |
-| E3 | FNIR a FPIR de 1% e 0,1% × tamanho da galeria (CelebA) | H2 |
-| E4 | Pipeline de ponta a ponta no ChokePoint: tempo por etapa, FPS e energia estimada | Linha de base |
-| E5 | Ablação nenhuma → O1 → O1+O2 → O1+O2+O3 e teste do filtro por gênero (até 10⁶ vetores) | H3, H5 |
-| E6 | 30 min contínuos com e sem refrigeração ativa | H7 |
+| ID | O que mede | Saída | Resultado principal |
+| --- | --- | --- | --- |
+| E1 | Latência por modelo × motor (ONNX Runtime, NCNN) × precisão (FP32, INT8) × threads | `resultados/E1_20261129`, `analise/tabelas/tab3_e1.csv` | INT8 nem sempre acelera (MBF ORT: 16,7 → 24,1 ms); SCRFD-500M INT8 no NCNN: 42,1 ms |
+| E2 | LFW 1:1 e detecção (CelebA, ChokePoint) | `resultados/E2_LFW_20261129`, `E2det_*.csv` | MBF e EdgeFace-XS FP32: 99,30% (5.885 pares) |
+| E3 | FNIR a FPIR de 1% e 0,1% × N (CelebA, conjunto aberto), por grupo | `resultados/E3pi_20261129` | MBF FP32, N = 1.000, k = 1: 0,126; mulheres 0,160 × homens 0,076 |
+| E4 / E4i | Pipeline completo sem otimizações (vídeo do ChokePoint / imagens) | `resultados/E4_*`, `E4i_*`, `analise_video_20261129` | Referência 12,2 FPS e 52,3 J/pessoa (vídeo) |
+| E5 | Ablação nenhuma → O1 → O1+O2 → O1+O2+O3 | `resultados/E5_*`, `analise_video_20261129` | 14,3 → 53,6 FPS e 35,6 → 8,7 J/pessoa (MBF) |
+| H5 | Filtro por gênero (custo da busca e N\*) | `resultados/H5_*` | N\* = 19,7 mil / 12,0 mil / 9,0 mil (classificador com 1/2/4 threads) |
+| E6 | 30 min contínuos com a ventoinha (estabilidade; H7 não testada, D39) | `resultados/E6_*` | ver `docs/PROGRESSO.md` |
 
-## Como reproduzir (rascunho)
+Vereditos e recomendação: `docs/HIPOTESES.md`. Limitações: `docs/LIMITACOES.md`. Decisões: `docs/DECISOES.md`.
 
-1. Notebook:
-   ```bash
-   uv venv --python 3.13 --seed .venv
-   .venv/bin/pip install --no-deps -r requirements-dev.txt
-   .venv/bin/pip install -e .
-   .venv/bin/pytest -q tests/unit
-   ```
-   O `--no-deps` instala exatamente o lock. Sem ele, o `pip` traria o `opencv-python` declarado pelo `insightface`, que conflita com o `opencv-python-headless` (ver `overrides-dev.txt`). Para regenerar os locks: `tools/gerar_locks.sh`.
-2. Copiar `configs/caminhos.exemplo.yaml` para `configs/caminhos.yaml` e ajustar os caminhos.
-3. Raspberry Pi 5: `tools/sync_pi.sh` envia o código (exige árvore Git limpa e grava o commit em `GIT_COMMIT`); no Pi, instalar `requirements-pi.txt` e o pacote num venv em `~/tcc/.venv`.
+**Configuração recomendada (regra do protocolo):** SCRFD-500M INT8 no NCNN (480×384) + MBF FP32 no ONNX Runtime, rastreamento com extração a cada 15 quadros e detecção/extração em processos separados (3:1 núcleos).
+
+## Como reproduzir
+
+Passo a passo completo em `REPRODUCAO.md`: ambiente travado, dados com SHA-256, modelos, filas de medição no Pi, análise e um teste mínimo de reprodução. Em resumo:
+
+```bash
+uv venv --python 3.13 --seed .venv && .venv/bin/pip install --no-deps -r requirements-dev.txt && .venv/bin/pip install --no-deps -e .
+.venv/bin/pytest -q tests/unit
+```
 
 ## Dados, modelos e licenças
 
 - Imagens, recortes, embeddings e modelos ficam fora do Git (`~/tcc-dados` e `~/tcc-modelos`), com o SHA-256 registrado. Nenhuma imagem de pessoa entra neste repositório.
 - Bases: CelebA, LFW e ChokePoint, cada uma com seus termos de uso.
-- Modelos: as licenças de cada modelo são conferidas no F3-T1 e registradas em `configs/modelos.yaml`.
+- Modelos: YuNet (OpenCV Zoo), SCRFD-500M e MBF (InsightFace `buffalo_sc`), EdgeFace-XS (repositório oficial) e `genderage` (InsightFace `buffalo_s`); origens e licenças em `configs/modelos.yaml`.
 - Código: licença MIT (`LICENSE`). Ela não muda as licenças dos modelos nem das bases.
