@@ -56,3 +56,6 @@ dados/
 *.key
 id_rsa*
 id_ed25519*
+
+# SSH do Pi para os scripts (cópia local de configs/ssh_pi5.exemplo.conf)
+configs/ssh_pi5.conf
