@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """I5: INT8 × FP32 no mesmo motor (plano, §6.2; F4-T2, F4-T3, F4-T4). Rodar no Pi (kernels INT8 do ARM).
 
-Uso: python tools/i5_int8.py [--threads 4] [--json resultados/I5_<data>.json]
+Uso: python tools/i5_int8.py [--threads 4] [--base celeba|lfw] [--int8 ~/tcc-modelos/int8] [--json resultados/I5_<data>.json]
+--base celeba (D31): 500 recortes de referência e 200 imagens alinhadas do CelebA fora da calibração;
+--base lfw: os itens usados na 1ª rodada (D25). --int8 aponta para outra pasta de INT8 (ex.: os arquivados do LFW).
 Extratores: cosseno em 500 recortes (alerta se a média < 0,98; não reprova). Detectores: concordância das detecções
 (rostos casados com IoU ≥ 0,9 e mesmo número de rostos) em 200 imagens. ONNX Runtime: o perfil (enable_profiling)
 precisa mostrar operadores inteiros (QLinear*, *Integer, QGemm), senão reprova. NCNN: camadas int8 no .param (RC2).
@@ -23,13 +25,25 @@ from frpi.motores import RedeNCNN, RedeORT
 ap = argparse.ArgumentParser()
 ap.add_argument("--threads", type=int, default=4)
 ap.add_argument("--json")
+ap.add_argument("--base", choices=["celeba", "lfw"], default="celeba")
+ap.add_argument("--int8", type=Path, help="pasta dos INT8 (padrão: <modelos>/int8)")
 a = ap.parse_args()
 C, M = caminhos(), modelos()
 B = C["modelos"]
-rec = sorted((C["dados"] / "recortes" / "lfw").rglob("*.png"))
-recortes = [cv2.imread(str(p)) for p in rec[::max(1, len(rec) // 500)][:500]]
-imgs = [cv2.imread(str(p)) for p in sorted((C["dados"] / "lfw_sk" / "lfw_home" / "lfw").glob("*/*.jpg"))[::66][:200]]
-res = {"extratores": [], "detectores": [], "perfil_ort": {}, "ncnn_int8": {}}
+I8 = a.int8.expanduser() if a.int8 else B / "int8"
+if a.base == "lfw":
+    rec = sorted((C["dados"] / "recortes" / "lfw").rglob("*.png"))
+    recortes = [cv2.imread(str(p)) for p in rec[::max(1, len(rec) // 500)][:500]]
+    imgs = [cv2.imread(str(p)) for p in sorted((C["dados"] / "lfw_sk" / "lfw_home" / "lfw").glob("*/*.jpg"))[::66][:200]]
+else:
+    import csv, gzip
+    from frpi.config import RAIZ_REPO
+    calib = set(json.loads((RAIZ_REPO / "configs" / "splits" / "calib.json").read_text())["arquivos"])
+    ok = [r["arquivo"] for r in csv.DictReader(gzip.open(RAIZ_REPO / "configs" / "dados" / "recortes_celeba.csv.gz", "rt", encoding="utf-8"))
+          if r["detectado"] == "1" and r["arquivo"] not in calib]
+    recortes = [cv2.imread(str(C["dados"] / "recortes" / "celeba" / Path(f).with_suffix(".png"))) for f in ok[::max(1, len(ok) // 500)][:500]]
+    imgs = [cv2.imread(str(C["dados"] / "celeba" / "img_align_celeba" / f)) for f in ok[7::max(1, len(ok) // 200)][:200]]
+res = {"base": a.base, "int8": str(I8), "extratores": [], "detectores": [], "perfil_ort": {}, "ncnn_int8": {}}
 
 
 def ops_inteiros(caminho):
@@ -66,9 +80,9 @@ for mod in ("mbf", "edgeface_xs"):
     xs = [preparar(r, e["cor"], e["media"], e["escala"]) for r in recortes]
     fp32 = RedeORT(str(B / M[mod]["arquivo"]), a.threads)
     ref = [fp32.rodar(x)[0].ravel() for x in xs]
-    variantes = [("ort", s, RedeORT(str(B / "int8" / f"{mod}_int8_{s}.onnx"), a.threads)) for s in ("u8", "s8")]
+    variantes = [("ort", s, RedeORT(str(I8 / f"{mod}_int8_{s}.onnx"), a.threads)) for s in ("u8", "s8")]
     if mod == "mbf":
-        variantes.append(("ncnn", "int8", RedeNCNN(str(B / "int8" / "mbf_int8.param"), str(B / "int8" / "mbf_int8.bin"), a.threads, int8=True)))
+        variantes.append(("ncnn", "int8", RedeNCNN(str(I8 / "mbf_int8.param"), str(I8 / "mbf_int8.bin"), a.threads, int8=True)))
         nc32 = RedeNCNN(str(B / "ncnn" / "mbf.param"), str(B / "ncnn" / "mbf.bin"), a.threads)
         ref_nc = [nc32.rodar(x)[0].ravel() for x in xs]
     for motor, var, rede in variantes:
@@ -80,19 +94,19 @@ for mod in ("mbf", "edgeface_xs"):
 for mod, cls in (("yunet", YuNetRede), ("scrfd500m", SCRFDRede)):
     ref = cls(RedeORT(str(B / M[mod]["arquivo"]), a.threads))
     for s in ("u8", "s8"):
-        r = {"modelo": mod, "motor": "ort", "variante": s, **concordancia(ref, cls(RedeORT(str(B / "int8" / f"{mod}_int8_{s}.onnx"), a.threads)))}
+        r = {"modelo": mod, "motor": "ort", "variante": s, **concordancia(ref, cls(RedeORT(str(I8 / f"{mod}_int8_{s}.onnx"), a.threads)))}
         res["detectores"].append(r); print("I5", r)
     n = 12 if mod == "yunet" else 9
     ref_nc = cls(RedeNCNN(str(B / "ncnn" / f"{mod}.param"), str(B / "ncnn" / f"{mod}.bin"), a.threads, n_saidas=n))
-    q_nc = cls(RedeNCNN(str(B / "int8" / f"{mod}_int8.param"), str(B / "int8" / f"{mod}_int8.bin"), a.threads, int8=True, n_saidas=n))
+    q_nc = cls(RedeNCNN(str(I8 / f"{mod}_int8.param"), str(I8 / f"{mod}_int8.bin"), a.threads, int8=True, n_saidas=n))
     r = {"modelo": mod, "motor": "ncnn", "variante": "int8", **concordancia(ref_nc, q_nc)}
     res["detectores"].append(r); print("I5", r)
 
 reprova = False
-for arq in sorted((B / "int8").glob("*_int8_*.onnx")):
+for arq in sorted(I8.glob("*_int8_*.onnx")):
     ops = ops_inteiros(arq); res["perfil_ort"][arq.name] = ops; reprova |= not ops
     print(f"I5 perfil ORT {arq.name}: {ops or 'NENHUM operador inteiro'}")
-for arq in sorted((B / "int8").glob("*_int8.param")):
+for arq in sorted(I8.glob("*_int8.param")):
     linhas = [l.split()[0] for l in arq.read_text().splitlines()[2:] if l.strip()]
     q = sum(1 for l in arq.read_text().splitlines() if l.split()[:1] and l.split()[0] in ("Convolution", "ConvolutionDepthWise", "InnerProduct") and " 8=2" in l)
     tot = sum(1 for t in linhas if t in ("Convolution", "ConvolutionDepthWise", "InnerProduct"))

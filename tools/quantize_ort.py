@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""INT8 estático no ONNX Runtime (plano, F4-T1 e F4-T2; D1/D25: calibração com 500 imagens do LFW).
+"""INT8 estático no ONNX Runtime (plano, F4-T1 e F4-T2; D1 = a, D31: calibração com 500 imagens do CelebA).
 
 Uso: python tools/quantize_ort.py [--modelos mbf edgeface_xs yunet scrfd500m] [--saida ~/tcc-modelos/int8]
 Para cada modelo: preprocess do ONNX Runtime, depois quantize_static com QDQ, per_channel=True, pesos QInt8,
 calibração MinMax e duas ativações (QUInt8 -> *_int8_u8.onnx; QInt8 -> *_int8_s8.onnx). O piloto escolhe uma (F6).
 A calibração usa o mesmo pré-processamento da inferência: recortes 112×112 para os extratores e as imagens inteiras
-(250×250) redimensionadas para 640×640 (YuNet) ou colocadas no canto do quadrado 640×640 (SCRFD) para os detectores.
+alinhadas (178×218) esticadas para 640×640 (YuNet) ou no canto do quadrado 640×640 (SCRFD) para os detectores.
+Os INT8 calibrados no LFW (D25) ficam em ~/tcc-modelos/int8_lfw_D25 (configs/modelos_int8_lfw_D25.sha256).
 """
 import argparse
 import json
@@ -17,23 +18,18 @@ import cv2
 import numpy as np
 from onnxruntime.quantization import CalibrationDataReader, CalibrationMethod, QuantFormat, QuantType, quantize_static
 
-from frpi.align import alinhar
 from frpi.config import RAIZ_REPO, caminhos, modelos
 from frpi.embed.preproc import preparar
 
 
 def itens_calibracao(C):
-    raiz = C["dados"] / "lfw_sk" / "lfw_home"
-    rec = C["dados"] / "recortes" / "lfw"
-    arquivos = json.loads((RAIZ_REPO / "configs" / "splits" / "calib.json").read_text())["arquivos"]
-    import csv
-    idx = list(csv.DictReader(open(RAIZ_REPO / "configs" / "dados" / "recortes_lfw.csv", encoding="utf-8")))
-    det = {r["arquivo"]: r["detectado"] == "1" for r in idx}
-    pm = np.array([[float(r[f"p{i}{c}"]) for i in range(5) for c in "xy"] for r in idx if r["detectado"] == "1"]).mean(0).reshape(5, 2)
-    for a in arquivos:
-        img = cv2.imread(str(raiz / a))
-        recorte = cv2.imread(str(rec / Path(a).with_suffix(".png"))) if det[a] else alinhar(img, pm)
-        yield img, recorte
+    """Os 500 itens de calib.json (CelebA, D31) preparados por tools/preparar_calib.py: (imagem inteira, recorte)."""
+    s = C["dados"] / "calib_celeba"
+    recs = (s / "calib_recortes.txt").read_text().split()
+    imgs = (s / "calib_imagens.txt").read_text().split()
+    assert len(recs) == len(imgs) == 500, "rode tools/preparar_calib.py antes"
+    for i, r in zip(imgs, recs):
+        yield cv2.imread(i), cv2.imread(r)
 
 
 # D28: no EdgeFace-XS, quantizar Add/Mul/Softmax/LayerNorm destrói a fidelidade (cosseno médio 0,22 no I5);
@@ -70,7 +66,7 @@ def main():
     C, M = caminhos(), modelos()
     a.saida.mkdir(parents=True, exist_ok=True)
     itens = list(itens_calibracao(C))
-    print(f"calibração: {len(itens)} itens (calib.json)")
+    print(f"calibração: {len(itens)} itens (calib.json, CelebA)")
     for mod in a.modelos:
         orig = C["modelos"] / M[mod]["arquivo"]
         pre = a.saida / f"{mod}_pre.onnx"

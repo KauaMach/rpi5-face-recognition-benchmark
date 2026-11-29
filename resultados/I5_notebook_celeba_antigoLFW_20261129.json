@@ -1,0 +1,151 @@
+{
+ "base": "celeba",
+ "int8": "/home/kz/tcc-modelos/int8_lfw_D25",
+ "extratores": [
+  {
+   "modelo": "mbf",
+   "motor": "ort",
+   "variante": "u8",
+   "cos_medio": 0.971245,
+   "cos_min": 0.926502,
+   "alerta": true
+  },
+  {
+   "modelo": "mbf",
+   "motor": "ort",
+   "variante": "s8",
+   "cos_medio": 0.971349,
+   "cos_min": 0.926502,
+   "alerta": true
+  },
+  {
+   "modelo": "mbf",
+   "motor": "ncnn",
+   "variante": "int8",
+   "cos_medio": 0.956314,
+   "cos_min": 0.863394,
+   "alerta": true
+  },
+  {
+   "modelo": "edgeface_xs",
+   "motor": "ort",
+   "variante": "u8",
+   "cos_medio": 0.857139,
+   "cos_min": 0.706913,
+   "alerta": true
+  },
+  {
+   "modelo": "edgeface_xs",
+   "motor": "ort",
+   "variante": "s8",
+   "cos_medio": 0.857471,
+   "cos_min": 0.706913,
+   "alerta": true
+  }
+ ],
+ "detectores": [
+  {
+   "modelo": "yunet",
+   "motor": "ort",
+   "variante": "u8",
+   "imagens_mesmo_numero": 1.0,
+   "rostos_casados_iou09": 0.9747474747474747,
+   "rostos_ref": 198
+  },
+  {
+   "modelo": "yunet",
+   "motor": "ort",
+   "variante": "s8",
+   "imagens_mesmo_numero": 1.0,
+   "rostos_casados_iou09": 0.9747474747474747,
+   "rostos_ref": 198
+  },
+  {
+   "modelo": "yunet",
+   "motor": "ncnn",
+   "variante": "int8",
+   "imagens_mesmo_numero": 1.0,
+   "rostos_casados_iou09": 0.9949494949494949,
+   "rostos_ref": 198
+  },
+  {
+   "modelo": "scrfd500m",
+   "motor": "ort",
+   "variante": "u8",
+   "imagens_mesmo_numero": 1.0,
+   "rostos_casados_iou09": 0.995049504950495,
+   "rostos_ref": 202
+  },
+  {
+   "modelo": "scrfd500m",
+   "motor": "ort",
+   "variante": "s8",
+   "imagens_mesmo_numero": 1.0,
+   "rostos_casados_iou09": 0.995049504950495,
+   "rostos_ref": 202
+  },
+  {
+   "modelo": "scrfd500m",
+   "motor": "ncnn",
+   "variante": "int8",
+   "imagens_mesmo_numero": 1.0,
+   "rostos_casados_iou09": 0.995049504950495,
+   "rostos_ref": 202
+  }
+ ],
+ "perfil_ort": {
+  "edgeface_xs_int8_s8.onnx": [
+   "QGemm",
+   "QLinearConv",
+   "QLinearMatMul"
+  ],
+  "edgeface_xs_int8_u8.onnx": [
+   "QGemm",
+   "QLinearConv",
+   "QLinearMatMul"
+  ],
+  "mbf_int8_s8.onnx": [
+   "QGemm",
+   "QLinearConv"
+  ],
+  "mbf_int8_u8.onnx": [
+   "QGemm",
+   "QLinearAdd",
+   "QLinearConv"
+  ],
+  "scrfd500m_int8_s8.onnx": [
+   "QLinearAdd",
+   "QLinearConv",
+   "QLinearSigmoid"
+  ],
+  "scrfd500m_int8_u8.onnx": [
+   "QLinearAdd",
+   "QLinearConv",
+   "QLinearSigmoid"
+  ],
+  "yunet_int8_s8.onnx": [
+   "QLinearConv",
+   "QLinearSigmoid"
+  ],
+  "yunet_int8_u8.onnx": [
+   "QLinearAdd",
+   "QLinearConv",
+   "QLinearSigmoid"
+  ]
+ },
+ "ncnn_int8": {
+  "mbf_int8.param": {
+   "camadas_int8": 34,
+   "camadas_conv_fc": 50
+  },
+  "scrfd500m_int8.param": {
+   "camadas_int8": 16,
+   "camadas_conv_fc": 60
+  },
+  "yunet_int8.param": {
+   "camadas_int8": 6,
+   "camadas_conv_fc": 53
+  }
+ },
+ "reprova": false
+}

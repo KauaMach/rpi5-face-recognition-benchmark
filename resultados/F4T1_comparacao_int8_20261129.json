@@ -1,0 +1,74 @@
+{
+ "edgeface_xs_int8_s8.onnx": {
+  "mesmos_operadores": true,
+  "n_nos": 1138,
+  "mesmos_inicializadores": true,
+  "inicializadores_com_valor_diferente": 569,
+  "n_inicializadores": 1201
+ },
+ "edgeface_xs_int8_u8.onnx": {
+  "mesmos_operadores": true,
+  "n_nos": 1138,
+  "mesmos_inicializadores": true,
+  "inicializadores_com_valor_diferente": 569,
+  "n_inicializadores": 1201
+ },
+ "mbf_int8_s8.onnx": {
+  "mesmos_operadores": true,
+  "n_nos": 396,
+  "mesmos_inicializadores": true,
+  "inicializadores_com_valor_diferente": 283,
+  "n_inicializadores": 538
+ },
+ "mbf_int8_u8.onnx": {
+  "mesmos_operadores": true,
+  "n_nos": 396,
+  "mesmos_inicializadores": true,
+  "inicializadores_com_valor_diferente": 283,
+  "n_inicializadores": 538
+ },
+ "scrfd500m_int8_s8.onnx": {
+  "mesmos_operadores": true,
+  "n_nos": 403,
+  "mesmos_inicializadores": true,
+  "inicializadores_com_valor_diferente": 204,
+  "n_inicializadores": 504
+ },
+ "scrfd500m_int8_u8.onnx": {
+  "mesmos_operadores": true,
+  "n_nos": 403,
+  "mesmos_inicializadores": true,
+  "inicializadores_com_valor_diferente": 204,
+  "n_inicializadores": 504
+ },
+ "yunet_int8_s8.onnx": {
+  "mesmos_operadores": true,
+  "n_nos": 381,
+  "mesmos_inicializadores": true,
+  "inicializadores_com_valor_diferente": 199,
+  "n_inicializadores": 447
+ },
+ "yunet_int8_u8.onnx": {
+  "mesmos_operadores": true,
+  "n_nos": 381,
+  "mesmos_inicializadores": true,
+  "inicializadores_com_valor_diferente": 199,
+  "n_inicializadores": 447
+ },
+ "mbf_int8.param": {
+  "param_identico": true,
+  "bin_mesmo_tamanho": true,
+  "bin_identico": false
+ },
+ "scrfd500m_int8.param": {
+  "param_identico": true,
+  "bin_mesmo_tamanho": true,
+  "bin_identico": false
+ },
+ "yunet_int8.param": {
+  "param_identico": true,
+  "bin_mesmo_tamanho": true,
+  "bin_identico": false
+ },
+ "estrutura_identica": true
+}
