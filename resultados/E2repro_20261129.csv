@@ -1,0 +1,2 @@
+exp_id,extrator,motor,precisao,threads,maquina,acuracia_media,acuracia_desvio,n_pares,pares_com_recorte_alternativo,imagens_sem_deteccao,imagens,duracao_s,emb_sha256,git_commit,data_utc
+E2repro,mbf,ort,fp32,4,pi,0.992667,0.004422,6000,115,70,7701,136.7,4e45194faac75c772e5f1e0a032de48255086f36198e40278d32e20d3040120b,d0381358f0e18342235d3d1b3ba46e1967b49a05,2026-11-29T22:22:28+00:00
