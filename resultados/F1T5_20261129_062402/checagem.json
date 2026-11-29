@@ -1,0 +1,46 @@
+{
+  "modo": "t5",
+  "dir": "resultados/F1T5_20261129_062402",
+  "criterios": [
+    {
+      "criterio": "nenhum bit atual de throttling (bits 0–3) nas amostras",
+      "ok": true,
+      "valor": "0x0"
+    },
+    {
+      "criterio": "nenhum bit novo de 'ocorreu' (bits 16–19)",
+      "ok": true,
+      "valor": {
+        "antes": "0x0",
+        "depois": "0x0"
+      }
+    },
+    {
+      "criterio": "temperatura máxima registrada (°C)",
+      "ok": true,
+      "valor": 74.35
+    },
+    {
+      "criterio": "ventoinha com RPM > 0 acima de 50 °C",
+      "ok": true,
+      "valor": {
+        "amostras_acima_de_50C": 603,
+        "rpm_min_acima_de_50C": 4131.0
+      }
+    },
+    {
+      "criterio": "EXT5V registrado (antes e depois)",
+      "ok": true,
+      "valor": {
+        "antes": " EXT5V_V volt(24)=5.14024000V",
+        "depois": " EXT5V_V volt(24)=5.15498000V"
+      }
+    },
+    {
+      "criterio": "sem subtensão",
+      "ok": true,
+      "valor": false
+    }
+  ],
+  "ok": true
+}

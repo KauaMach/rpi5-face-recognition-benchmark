@@ -1,0 +1,10 @@
+inicio_utc=2026-11-29T09:24:02.840Z
+throttled_antes=throttled=0x0
+temp_antes=temp=59.8'C
+ext5v_antes= EXT5V_V volt(24)=5.14024000V
+governador=performance
+git_commit=ef00607750aea24c5c988bcaac7afbc71b2d8042
+fim_utc=2026-11-29T09:34:06.905Z
+throttled_depois=throttled=0x0
+temp_depois=temp=67.5'C
+ext5v_depois= EXT5V_V volt(24)=5.15498000V
