@@ -1,0 +1,5 @@
+rotulo,config,entrada,K,tau,trilhas,trilhas_sem_gt,trilhas_conhecidas,trilhas_desconhecidas,fnir_trilha,fnir_ic95_lo,fnir_ic95_hi,fpir_trilha,fpir_ic95_lo,fpir_ic95_hi,git_commit
+ref_K1,scrfd500m ort fp32 mbf ort fp32,640x480,1,0.381786,81,4,38,39,0.0,0.0,0.0,0.0,0.0,0.0,1127acbcc31c0221dddd7783a43c866e23c01ea5
+ref_K5,scrfd500m ort fp32 mbf ort fp32,640x480,5,0.381786,81,4,38,39,0.0,0.0,0.0,0.0,0.0,0.0,1127acbcc31c0221dddd7783a43c866e23c01ea5
+ref_K10,scrfd500m ort fp32 mbf ort fp32,640x480,10,0.381786,81,4,38,39,0.0,0.0,0.0,0.0,0.0,0.0,1127acbcc31c0221dddd7783a43c866e23c01ea5
+ref_K15,scrfd500m ort fp32 mbf ort fp32,640x480,15,0.381786,81,4,38,39,0.0,0.0,0.0,0.0,0.0,0.0,1127acbcc31c0221dddd7783a43c866e23c01ea5

@@ -1,0 +1,7 @@
+config,n,cos_medio,cos_min,criterio,ok
+edgeface_xs_ort_fp32,1000,1.0,0.9999999,"I6: mín ≥ 0,9999",True
+edgeface_xs_ort_int8,1000,0.9725032,0.7321075,"D34: média ≥ 0,999",False
+mbf_ncnn_fp32,1000,1.0,0.9999999,"D34: média ≥ 0,999",True
+mbf_ncnn_int8,1000,0.9981058,0.9955663,"D34: média ≥ 0,999",False
+mbf_ort_fp32,1000,1.0,0.9999998,"I6: mín ≥ 0,9999",True
+mbf_ort_int8,1000,0.9999982,0.9981734,"D34: média ≥ 0,999",True

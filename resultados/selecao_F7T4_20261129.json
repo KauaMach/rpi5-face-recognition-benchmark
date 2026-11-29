@@ -1,0 +1,245 @@
+{
+ "regras": "- extratores (F7-T4): para cada extrator, a configuração FP32 de menor p50 no E1 (4 threads) e a INT8 de menor p50 cuja\n  perda de TPIR a FPIR de 1% (N = 10³, k = 1, média dos 5 sorteios) contra o FP32 do mesmo motor seja ≤ 1 p.p. (H2);\n- detector (D3, regra a): entre YuNet (com o FaceDetectorYN) e SCRFD-500M, a variante de menor p50 no E1 (640×640,\n  4 threads) cuja taxa de detecção no ChokePoint (E2det, 640×640) fique a até 2 p.p. da melhor;\n- τ de cada configuração: E3, N = 10³, FPIR de 1%, k = 5 (a galeria do vídeo usa k = 5), média dos 5 sorteios;\n- referência pública (D22): SCRFD-500M ORT FP32 + MBF ORT FP32, sempre no E4, fora da seleção;\n- O1 (F8-T3): a menor entrada do detector escolhido com taxa de detecção no ChokePoint a até 2 p.p. da de 640×480\n  (E2det, parte o1; no SCRFD-500M do NCNN, formas estáticas 640×640, 480×384, 320×256 e 160×128, D36); se o detector\n  escolhido não tiver a varredura do O1, vale a do SCRFD-500M ORT da mesma precisão;\n- O2 (F8-T3): o maior K ∈ {5, 10, 15} com FNIR por trilha dentro do IC95% da linha de base (K = 1), na referência.",
+ "extratores": [
+  {
+   "extrator": "mbf",
+   "motor": "ort",
+   "precisao": "fp32",
+   "p50_ms": 16.7061075,
+   "tpir_fpir1_n1000_k1": 0.874082,
+   "perda_pp_vs_fp32_mesmo_motor": 0.0,
+   "tau_n1000_k5": 0.381786
+  },
+  {
+   "extrator": "mbf",
+   "motor": "ort",
+   "precisao": "int8",
+   "p50_ms": 24.061210250000002,
+   "tpir_fpir1_n1000_k1": 0.846814,
+   "perda_pp_vs_fp32_mesmo_motor": 2.727,
+   "tau_n1000_k5": 0.385794
+  },
+  {
+   "extrator": "mbf",
+   "motor": "ncnn",
+   "precisao": "fp32",
+   "p50_ms": 17.83448775,
+   "tpir_fpir1_n1000_k1": 0.874082,
+   "perda_pp_vs_fp32_mesmo_motor": 0.0,
+   "tau_n1000_k5": 0.381786
+  },
+  {
+   "extrator": "mbf",
+   "motor": "ncnn",
+   "precisao": "int8",
+   "p50_ms": 15.53867275,
+   "tpir_fpir1_n1000_k1": 0.826704,
+   "perda_pp_vs_fp32_mesmo_motor": 4.738,
+   "tau_n1000_k5": 0.400324
+  },
+  {
+   "extrator": "edgeface_xs",
+   "motor": "ort",
+   "precisao": "fp32",
+   "p50_ms": 7.8255985,
+   "tpir_fpir1_n1000_k1": 0.849741,
+   "perda_pp_vs_fp32_mesmo_motor": 0.0,
+   "tau_n1000_k5": 0.483786
+  },
+  {
+   "extrator": "edgeface_xs",
+   "motor": "ort",
+   "precisao": "int8",
+   "p50_ms": 8.74319925,
+   "tpir_fpir1_n1000_k1": 0.591666,
+   "perda_pp_vs_fp32_mesmo_motor": 25.807,
+   "tau_n1000_k5": 0.489957
+  }
+ ],
+ "extratores_selecionados": [
+  "mbf ort fp32",
+  "edgeface_xs ort fp32"
+ ],
+ "detectores": [
+  {
+   "detector": "facedetectoryn",
+   "motor": "ocv",
+   "precisao": "fp32",
+   "taxa_deteccao": 0.71,
+   "p50_ms": 37.3656185,
+   "elegivel": false
+  },
+  {
+   "detector": "yunet",
+   "motor": "ort",
+   "precisao": "fp32",
+   "taxa_deteccao": 0.71,
+   "p50_ms": 40.37369975,
+   "elegivel": false
+  },
+  {
+   "detector": "yunet",
+   "motor": "ort",
+   "precisao": "int8",
+   "taxa_deteccao": 0.6,
+   "p50_ms": 26.317783499999997,
+   "elegivel": false
+  },
+  {
+   "detector": "yunet",
+   "motor": "ncnn",
+   "precisao": "fp32",
+   "taxa_deteccao": 0.71,
+   "p50_ms": 56.4618225,
+   "elegivel": false
+  },
+  {
+   "detector": "yunet",
+   "motor": "ncnn",
+   "precisao": "int8",
+   "taxa_deteccao": 0.664,
+   "p50_ms": 47.6505835,
+   "elegivel": false
+  },
+  {
+   "detector": "scrfd500m",
+   "motor": "ort",
+   "precisao": "fp32",
+   "taxa_deteccao": 0.989,
+   "p50_ms": 52.292313,
+   "elegivel": true
+  },
+  {
+   "detector": "scrfd500m",
+   "motor": "ort",
+   "precisao": "int8",
+   "taxa_deteccao": 0.942,
+   "p50_ms": 35.6713225,
+   "elegivel": false
+  },
+  {
+   "detector": "scrfd500m",
+   "motor": "ncnn",
+   "precisao": "fp32",
+   "taxa_deteccao": 0.989,
+   "p50_ms": 83.36134225,
+   "elegivel": true
+  },
+  {
+   "detector": "scrfd500m",
+   "motor": "ncnn",
+   "precisao": "int8",
+   "taxa_deteccao": 0.987,
+   "p50_ms": 42.085173499999996,
+   "elegivel": true
+  }
+ ],
+ "detector": {
+  "detector": "scrfd500m",
+  "motor": "ncnn",
+  "precisao": "int8"
+ },
+ "e4": [
+  {
+   "rotulo": "referencia",
+   "detector": "scrfd500m",
+   "motor_det": "ort",
+   "prec_det": "fp32",
+   "extrator": "mbf",
+   "motor_ext": "ort",
+   "prec_ext": "fp32",
+   "tau": 0.381786
+  },
+  {
+   "rotulo": "F7-T4",
+   "detector": "scrfd500m",
+   "motor_det": "ncnn",
+   "prec_det": "int8",
+   "extrator": "mbf",
+   "motor_ext": "ort",
+   "prec_ext": "fp32",
+   "tau": 0.381786
+  },
+  {
+   "rotulo": "F7-T4",
+   "detector": "scrfd500m",
+   "motor_det": "ncnn",
+   "prec_det": "int8",
+   "extrator": "edgeface_xs",
+   "motor_ext": "ort",
+   "prec_ext": "fp32",
+   "tau": 0.483786
+  }
+ ],
+ "o1_varredura": [
+  {
+   "detector": "scrfd500m",
+   "motor": "ncnn",
+   "precisao": "int8",
+   "entrada": "640x640",
+   "taxa_deteccao": 0.987
+  },
+  {
+   "detector": "scrfd500m",
+   "motor": "ncnn",
+   "precisao": "int8",
+   "entrada": "480x384",
+   "taxa_deteccao": 0.983
+  },
+  {
+   "detector": "scrfd500m",
+   "motor": "ncnn",
+   "precisao": "int8",
+   "entrada": "320x256",
+   "taxa_deteccao": 0.958
+  },
+  {
+   "detector": "scrfd500m",
+   "motor": "ncnn",
+   "precisao": "int8",
+   "entrada": "160x128",
+   "taxa_deteccao": 0.61
+  }
+ ],
+ "o1_regra_cheia": 0.987,
+ "o1_entrada": "480x384",
+ "o2_varredura": [
+  {
+   "K": 1,
+   "fnir_trilha": 0.0,
+   "fnir_ic95_lo": 0.0,
+   "fnir_ic95_hi": 0.0,
+   "fpir_trilha": 0.0,
+   "trilhas_conhecidas": 38,
+   "trilhas_desconhecidas": 39
+  },
+  {
+   "K": 5,
+   "fnir_trilha": 0.0,
+   "fnir_ic95_lo": 0.0,
+   "fnir_ic95_hi": 0.0,
+   "fpir_trilha": 0.0,
+   "trilhas_conhecidas": 38,
+   "trilhas_desconhecidas": 39
+  },
+  {
+   "K": 10,
+   "fnir_trilha": 0.0,
+   "fnir_ic95_lo": 0.0,
+   "fnir_ic95_hi": 0.0,
+   "fpir_trilha": 0.0,
+   "trilhas_conhecidas": 38,
+   "trilhas_desconhecidas": 39
+  },
+  {
+   "K": 15,
+   "fnir_trilha": 0.0,
+   "fnir_ic95_lo": 0.0,
+   "fnir_ic95_hi": 0.0,
+   "fpir_trilha": 0.0,
+   "trilhas_conhecidas": 38,
+   "trilhas_desconhecidas": 39
+  }
+ ],
+ "o2_K": 15
+}
