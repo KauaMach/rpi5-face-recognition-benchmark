@@ -1,0 +1,12 @@
+stress-ng: info:  [4040] setting to a 30 secs run per stressor
+stress-ng: info:  [4040] dispatching hogs: 4 cpu
+stress-ng: info:  [4040] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [4040] note: boost is disabled and this may impact top performance; setting /sys/devices/system/cpu/cpufreq/boost to 1 may improve performance.
+stress-ng: metrc: [4040] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [4040]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [4040] cpu               27244     30.00    119.89      0.00       908.03         227.24
+stress-ng: info:  [4040] skipped: 0
+stress-ng: info:  [4040] passed: 4: cpu (4)
+stress-ng: info:  [4040] failed: 0
+stress-ng: info:  [4040] metrics untrustworthy: 0
+stress-ng: info:  [4040] successful run completed in 30.01 secs

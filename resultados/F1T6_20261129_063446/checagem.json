@@ -1,0 +1,31 @@
+{
+  "modo": "t6",
+  "dir": "resultados/F1T6_20261129_063446",
+  "criterios": [
+    {
+      "criterio": "potência média na carga > ociosa (W, estimada pelo PMIC)",
+      "ok": true,
+      "valor": {
+        "carga": 5.697,
+        "ociosa": 2.699
+      }
+    },
+    {
+      "criterio": "degraus a ≤ 2 s dos marcadores (s)",
+      "ok": true,
+      "valor": {
+        "subida": 0.015103275000001304,
+        "descida": 0.979582475999905
+      }
+    },
+    {
+      "criterio": "nenhuma lacuna > 2 s entre amostras (s)",
+      "ok": true,
+      "valor": 1.004
+    }
+  ],
+  "p_ociosa_w_estimada_pmic": 2.6994,
+  "e_carga_j_estimada_pmic": 131.447,
+  "amostras_por_s": 1.011,
+  "ok": true
+}
