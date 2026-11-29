@@ -14,4 +14,9 @@ echo "inicio $(date -u +%FT%TZ) commit $(cat GIT_COMMIT)" > "$F/fila.log"
 passo gerar_E5 "$PY" tools/gerar_video.py e5 --selecao "$SEL" --e4 "resultados/E4_$DATA" --e5a "resultados/E5a_$DATA" --saida configs/e5.yaml
 passo E5 "$PY" -m frpi.bench.e1 --config configs/e5.yaml --saida "resultados/E5_$DATA"
 passo E4i "$PY" -m frpi.bench.e1 --config configs/e4i.yaml --saida "resultados/E4i_$DATA"
+# E2 no LFW com os INT8 oficiais (CelebA, D33): embeddings do LFW no Pi para as 3 configurações INT8
+for cfg in "mbf ort int8" "mbf ncnn int8" "edgeface_xs ort int8"; do
+  set -- $cfg
+  passo "emb LFW $1 $2 $3" "$PY" tools/emb_todas.py --modelo "$1" --motor "$2" --precisao "$3" --threads 4 --dir "$HOME/tcc-dados/emb/pi_lfw_int8celeba"
+done
 touch "$F/FIM"

@@ -1,0 +1,7 @@
+exp_id,extrator,motor,precisao,acuracia_media,acuracia_desvio,n_pares,pares_excluidos_sem_deteccao
+E2,edgeface_xs,ort,fp32,0.993028,0.003512,5885,115
+E2,edgeface_xs,ort,int8,0.987755,0.005044,5885,115
+E2,mbf,ncnn,fp32,0.993032,0.004176,5885,115
+E2,mbf,ncnn,int8,0.993032,0.003667,5885,115
+E2,mbf,ort,fp32,0.993032,0.004176,5885,115
+E2,mbf,ort,int8,0.992510,0.003895,5885,115
