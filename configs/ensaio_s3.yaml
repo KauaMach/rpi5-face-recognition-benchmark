@@ -1,0 +1,5 @@
+# Ensaio S3 (plano, F5-T5): 20 execuções curtas; uma é interrompida de propósito e o runner retoma.
+protocolo: {exp_id: S3, repeticoes: 10, semente: 1, W: 5, M: 20, T0_c: 90, espera_max_s: 5, n_entradas: 20, spinning: 1, cooler: ativo}
+configuracoes:
+  - {id: mbf_ort_fp32_t4, modelo: mbf, motor: ort, precisao: fp32, threads: 4}
+  - {id: yunet_ort_fp32_t4, modelo: yunet, motor: ort, precisao: fp32, threads: 4, entrada: [640, 640]}

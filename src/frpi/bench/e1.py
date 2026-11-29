@@ -1,0 +1,174 @@
+"""Runner do microbenchmark E1 (e do piloto F6 e das resoluções do O1) — plano, F5-T5, F6-T1 e F7-T1.
+
+Uso (no Pi):  python -m frpi.bench.e1 --config configs/e1.yaml --saida resultados/E1_<data>
+Orquestrador: sorteia a ordem (config × repetição) com semente; para cada execução espera a temperatura ≤ T₀, lê o
+get_throttled antes e depois, roda a execução num processo novo e registra em execucoes.csv; retoma de onde parou
+(pula run_id concluído; refaz uma vez o que falhou); mantém o sysmon a 1 Hz; ao fim, junta os CSV e cria FIM.
+Execução (processo filho): carrega o modelo (SHA-256 conferido), descarta W iterações e mede M iterações sobre as
+entradas fixas de bench_inputs.json, em ciclo, gravando as etapas (det_* ou ext_*) no esquema da §7.2.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import gzip
+import json
+import os
+import random
+import resource
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import cv2
+import numpy as np
+import yaml
+
+from frpi.config import RAIZ_REPO, caminhos
+from frpi.csvio import COLUNAS_DESEMPENHO, COLUNAS_EXECUCOES, EscritorDesempenho
+from frpi.telemetry import vcgencmd as vc
+
+EXTRATORES = {"mbf", "edgeface_xs"}
+
+
+def agora():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds")
+
+
+def entradas(modelo: str, n: int):
+    """Imagens inteiras (detectores) ou recortes 112×112 (extratores) de bench_inputs.json, em RAM."""
+    C = caminhos()
+    arqs = json.loads((RAIZ_REPO / "configs" / "splits" / "bench_inputs.json").read_text())["arquivos"][:n]
+    if modelo in EXTRATORES:
+        rec = [C["dados"] / "recortes" / "lfw" / Path(a).with_suffix(".png") for a in arqs]
+        return [cv2.imread(str(p)) for p in rec if p.exists()]
+    return [cv2.imread(str(C["dados"] / "lfw_sk" / "lfw_home" / a)) for a in arqs]
+
+
+def executar(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path) -> None:
+    """Uma execução (processo novo)."""
+    from frpi import manifest
+    from frpi.bench import fabrica
+    modelo, motor, prec, thr = cfg["modelo"], cfg["motor"], cfg["precisao"], int(cfg["threads"])
+    entrada = tuple(cfg.get("entrada", [640, 640]))
+    arqs = fabrica.arquivos(modelo, motor, prec)
+    shas = fabrica._shas()
+    mods = {str(a): (str(a), shas[str(a.relative_to(caminhos()["modelos"]))]) for a in arqs}
+    man = manifest.coletar(run_id, prot["exp_id"], {"config": cfg, "protocolo": prot, "rep": rep}, mods,
+                           splits=[str(RAIZ_REPO / "configs" / "splits" / "bench_inputs.json")],
+                           condicoes={"cooler": prot.get("cooler", "ativo")}, medicao=prot.get("medicao", True))
+    t_carga0 = time.perf_counter_ns()
+    obj = fabrica.criar(modelo, motor, prec, thr, entrada=entrada, spinning=int(prot.get("spinning", 1)))
+    t_carga = time.perf_counter_ns() - t_carga0
+    xs = entradas(modelo, int(prot.get("n_entradas", 200)))
+    fun = obj.extrair if modelo in EXTRATORES else obj.detectar
+    W, M = int(prot["W"]), int(prot["M"])
+    for i in range(W):
+        fun(xs[i % len(xs)])
+    arq_brutos = saida / "brutos" / f"{run_id}.csv.gz"
+    arq_brutos.unlink(missing_ok=True)  # nova tentativa recomeça do zero (S3)
+    w = EscritorDesempenho(arq_brutos)
+    base = {"exp_id": prot["exp_id"], "run_id": run_id, "rep": rep, "modelo": modelo,
+            "extrator": modelo if modelo in EXTRATORES else "", "motor": motor, "precisao": prec, "threads": thr,
+            "entrada": f"{entrada[0]}x{entrada[1]}" if modelo not in EXTRATORES else "112x112",
+            "otimizacoes": cfg.get("otimizacoes", "nenhuma"), "cooler": prot.get("cooler", "ativo")}
+    for it in range(M):
+        r = fun(xs[(W + it) % len(xs)])
+        ts = time.time()
+        for etapa, ns in r[-1].items():
+            w.escrever(**base, iter=it, etapa=etapa, ns=ns, timestamp=f"{ts:.6f}")
+    w.fechar()
+    man["observacoes"] = {"rss_pico_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, "carga_ns": t_carga, "n_entradas": len(xs)}
+    manifest.gravar(man, saida / "manifest")
+
+
+def concluidos(arq: Path) -> dict[str, int]:
+    """run_id -> número de tentativas; 0 em 'tentativas' significa concluído com sucesso."""
+    st: dict[str, int] = {}
+    if arq.exists():
+        for r in csv.DictReader(open(arq, encoding="utf-8")):
+            if r["motivo"] not in ("erro", "interrompida"):
+                st[r["run_id"]] = 0
+            elif st.get(r["run_id"], 1) != 0:
+                st[r["run_id"]] = st.get(r["run_id"], 0) + 1
+    return st
+
+
+def orquestrar(cfg_arq: Path, saida: Path) -> int:
+    conf = yaml.safe_load(open(cfg_arq, encoding="utf-8"))
+    prot, cfgs = conf["protocolo"], {c["id"]: c for c in conf["configuracoes"]}
+    saida.mkdir(parents=True, exist_ok=True); (saida / "brutos").mkdir(exist_ok=True)
+    (saida / "config.yaml").write_text(cfg_arq.read_text(encoding="utf-8"), encoding="utf-8")
+    plano = [(cid, rep) for cid in cfgs for rep in range(1, int(prot["repeticoes"]) + 1)]
+    random.Random(int(prot["semente"])).shuffle(plano)
+    exec_arq = saida / "execucoes.csv"
+    novo = not exec_arq.exists()
+    fe = open(exec_arq, "a", newline="", encoding="utf-8")
+    we = csv.DictWriter(fe, fieldnames=COLUNAS_EXECUCOES)
+    if novo:
+        we.writeheader(); fe.flush()
+    sysmon = subprocess.Popen([sys.executable, "-m", "frpi.telemetry.sysmon", "--saida", str(saida / f"sysmon_{int(time.time())}.csv")])
+    env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+    try:
+        for cid, rep in plano:
+            run_id = f"{cid}_r{rep:02d}"
+            st = concluidos(exec_arq).get(run_id)
+            if st == 0 or (st is not None and st >= 2):
+                continue
+            t_ini, t0 = time.time(), vc.ler_temp_c()
+            while t0 > float(prot["T0_c"]) and time.time() - t_ini < float(prot.get("espera_max_s", 180)):
+                time.sleep(2); t0 = vc.ler_temp_c()
+            antes = vc.ler_throttled(); ini = agora()
+            cmd = [sys.executable, "-m", "frpi.bench.e1", "--config", str(cfg_arq), "--saida", str(saida), "--executar", run_id]
+            try:
+                cod = subprocess.run(cmd, env=env).returncode
+            except KeyboardInterrupt:
+                we.writerow({"run_id": run_id, "config": cid, "inicio_utc": ini, "fim_utc": agora(), "temp_inicio_c": f"{t0:.2f}",
+                             "throttled_antes": hex(antes), "throttled_depois": "", "valida": False, "motivo": "interrompida"})
+                fe.flush()
+                raise
+            depois = vc.ler_throttled()
+            novos = (depois & ~antes) & vc.MASCARA_OCORREU
+            motivos = []
+            if cod != 0:
+                motivos.append("erro")
+            if depois & vc.MASCARA_ATUAL or novos:
+                motivos.append("throttling")
+            if t0 > float(prot["T0_c"]):
+                motivos.append("temp_inicial_acima_de_T0")
+            we.writerow({"run_id": run_id, "config": cid, "inicio_utc": ini, "fim_utc": agora(), "temp_inicio_c": f"{t0:.2f}",
+                         "throttled_antes": hex(antes), "throttled_depois": hex(depois), "valida": not motivos,
+                         "motivo": ";".join(motivos) if motivos else ""})
+            fe.flush()
+    finally:
+        sysmon.terminate(); sysmon.wait(); fe.close()
+    with gzip.open(saida / "brutos.csv.gz", "wt", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(COLUNAS_DESEMPENHO)
+        for p in sorted((saida / "brutos").glob("*.csv.gz")):
+            with gzip.open(p, "rt", encoding="utf-8") as g:
+                next(g, None)
+                for linha in g:
+                    f.write(linha)
+    (saida / "FIM").write_text(agora() + "\n")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--config", type=Path, required=True)
+    ap.add_argument("--saida", type=Path, required=True)
+    ap.add_argument("--executar", help="run_id (uso interno: processo filho)")
+    a = ap.parse_args()
+    if a.executar:
+        conf = yaml.safe_load(open(a.config, encoding="utf-8"))
+        cid, rep = a.executar.rsplit("_r", 1)
+        cfg = next(c for c in conf["configuracoes"] if c["id"] == cid)
+        executar(cfg, conf["protocolo"], a.executar, int(rep), a.saida)
+        return 0
+    return orquestrar(a.config, a.saida)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
