@@ -132,6 +132,8 @@ C4,E3_20261129/acuracia.csv FPIR,ok,360 linhas; acima de alvo + 1/n: 0
 C4,E3_20261129/acuracia.csv τ×N,ok,grupos com τ não crescente em N: 0
 C4,E3_20261129/acuracia_int8_lfw_D25.csv FPIR,ok,180 linhas; acima de alvo + 1/n: 0
 C4,E3_20261129/acuracia_int8_lfw_D25.csv τ×N,ok,grupos com τ não crescente em N: 0
+C4,E3pi_20261129/acuracia.csv FPIR,ok,360 linhas; acima de alvo + 1/n: 0
+C4,E3pi_20261129/acuracia.csv τ×N,ok,grupos com τ não crescente em N: 0
 C5,I5_pi_celeba_20261129.json,ok,INT8 sem operador inteiro: nenhum
 C6,edgeface_xs_ort_fp32,ok,"cos médio 1.0, mín 0.9999999 (I6: mín ≥ 0,9999)"
 C6,edgeface_xs_ort_int8,FALHOU,"cos médio 0.9725032, mín 0.7321075 (D34: média ≥ 0,999)"
@@ -139,5 +141,8 @@ C6,mbf_ncnn_fp32,ok,"cos médio 1.0, mín 0.9999999 (D34: média ≥ 0,999)"
 C6,mbf_ncnn_int8,FALHOU,"cos médio 0.9981058, mín 0.9955663 (D34: média ≥ 0,999)"
 C6,mbf_ort_fp32,ok,"cos médio 1.0, mín 0.9999998 (I6: mín ≥ 0,9999)"
 C6,mbf_ort_int8,ok,"cos médio 0.9999982, mín 0.9981734 (D34: média ≥ 0,999)"
-C7,vídeo,sem dados,nenhum video_execucoes_*.csv (analise/video.py)
-C8,vídeo,sem dados,idem
+C7,video_execucoes_E4_20261129,ok,15 execuções sequenciais; maior diferença 0.44% (limite 5%)
+C8,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32,FALHOU,ext_inf por extração 9.567 ms × E1 7.539 ms (+26.9%; limite ±10%)
+C8,scrfd500m_ncnn_int8+mbf_ort_fp32,FALHOU,ext_inf por extração 19.013 ms × E1 16.425 ms (+15.8%; limite ±10%)
+C8,scrfd500m_ort_fp32+mbf_ort_fp32,FALHOU,ext_inf por extração 41.371 ms × E1 16.425 ms (+151.9%; limite ±10%)
+C7,video_execucoes_E5_20261129,ok,30 execuções sequenciais; maior diferença 0.46% (limite 5%)

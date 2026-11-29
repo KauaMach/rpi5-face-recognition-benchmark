@@ -119,18 +119,18 @@ Média e desvio entre os 5 sorteios; τ pelo quantil dos escores não cadastrado
 | edgeface_xs | ort | fp32 | - | 5000 | 1 | 0.01 | 0.4736 | 0.0316 | 0.9073 | 0.01002 | 0.6256 | 5 | 3.938e+04 |
 | edgeface_xs | ort | fp32 | - | 5000 | 5 | 0.001 | 0.9156 | 0.01757 | 0.9623 | 0.001016 | 0.8639 | 5 | 3.938e+04 |
 | edgeface_xs | ort | fp32 | - | 5000 | 5 | 0.01 | 0.377 | 0.05131 | 0.9623 | 0.01002 | 0.7195 | 5 | 3.938e+04 |
-| edgeface_xs | ort | int8 | celeba | 100 | 1 | 0.001 | 0.3745 | 0.02806 | 0.9115 | 0.001009 | 0.4632 | 5 | 8.424e+04 |
-| edgeface_xs | ort | int8 | celeba | 100 | 1 | 0.01 | 0.2329 | 0.03524 | 0.9115 | 0.01001 | 0.3991 | 5 | 8.424e+04 |
-| edgeface_xs | ort | int8 | celeba | 100 | 5 | 0.001 | 0.1245 | 0.006148 | 0.9722 | 0.001009 | 0.4957 | 5 | 8.424e+04 |
-| edgeface_xs | ort | int8 | celeba | 100 | 5 | 0.01 | 0.06866 | 0.007989 | 0.9722 | 0.01001 | 0.4235 | 5 | 8.424e+04 |
-| edgeface_xs | ort | int8 | celeba | 1000 | 1 | 0.001 | 0.7156 | 0.04818 | 0.8267 | 0.00101 | 0.5695 | 5 | 7.601e+04 |
-| edgeface_xs | ort | int8 | celeba | 1000 | 1 | 0.01 | 0.4083 | 0.01139 | 0.8267 | 0.01001 | 0.4641 | 5 | 7.601e+04 |
-| edgeface_xs | ort | int8 | celeba | 1000 | 5 | 0.001 | 0.5946 | 0.07859 | 0.95 | 0.00101 | 0.669 | 5 | 7.601e+04 |
-| edgeface_xs | ort | int8 | celeba | 1000 | 5 | 0.01 | 0.1364 | 0.006753 | 0.95 | 0.01001 | 0.49 | 5 | 7.601e+04 |
-| edgeface_xs | ort | int8 | celeba | 5000 | 1 | 0.001 | 0.9263 | 0.005105 | 0.7592 | 0.001016 | 0.6732 | 5 | 3.938e+04 |
-| edgeface_xs | ort | int8 | celeba | 5000 | 1 | 0.01 | 0.5809 | 0.01339 | 0.7592 | 0.01002 | 0.5259 | 5 | 3.938e+04 |
-| edgeface_xs | ort | int8 | celeba | 5000 | 5 | 0.001 | 0.907 | 0.02007 | 0.9287 | 0.001016 | 0.7659 | 5 | 3.938e+04 |
-| edgeface_xs | ort | int8 | celeba | 5000 | 5 | 0.01 | 0.3721 | 0.04558 | 0.9287 | 0.01002 | 0.6036 | 5 | 3.938e+04 |
+| edgeface_xs | ort | int8 | celeba | 100 | 1 | 0.001 | 0.3794 | 0.03083 | 0.9116 | 0.001009 | 0.465 | 5 | 8.424e+04 |
+| edgeface_xs | ort | int8 | celeba | 100 | 1 | 0.01 | 0.2339 | 0.03471 | 0.9116 | 0.01001 | 0.3999 | 5 | 8.424e+04 |
+| edgeface_xs | ort | int8 | celeba | 100 | 5 | 0.001 | 0.1247 | 0.003694 | 0.9732 | 0.001009 | 0.496 | 5 | 8.424e+04 |
+| edgeface_xs | ort | int8 | celeba | 100 | 5 | 0.01 | 0.06798 | 0.008094 | 0.9732 | 0.01001 | 0.4236 | 5 | 8.424e+04 |
+| edgeface_xs | ort | int8 | celeba | 1000 | 1 | 0.001 | 0.7199 | 0.04593 | 0.8259 | 0.00101 | 0.5714 | 5 | 7.601e+04 |
+| edgeface_xs | ort | int8 | celeba | 1000 | 1 | 0.01 | 0.4078 | 0.01062 | 0.8259 | 0.01001 | 0.4643 | 5 | 7.601e+04 |
+| edgeface_xs | ort | int8 | celeba | 1000 | 5 | 0.001 | 0.5933 | 0.0994 | 0.9494 | 0.00101 | 0.6684 | 5 | 7.601e+04 |
+| edgeface_xs | ort | int8 | celeba | 1000 | 5 | 0.01 | 0.1368 | 0.006236 | 0.9494 | 0.01001 | 0.4903 | 5 | 7.601e+04 |
+| edgeface_xs | ort | int8 | celeba | 5000 | 1 | 0.001 | 0.9288 | 0.004293 | 0.7597 | 0.001016 | 0.6746 | 5 | 3.938e+04 |
+| edgeface_xs | ort | int8 | celeba | 5000 | 1 | 0.01 | 0.5799 | 0.01224 | 0.7597 | 0.01002 | 0.5256 | 5 | 3.938e+04 |
+| edgeface_xs | ort | int8 | celeba | 5000 | 5 | 0.001 | 0.9015 | 0.0208 | 0.9283 | 0.001016 | 0.7637 | 5 | 3.938e+04 |
+| edgeface_xs | ort | int8 | celeba | 5000 | 5 | 0.01 | 0.3776 | 0.04007 | 0.9283 | 0.01002 | 0.6051 | 5 | 3.938e+04 |
 | mbf | ncnn | fp32 | - | 100 | 1 | 0.001 | 0.1131 | 0.02831 | 0.9568 | 0.001009 | 0.3587 | 5 | 8.424e+04 |
 | mbf | ncnn | fp32 | - | 100 | 1 | 0.01 | 0.06994 | 0.02506 | 0.9568 | 0.01001 | 0.2968 | 5 | 8.424e+04 |
 | mbf | ncnn | fp32 | - | 100 | 5 | 0.001 | 0.04219 | 0.008173 | 0.9824 | 0.001009 | 0.3872 | 5 | 8.424e+04 |
@@ -143,18 +143,18 @@ Média e desvio entre os 5 sorteios; τ pelo quantil dos escores não cadastrado
 | mbf | ncnn | fp32 | - | 5000 | 1 | 0.01 | 0.4649 | 0.03155 | 0.9215 | 0.01002 | 0.5271 | 5 | 3.938e+04 |
 | mbf | ncnn | fp32 | - | 5000 | 5 | 0.001 | 0.9189 | 0.01976 | 0.9663 | 0.001016 | 0.809 | 5 | 3.938e+04 |
 | mbf | ncnn | fp32 | - | 5000 | 5 | 0.01 | 0.357 | 0.05219 | 0.9663 | 0.01002 | 0.6333 | 5 | 3.938e+04 |
-| mbf | ncnn | int8 | celeba | 100 | 1 | 0.001 | 0.1543 | 0.03349 | 0.9523 | 0.001009 | 0.3725 | 5 | 8.424e+04 |
-| mbf | ncnn | int8 | celeba | 100 | 1 | 0.01 | 0.09879 | 0.02664 | 0.9523 | 0.01001 | 0.3141 | 5 | 8.424e+04 |
-| mbf | ncnn | int8 | celeba | 100 | 5 | 0.001 | 0.05259 | 0.008111 | 0.9819 | 0.001009 | 0.407 | 5 | 8.424e+04 |
-| mbf | ncnn | int8 | celeba | 100 | 5 | 0.01 | 0.03403 | 0.006783 | 0.9819 | 0.01001 | 0.3406 | 5 | 8.424e+04 |
-| mbf | ncnn | int8 | celeba | 1000 | 1 | 0.001 | 0.6993 | 0.05009 | 0.9264 | 0.00101 | 0.5846 | 5 | 7.601e+04 |
-| mbf | ncnn | int8 | celeba | 1000 | 1 | 0.01 | 0.1733 | 0.01194 | 0.9264 | 0.01001 | 0.3714 | 5 | 7.601e+04 |
-| mbf | ncnn | int8 | celeba | 1000 | 5 | 0.001 | 0.5925 | 0.08869 | 0.9714 | 0.00101 | 0.6867 | 5 | 7.601e+04 |
-| mbf | ncnn | int8 | celeba | 1000 | 5 | 0.01 | 0.05418 | 0.005238 | 0.9714 | 0.01001 | 0.4003 | 5 | 7.601e+04 |
-| mbf | ncnn | int8 | celeba | 5000 | 1 | 0.001 | 0.9281 | 0.008059 | 0.9014 | 0.001016 | 0.7054 | 5 | 3.938e+04 |
-| mbf | ncnn | int8 | celeba | 5000 | 1 | 0.01 | 0.4699 | 0.03654 | 0.9014 | 0.01002 | 0.5066 | 5 | 3.938e+04 |
-| mbf | ncnn | int8 | celeba | 5000 | 5 | 0.001 | 0.9183 | 0.02478 | 0.9635 | 0.001016 | 0.7947 | 5 | 3.938e+04 |
-| mbf | ncnn | int8 | celeba | 5000 | 5 | 0.01 | 0.3587 | 0.05592 | 0.9635 | 0.01002 | 0.6145 | 5 | 3.938e+04 |
+| mbf | ncnn | int8 | celeba | 100 | 1 | 0.001 | 0.1556 | 0.03456 | 0.9521 | 0.001009 | 0.3725 | 5 | 8.424e+04 |
+| mbf | ncnn | int8 | celeba | 100 | 1 | 0.01 | 0.0993 | 0.0273 | 0.9521 | 0.01001 | 0.314 | 5 | 8.424e+04 |
+| mbf | ncnn | int8 | celeba | 100 | 5 | 0.001 | 0.05165 | 0.008011 | 0.9822 | 0.001009 | 0.4068 | 5 | 8.424e+04 |
+| mbf | ncnn | int8 | celeba | 100 | 5 | 0.01 | 0.03335 | 0.006559 | 0.9822 | 0.01001 | 0.3403 | 5 | 8.424e+04 |
+| mbf | ncnn | int8 | celeba | 1000 | 1 | 0.001 | 0.6987 | 0.05434 | 0.9264 | 0.00101 | 0.5846 | 5 | 7.601e+04 |
+| mbf | ncnn | int8 | celeba | 1000 | 1 | 0.01 | 0.1738 | 0.01164 | 0.9264 | 0.01001 | 0.3717 | 5 | 7.601e+04 |
+| mbf | ncnn | int8 | celeba | 1000 | 5 | 0.001 | 0.5895 | 0.09131 | 0.9715 | 0.00101 | 0.6855 | 5 | 7.601e+04 |
+| mbf | ncnn | int8 | celeba | 1000 | 5 | 0.01 | 0.05456 | 0.005325 | 0.9715 | 0.01001 | 0.4004 | 5 | 7.601e+04 |
+| mbf | ncnn | int8 | celeba | 5000 | 1 | 0.001 | 0.929 | 0.007751 | 0.9013 | 0.001016 | 0.7061 | 5 | 3.938e+04 |
+| mbf | ncnn | int8 | celeba | 5000 | 1 | 0.01 | 0.4714 | 0.03713 | 0.9013 | 0.01002 | 0.5071 | 5 | 3.938e+04 |
+| mbf | ncnn | int8 | celeba | 5000 | 5 | 0.001 | 0.918 | 0.02358 | 0.9636 | 0.001016 | 0.7945 | 5 | 3.938e+04 |
+| mbf | ncnn | int8 | celeba | 5000 | 5 | 0.01 | 0.3585 | 0.05801 | 0.9636 | 0.01002 | 0.6142 | 5 | 3.938e+04 |
 | mbf | ort | fp32 | - | 100 | 1 | 0.001 | 0.1131 | 0.02831 | 0.9568 | 0.001009 | 0.3587 | 5 | 8.424e+04 |
 | mbf | ort | fp32 | - | 100 | 1 | 0.01 | 0.06994 | 0.02506 | 0.9568 | 0.01001 | 0.2968 | 5 | 8.424e+04 |
 | mbf | ort | fp32 | - | 100 | 5 | 0.001 | 0.04219 | 0.008173 | 0.9824 | 0.001009 | 0.3872 | 5 | 8.424e+04 |
@@ -190,18 +190,18 @@ FNIR e FPIR de cada grupo no τ global (plano, F7-T3).
 | edgeface_xs | ort | fp32 | 1 | male | 0.0983 | 0.01092 | 0.004537 |
 | edgeface_xs | ort | fp32 | 5 | female | 0.06953 | 0.006388 | 0.01416 |
 | edgeface_xs | ort | fp32 | 5 | male | 0.02968 | 0.002335 | 0.004555 |
-| edgeface_xs | ort | int8 | 1 | female | 0.488 | 0.01055 | 0.01429 |
-| edgeface_xs | ort | int8 | 1 | male | 0.2934 | 0.0113 | 0.004378 |
-| edgeface_xs | ort | int8 | 5 | female | 0.1747 | 0.01078 | 0.0147 |
-| edgeface_xs | ort | int8 | 5 | male | 0.08235 | 0.003825 | 0.003842 |
+| edgeface_xs | ort | int8 | 1 | female | 0.4855 | 0.00974 | 0.01428 |
+| edgeface_xs | ort | int8 | 1 | male | 0.2957 | 0.01044 | 0.004396 |
+| edgeface_xs | ort | int8 | 5 | female | 0.1756 | 0.008199 | 0.01467 |
+| edgeface_xs | ort | int8 | 5 | male | 0.08222 | 0.002672 | 0.003873 |
 | mbf | ncnn | fp32 | 1 | female | 0.1602 | 0.01226 | 0.01458 |
 | mbf | ncnn | fp32 | 1 | male | 0.07641 | 0.01068 | 0.004 |
 | mbf | ncnn | fp32 | 5 | female | 0.05787 | 0.006438 | 0.01439 |
 | mbf | ncnn | fp32 | 5 | male | 0.02282 | 0.003545 | 0.004245 |
-| mbf | ncnn | int8 | 1 | female | 0.2175 | 0.0118 | 0.01455 |
-| mbf | ncnn | int8 | 1 | male | 0.1095 | 0.01332 | 0.00403 |
-| mbf | ncnn | int8 | 5 | female | 0.0712 | 0.00689 | 0.01419 |
-| mbf | ncnn | int8 | 5 | male | 0.03032 | 0.003389 | 0.004513 |
+| mbf | ncnn | int8 | 1 | female | 0.2187 | 0.01036 | 0.01454 |
+| mbf | ncnn | int8 | 1 | male | 0.1089 | 0.0142 | 0.004049 |
+| mbf | ncnn | int8 | 5 | female | 0.07193 | 0.006826 | 0.01424 |
+| mbf | ncnn | int8 | 5 | male | 0.0302 | 0.003724 | 0.004446 |
 | mbf | ort | fp32 | 1 | female | 0.1602 | 0.01226 | 0.01458 |
 | mbf | ort | fp32 | 1 | male | 0.07641 | 0.01068 | 0.004 |
 | mbf | ort | fp32 | 5 | female | 0.05787 | 0.006438 | 0.01439 |
@@ -213,26 +213,26 @@ FNIR e FPIR de cada grupo no τ global (plano, F7-T3).
 
 ## Tab. 5c — Sensibilidade do INT8 à calibração (E3, N = 10³, FPIR de 1%)
 
-FNIR médio com os INT8 calibrados no CelebA (oficiais) e no LFW (arquivados, D33).
+FNIR médio com os INT8 calibrados no CelebA (oficiais) e no LFW (arquivados, D33). Os embeddings dos INT8 do LFW foram calculados no notebook (x86); onde o E3 oficial usa os do Pi (EdgeFace-XS INT8 e MBF NCNN INT8, D34), a comparação mistura plataformas e mede também a diferença entre kernels.
 
 | extrator | motor | k | fnir_media_celeba | fnir_media_lfw |
 | --- | --- | --- | --- | --- |
-| edgeface_xs | ort | 1 | 0.4083 | 0.4079 |
-| edgeface_xs | ort | 5 | 0.1364 | 0.1325 |
-| mbf | ncnn | 1 | 0.1733 | 0.165 |
-| mbf | ncnn | 5 | 0.05418 | 0.05248 |
+| edgeface_xs | ort | 1 | 0.4078 | 0.4079 |
+| edgeface_xs | ort | 5 | 0.1368 | 0.1325 |
+| mbf | ncnn | 1 | 0.1738 | 0.165 |
+| mbf | ncnn | 5 | 0.05456 | 0.05248 |
 | mbf | ort | 1 | 0.1532 | 0.1433 |
 | mbf | ort | 5 | 0.04975 | 0.04689 |
 
 ## H2 — INT8 × FP32 no extrator
 
-Redução do p50 (E1, 4 threads, IC95% combinado de forma conservadora) e perda de TPIR a FPIR de 1% (E3, N = 10³, k = 1). Regra da §7.4. Fonte do E3: resultados/E3_20261129. Se for o E3 do notebook, EdgeFace-XS INT8 e MBF NCNN INT8 são provisórios (paridade reprovada, D34); o definitivo usa os embeddings do Pi (E3pi).
+Redução do p50 (E1, 4 threads, IC95% combinado de forma conservadora) e perda de TPIR a FPIR de 1% (E3, N = 10³, k = 1). Regra da §7.4. Fonte do E3: resultados/E3pi_20261129. Se for o E3 do notebook, EdgeFace-XS INT8 e MBF NCNN INT8 são provisórios (paridade reprovada, D34); o definitivo usa os embeddings do Pi (E3pi).
 
 | extrator | motor | p50_fp32_ms | p50_int8_ms | reducao_pct | reducao_ic95 | tpir_fp32 | tpir_int8 | perda_pp | reducao_abaixo_30 | perda_ate_1pp | h2_sustentada |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | mbf | ort | 16.71 | 24.06 | -44.03 | [-45.7; -43.3] | 0.8741 | 0.8468 | 2.727 | True | False | False |
-| mbf | ncnn | 17.83 | 15.54 | 12.87 | [11.7; 13.7] | 0.8741 | 0.8267 | 4.738 | True | False | False |
-| edgeface_xs | ort | 7.826 | 8.743 | -11.73 | [-12.9; -10.9] | 0.8497 | 0.5917 | 25.81 | True | False | False |
+| mbf | ncnn | 17.83 | 15.54 | 12.87 | [11.7; 13.7] | 0.8741 | 0.8262 | 4.785 | True | False | False |
+| edgeface_xs | ort | 7.826 | 8.743 | -11.73 | [-12.9; -10.9] | 0.8497 | 0.5922 | 25.75 | True | False | False |
 
 ## Tab. E2det — detectores: taxa de detecção, concordância e tempo (D3, D36)
 
