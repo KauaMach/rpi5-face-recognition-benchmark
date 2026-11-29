@@ -2,7 +2,8 @@
 """Gera as tabelas da §7.5 a partir dos CSV brutos (plano F10-T1), sem passo manual. Resultados preliminares (D23).
 
 Uso: python analise/gerar_tudo.py --e1 resultados/E1_<data> --e2 resultados/E2_LFW_<data> --e3 resultados/E3_<data> \
-        --e2det resultados/E2det_<data>.csv resultados/E2det_o1ncnn_<data>.csv --o1 resultados/O1_deteccao_<data>.csv
+        --e2det resultados/E2det_<data>.csv resultados/E2det_o1ncnn_<data>.csv --o1 resultados/O1_deteccao_<data>.csv \
+        [--e3-sens resultados/E3_<data>/acuracia_int8_lfw_D25.csv]
 Saídas em analise/tabelas/ (CSV e Markdown) e o SHA-256 das entradas em analise/ENTRADAS.sha256.
 - Tab. 3 (E1): por configuração, mediana das medianas das execuções válidas (p50) e da p95, com IC95% por bootstrap
   (10.000 reamostragens das execuções, semente 20261129). Detectores: total (det_pre + det_inf + det_pos) e det_inf.
@@ -132,6 +133,7 @@ def main():
     ap.add_argument("--e1", type=Path, nargs="*", default=[], help="E1 principal (ANOVA do H1) e complementos (ex.: E1o1ncnn)"); ap.add_argument("--e3", type=Path); ap.add_argument("--o1", type=Path)
     ap.add_argument("--e2", type=Path, help="pasta com e2_lfw.csv (padrão: a do --e3, formato antigo)")
     ap.add_argument("--e2det", type=Path, nargs="*", default=[])
+    ap.add_argument("--e3-sens", type=Path, help="acuracia dos INT8 calibrados no LFW (padrão: <e3>/acuracia_int8_lfw_D25.csv)")
     ap.add_argument("--saida", type=Path, default=Path("analise/tabelas"))
     a = ap.parse_args()
     a.saida.mkdir(parents=True, exist_ok=True)
@@ -160,14 +162,15 @@ def main():
             partes.append(md(g[["extrator", "motor", "precisao", "k", "grupo", "fnir_media", "fnir_desvio", "fpir_obtido_media"]],
                              "Tab. 5b — E3 por grupo (Male), N = 10³, FPIR global de 1%", "FNIR e FPIR de cada grupo no τ global (plano, F7-T3)."))
         entradas.append(a.e3 / "acuracia.csv")
-        if (a.e3 / "acuracia_int8_lfw_D25.csv").exists():
-            s = tab_e3(a.e3, "acuracia_int8_lfw_D25.csv"); s.to_csv(a.saida / "tab5c_e3_int8_lfw.csv", index=False)
+        sens = a.e3_sens or (a.e3 / "acuracia_int8_lfw_D25.csv")
+        if sens.exists():
+            s = tab_e3(sens.parent, sens.name); s.to_csv(a.saida / "tab5c_e3_int8_lfw.csv", index=False)
             s = s[(s.get("grupo", "todos") == "todos") & (s["n_galeria"] == 1000) & (s["fpir_alvo"] == 0.01)]
             of = t5[(t5.get("grupo", "todos") == "todos") & (t5["n_galeria"] == 1000) & (t5["fpir_alvo"] == 0.01) & (t5["precisao"] == "int8")]
             m = s.merge(of, on=["extrator", "motor", "precisao", "n_galeria", "k", "fpir_alvo"], suffixes=("_lfw", "_celeba"))
             partes.append(md(m[["extrator", "motor", "k", "fnir_media_celeba", "fnir_media_lfw"]],
                              "Tab. 5c — Sensibilidade do INT8 à calibração (E3, N = 10³, FPIR de 1%)", "FNIR médio com os INT8 calibrados no CelebA (oficiais) e no LFW (arquivados, D33)."))
-            entradas.append(a.e3 / "acuracia_int8_lfw_D25.csv")
+            entradas.append(sens)
         if t3 is not None:
             h2 = tab_h2(t3, t5); h2.to_csv(a.saida / "h2.csv", index=False)
             partes.append(md(h2, "H2 — INT8 × FP32 no extrator", f"Redução do p50 (E1, 4 threads, IC95% combinado de forma conservadora) e perda de TPIR a FPIR de 1% (E3, N = 10³, k = 1). Regra da §7.4. Fonte do E3: {a.e3}. Se for o E3 do notebook, EdgeFace-XS INT8 e MBF NCNN INT8 são provisórios (paridade reprovada, D34); o definitivo usa os embeddings do Pi (E3pi)."))
