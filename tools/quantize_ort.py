@@ -71,7 +71,14 @@ def main():
         pre = a.saida / f"{mod}_pre.onnx"
         subprocess.run([sys.executable, "-m", "onnxruntime.quantization.preprocess", "--input", str(orig), "--output", str(pre)], check=True)
         import onnx
-        nome_entrada = onnx.load(str(pre)).graph.input[0].name
+        from onnx import version_converter
+        m_pre = onnx.load(str(pre))
+        opset = next(o.version for o in m_pre.opset_import if o.domain in ("", "ai.onnx"))
+        if opset < 13:  # DequantizeLinear por canal (atributo axis) exige opset ≥ 13 (F4-T2)
+            m_pre = version_converter.convert_version(m_pre, 13)
+            onnx.save(m_pre, str(pre))
+            print(f"{mod}: opset {opset} -> 13 antes da quantização")
+        nome_entrada = m_pre.graph.input[0].name
         if mod in ("mbf", "edgeface_xs"):
             e = M[mod]["entrada"]
             lotes = [preparar(r, e["cor"], e["media"], e["escala"]) for _, r in itens]
