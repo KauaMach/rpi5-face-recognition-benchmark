@@ -1,0 +1,28 @@
+{
+  "modo": "t4",
+  "dir": "resultados/F1T4_20261129_062136",
+  "criterios": [
+    {
+      "criterio": "linhas do sysmon (60 s ocioso + 60 s de carga = 120 esperadas)",
+      "ok": true,
+      "valor": 123
+    },
+    {
+      "criterio": "temperatura sobe na carga (fim da carga − fim do ocioso, °C)",
+      "ok": true,
+      "valor": 13.2
+    },
+    {
+      "criterio": "sysmon usa menos de 1% de um núcleo",
+      "ok": true,
+      "valor": {
+        "parede_s": 124.0,
+        "cpu_proprio_s": 0.2179,
+        "cpu_filhos_s": 0.1481,
+        "cpu_total_s": 0.366,
+        "pct_de_um_nucleo": 0.295
+      }
+    }
+  ],
+  "ok": true
+}
