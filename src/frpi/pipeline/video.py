@@ -208,6 +208,7 @@ def rodar(cria_detector, cria_decisor, cria_escritor, quadros, gts, nums, duraca
     else:
         esc.fechar()
         decisao = dec.decisao
-    return {"quadros_medidos": it, "extracoes_medidas": n_ext, "rostos_medidos": n_rostos, "voltas": volta,
+    voltas = volta - 1 if (i == 0 and volta > 1) else volta  # o laço pode ter virado sem processar a nova volta
+    return {"quadros_medidos": it, "extracoes_medidas": n_ext, "rostos_medidos": n_rostos, "voltas": voltas,
             "trilhas_com_decisao": len(trilhas_med), "gt_trilha": lado.gt_trilha, "decisao": decisao,
             "duracao_medida_s": time.perf_counter() - t_med0 if t_med0 else 0.0}
