@@ -1,0 +1,8 @@
+rotulo,config,entrada,K,tau,trilhas,trilhas_sem_gt,trilhas_conhecidas,trilhas_desconhecidas,fnir_trilha,fnir_ic95_lo,fnir_ic95_hi,fpir_trilha,fpir_ic95_lo,fpir_ic95_hi,git_commit
+e4_ref,scrfd500m ort fp32 mbf ort fp32,640x480,1,0.381786,81,4,38,39,0.0,0.0,0.0,0.0,0.0,0.0,51a0b85660200094d52c1db3816186dca1e77105
+e4_ncnnint8_mbf,scrfd500m ncnn int8 mbf ort fp32,640x640,1,0.381786,80,4,37,39,0.0,0.0,0.0,0.0,0.0,0.0,f3d59fc30e5b6a0d3068308552af19e2a236cea2
+e4_ncnnint8_edgeface,scrfd500m ncnn int8 edgeface_xs ort fp32,640x640,1,0.483786,80,4,37,39,0.0,0.0,0.0,0.0,0.0,0.0,c138b9572153ea1d38644888419c52d1e743d367
+e5_mbf_O1,scrfd500m ncnn int8 mbf ort fp32,480x384,1,0.381786,79,2,38,39,0.0,0.0,0.0,0.0,0.0,0.0,c138b9572153ea1d38644888419c52d1e743d367
+e5_mbf_O1O2,scrfd500m ncnn int8 mbf ort fp32,480x384,15,0.381786,79,2,38,39,0.0,0.0,0.0,0.0,0.0,0.0,83401bda5696989715a0b497bf73f0107ed2f2a2
+e5_edgeface_O1,scrfd500m ncnn int8 edgeface_xs ort fp32,480x384,1,0.483786,79,2,38,39,0.0,0.0,0.0,0.0,0.0,0.0,4ef9738e9b1fcf06502b070157726c23ed62140a
+e5_edgeface_O1O2,scrfd500m ncnn int8 edgeface_xs ort fp32,480x384,15,0.483786,79,2,38,39,0.0,0.0,0.0,0.0,0.0,0.0,4ef9738e9b1fcf06502b070157726c23ed62140a

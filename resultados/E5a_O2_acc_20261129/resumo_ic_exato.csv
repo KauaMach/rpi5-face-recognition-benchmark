@@ -1,0 +1,5 @@
+rotulo,config,entrada,K,tau,trilhas_conhecidas,erros_conhecidas,fnir_trilha,fnir_cp95_lo,fnir_cp95_hi,trilhas_desconhecidas,erros_desconhecidas,fpir_trilha,fpir_cp95_lo,fpir_cp95_hi,trilhas_sem_gt
+ref_K1,scrfd500m ort fp32 mbf ort fp32,640x480,1,0.381786,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,4
+ref_K5,scrfd500m ort fp32 mbf ort fp32,640x480,5,0.381786,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,4
+ref_K10,scrfd500m ort fp32 mbf ort fp32,640x480,10,0.381786,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,4
+ref_K15,scrfd500m ort fp32 mbf ort fp32,640x480,15,0.381786,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,4

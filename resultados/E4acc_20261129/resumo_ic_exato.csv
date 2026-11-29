@@ -1,0 +1,8 @@
+rotulo,config,entrada,K,tau,trilhas_conhecidas,erros_conhecidas,fnir_trilha,fnir_cp95_lo,fnir_cp95_hi,trilhas_desconhecidas,erros_desconhecidas,fpir_trilha,fpir_cp95_lo,fpir_cp95_hi,trilhas_sem_gt
+e4_ref,scrfd500m ort fp32 mbf ort fp32,640x480,1,0.381786,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,4
+e4_ncnnint8_mbf,scrfd500m ncnn int8 mbf ort fp32,640x640,1,0.381786,37,0,0.0,0.0,0.0949,39,0,0.0,0.0,0.0903,4
+e4_ncnnint8_edgeface,scrfd500m ncnn int8 edgeface_xs ort fp32,640x640,1,0.483786,37,0,0.0,0.0,0.0949,39,0,0.0,0.0,0.0903,4
+e5_mbf_O1,scrfd500m ncnn int8 mbf ort fp32,480x384,1,0.381786,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,2
+e5_mbf_O1O2,scrfd500m ncnn int8 mbf ort fp32,480x384,15,0.381786,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,2
+e5_edgeface_O1,scrfd500m ncnn int8 edgeface_xs ort fp32,480x384,1,0.483786,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,2
+e5_edgeface_O1O2,scrfd500m ncnn int8 edgeface_xs ort fp32,480x384,15,0.483786,38,0,0.0,0.0,0.0925,39,0,0.0,0.0,0.0903,2
