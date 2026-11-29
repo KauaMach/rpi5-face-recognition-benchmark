@@ -75,6 +75,5 @@ Nenhuma execução sai da análise sem registro. Medianas de execução a mais d
 | H5 | N\* > 10⁴, com c medido e tₐ medido (D6 = b). Complemento, sem veredito: em 10⁶, relatar se o filtro compensa com busca exaustiva e com HNSW |
 | H7 | Sem refrigeração ativa (D8): bit de *throttling* em todas as repetições e FPS dos 5 min finais menor que o dos 2 min iniciais (IC95% sem sobreposição). Com cooler: sem *throttling* e FPS estável (±5%) |
 | Recomendação | Entre as configurações do E5 com O1+O2+O3, a de menor J/pessoa estimado cujo FNIR a FPIR de 1% (E3, N = 10³) fique a até 1 p.p. do melhor; empate decidido pelo maior FPS |
-| H0 (D18, pendente) | A configuração recomendada tem FPS maior e J/identificação estimado menor que a linha de base no E4/E5 (IC95% sem sobreposição) e FNIR a FPIR de 1% no máximo 1 p.p. acima do da configuração de extrator da linha de base |
 
 Resultado contrário também é resultado ("não sustentada"); sem dado suficiente, "inconclusiva", com o motivo.
