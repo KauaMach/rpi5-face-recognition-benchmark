@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""H5 — teste rápido do filtro por gênero (plano, F8-T5, passos 1 a 5; D6 = b; a escala do sistema anterior saiu pela D22).
+"""H5 — teste rápido do filtro por gênero (plano, F8-T5, passos 1 a 5; D6 = b; a escala de 10⁶ saiu pela D22).
 
 Passos:
   preparar (notebook): python tools/h5.py preparar --emb ~/tcc-dados/emb_celeba/oficial/E3_mbf_ort_fp32.npz
