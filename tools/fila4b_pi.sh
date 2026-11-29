@@ -10,7 +10,7 @@ mkdir -p "$F"
 # Trava global: uma fila por vez no Pi (pedido do autor, 29/11/2026). Outra fila com a trava → sai sem rodar.
 exec 9> "$HOME/tcc_fila.lock"
 flock -n 9 || { echo "outra fila segura a trava $HOME/tcc_fila.lock; saindo $(date -u +%FT%TZ)" >> "$F/recusada.log"; exit 1; }
-if pgrep -f "fila[0-9][a-z]*_pi.sh" | grep -vx "$$" | grep -q .; then echo "outra fila rodando; saindo" >> "$F/recusada.log"; exit 1; fi
+if pgrep -f "^bash tools/fila[0-9][a-z]*_pi.sh" | grep -vx "$$" | grep -q .; then echo "outra fila rodando; saindo" >> "$F/recusada.log"; exit 1; fi
 while [ ! -f "resultados/FILA4a_$DATA/FIM" ] || { [ -d "resultados/FILA3c_$DATA" ] && [ ! -f "resultados/FILA3c_$DATA/FIM" ]; }; do sleep 20; done
 passo() { local nome=$1; shift; if "$@" >> "$F/fila.log" 2>&1; then echo "$nome: ok $(date -u +%FT%TZ)" >> "$F/fila.log"; else echo "$nome: FALHOU $(date -u +%FT%TZ)" >> "$F/fila.log"; fi; }
 echo "inicio $(date -u +%FT%TZ) commit $(cat GIT_COMMIT)" > "$F/fila.log"
