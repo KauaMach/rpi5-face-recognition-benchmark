@@ -17,6 +17,7 @@ import json
 import os
 import random
 import resource
+import signal
 import subprocess
 import sys
 import time
@@ -96,10 +97,32 @@ def concluidos(arq: Path) -> dict[str, int]:
     return st
 
 
+def _interromper(_sig, _frame):
+    raise KeyboardInterrupt
+
+
+def _travar(saida: Path) -> Path:
+    """Impede dois orquestradores na mesma pasta (S3)."""
+    trava = saida / ".trava"
+    if trava.exists():
+        pid = int(trava.read_text().strip() or 0)
+        try:
+            os.kill(pid, 0)
+            raise SystemExit(f"outro orquestrador (PID {pid}) já usa {saida}")
+        except ProcessLookupError:
+            pass  # trava antiga de um processo morto
+    trava.write_text(str(os.getpid()))
+    return trava
+
+
 def orquestrar(cfg_arq: Path, saida: Path) -> int:
+    # SIGINT pode chegar ignorado (processo em segundo plano); SIGTERM vira interrupção registrada (S3)
+    signal.signal(signal.SIGINT, _interromper)
+    signal.signal(signal.SIGTERM, _interromper)
     conf = yaml.safe_load(open(cfg_arq, encoding="utf-8"))
     prot, cfgs = conf["protocolo"], {c["id"]: c for c in conf["configuracoes"]}
     saida.mkdir(parents=True, exist_ok=True); (saida / "brutos").mkdir(exist_ok=True)
+    trava = _travar(saida)
     (saida / "config.yaml").write_text(cfg_arq.read_text(encoding="utf-8"), encoding="utf-8")
     plano = [(cid, rep) for cid in cfgs for rep in range(1, int(prot["repeticoes"]) + 1)]
     random.Random(int(prot["semente"])).shuffle(plano)
@@ -143,7 +166,7 @@ def orquestrar(cfg_arq: Path, saida: Path) -> int:
                          "motivo": ";".join(motivos) if motivos else ""})
             fe.flush()
     finally:
-        sysmon.terminate(); sysmon.wait(); fe.close()
+        sysmon.terminate(); sysmon.wait(); fe.close(); trava.unlink(missing_ok=True)
     with gzip.open(saida / "brutos.csv.gz", "wt", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(COLUNAS_DESEMPENHO)
         for p in sorted((saida / "brutos").glob("*.csv.gz")):
