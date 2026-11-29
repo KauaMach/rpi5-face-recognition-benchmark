@@ -1,0 +1,64 @@
+# Gerado por tools/gerar_video.py (E4). Não editar à mão.
+protocolo:
+  exp_id: E4
+  repeticoes: 5
+  semente: 20261201
+  W: 29
+  duracao_s: 70
+  T0_c: 63.0
+  espera_max_s: 300
+  spinning: 1
+  cooler: ativo
+  rotulo: preliminar (D23); energia estimada pelo PMIC (D19)
+configuracoes:
+- id: scrfd500m_ort_fp32+mbf_ort_fp32
+  modelo: video
+  detector: scrfd500m
+  motor_det: ort
+  prec_det: fp32
+  extrator: mbf
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 480
+  seq: P1E_S2_C1
+  n_quadros: 1200
+  K: 1
+  tau: 0.381786
+  otimizacoes: nenhuma
+- id: scrfd500m_ncnn_int8+mbf_ort_fp32
+  modelo: video
+  detector: scrfd500m
+  motor_det: ncnn
+  prec_det: int8
+  extrator: mbf
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+  seq: P1E_S2_C1
+  n_quadros: 1200
+  K: 1
+  tau: 0.381786
+  otimizacoes: nenhuma
+- id: scrfd500m_ncnn_int8+edgeface_xs_ort_fp32
+  modelo: video
+  detector: scrfd500m
+  motor_det: ncnn
+  prec_det: int8
+  extrator: edgeface_xs
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+  seq: P1E_S2_C1
+  n_quadros: 1200
+  K: 1
+  tau: 0.483786
+  otimizacoes: nenhuma
