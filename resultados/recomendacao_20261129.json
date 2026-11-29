@@ -1,0 +1,40 @@
+{
+ "regra": "entre as configurações do E5 com O1+O2+O3, a de menor J/pessoa (estimado pelo PMIC) cujo FNIR a FPIR de 1% no E3\n(N = 10³, k = 1) fique a até 1 p.p. do melhor; empate → maior FPS.",
+ "candidatas": [
+  {
+   "config": "scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_O1O2O3",
+   "fps": 55.36814571205814,
+   "j_pessoa": 8.5098301227394,
+   "fnir_e3": 0.1502594
+  },
+  {
+   "config": "scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3",
+   "fps": 53.58708081443154,
+   "j_pessoa": 8.687543781349795,
+   "fnir_e3": 0.12591760000000002
+  }
+ ],
+ "recomendada": "scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3",
+ "config": {
+  "id": "scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3",
+  "modelo": "video",
+  "detector": "scrfd500m",
+  "motor_det": "ncnn",
+  "prec_det": "int8",
+  "extrator": "mbf",
+  "motor_ext": "ort",
+  "prec_ext": "fp32",
+  "threads": 4,
+  "entrada": [
+   480,
+   384
+  ],
+  "seq": "P1E_S2_C1",
+  "n_quadros": 1200,
+  "K": 15,
+  "tau": 0.381786,
+  "otimizacoes": "O1+O2+O3",
+  "paralelo": true,
+  "nucleos_det": 3
+ }
+}
