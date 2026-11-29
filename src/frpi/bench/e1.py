@@ -34,6 +34,40 @@ from frpi.telemetry import vcgencmd as vc
 EXTRATORES = {"mbf", "edgeface_xs"}
 
 
+def plato_atingido(amostras: list[tuple[float, float]], janela_s: float = 60.0, limiar_c_min: float = 0.3,
+                   duracao_s: float = 180.0) -> bool:
+    """D38: platô ocioso. `amostras` = [(t_s, temp_c)], a cada ~5 s. A média móvel de `janela_s` precisa variar menos de
+    `limiar_c_min` °C por minuto em todo o intervalo dos últimos `duracao_s` (comparada de minuto em minuto)."""
+    if not amostras or amostras[-1][0] - amostras[0][0] < janela_s + duracao_s:
+        return False
+    t = np.array([a[0] for a in amostras]); v = np.array([a[1] for a in amostras])
+    fim = t[-1]
+
+    def media(ate):
+        s = (t > ate - janela_s) & (t <= ate)
+        return float(v[s].mean())
+    pontos = [media(fim - k * 60.0) for k in range(int(duracao_s // 60), -1, -1)]
+    return all(abs(b - a) < limiar_c_min for a, b in zip(pontos, pontos[1:]))
+
+
+def esperar_plato(espera_max_s: float = 1200.0, teto_c: float | None = None, passo_s: float = 5.0):
+    """Espera o platô ocioso (D38). Devolve (temperatura de partida, segundos de espera, motivo)."""
+    ini, am = time.time(), []
+    while True:
+        am.append((time.time(), vc.ler_temp_c()))
+        if plato_atingido(am):
+            motivo = "plato"
+            break
+        if time.time() - ini >= espera_max_s:
+            motivo = "espera_maxima"
+            break
+        time.sleep(passo_s)
+    t0 = am[-1][1]
+    if teto_c is not None and t0 > teto_c:
+        motivo += ";partida_quente"
+    return t0, time.time() - ini, motivo
+
+
 def agora():
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds")
 
@@ -233,7 +267,11 @@ def orquestrar(cfg_arq: Path, saida: Path) -> int:
             if st == 0 or (st is not None and st >= 2):
                 continue
             t_ini, t0 = time.time(), vc.ler_temp_c()
-            while t0 > float(prot["T0_c"]) and time.time() - t_ini < float(prot.get("espera_max_s", 180)):
+            partida = ""
+            if prot.get("partida") == "plato":  # E6 (D38)
+                t0, esp, partida = esperar_plato(float(prot.get("espera_max_s", 1200)), prot.get("teto_c"))
+                (saida / "partidas.csv").open("a", encoding="utf-8").write(f"{run_id},{agora()},{t0:.2f},{esp:.1f},{partida}\n")
+            while prot.get("partida") != "plato" and t0 > float(prot["T0_c"]) and time.time() - t_ini < float(prot.get("espera_max_s", 180)):
                 time.sleep(2); t0 = vc.ler_temp_c()
             antes = vc.ler_throttled(); ini = agora()
             cmd = [sys.executable, "-m", "frpi.bench.e1", "--config", str(cfg_arq), "--saida", str(saida), "--executar", run_id]
@@ -251,8 +289,10 @@ def orquestrar(cfg_arq: Path, saida: Path) -> int:
                 motivos.append("erro")
             if depois & vc.MASCARA_ATUAL or novos:
                 motivos.append("throttling")
-            if t0 > float(prot["T0_c"]):
+            if prot.get("partida") != "plato" and t0 > float(prot["T0_c"]):
                 motivos.append("temp_inicial_acima_de_T0")
+            if "partida_quente" in partida:
+                motivos.append("partida_quente")
             we.writerow({"run_id": run_id, "config": cid, "inicio_utc": ini, "fim_utc": agora(), "temp_inicio_c": f"{t0:.2f}",
                          "throttled_antes": hex(antes), "throttled_depois": hex(depois), "valida": not motivos,
                          "motivo": ";".join(motivos) if motivos else ""})
