@@ -1,0 +1,32 @@
+# Modelos do estudo (plano, F3-T1; D2, D12, D22). Os arquivos ficam em ~/tcc-modelos (fora do Git).
+# Pré-processamento conferido no código do InsightFace (MBF, SCRFD), no README do EdgeFace e no OpenCV (YuNet).
+yunet:
+  arquivo: orig/face_detection_yunet_2023mar.onnx
+  origem: https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+  sha256: 8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
+  licenca: MIT (OpenCV Zoo) [R2 §10.1]
+  entrada: {forma: [1, 3, 640, 640], fixa: true, cor: BGR, media: 0.0, escala: 1.0}
+  limiar: 0.9
+  nms: 0.3
+scrfd500m:
+  arquivo: orig/buffalo_sc/det_500m.onnx
+  origem: https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_sc.zip
+  sha256: 5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a
+  licenca: pesquisa não comercial (InsightFace) [R2 §7.3]
+  entrada: {forma: [1, 3, "?", "?"], fixa: false, cor: RGB, media: 127.5, escala: 0.0078125}
+  limiar: 0.5
+  nms: 0.4
+mbf:
+  arquivo: orig/buffalo_sc/w600k_mbf.onnx
+  origem: https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_sc.zip
+  sha256: 9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f
+  licenca: pesquisa não comercial (InsightFace) [R2 §7.3]
+  entrada: {forma: [1, 3, 112, 112], cor: RGB, media: 127.5, escala: 0.00784313725490196}
+edgeface_xs:
+  arquivo: onnx/edgeface_xs.onnx
+  torchscript: onnx/edgeface_xs.pt
+  origem: https://github.com/otroshi/edgeface (commit ba95553), checkpoints/edgeface_xs_gamma_06.pt, exportado por tools/export_edgeface.py
+  sha256_checkpoint: 5ae7504cd9aee0a5d52c2115fd2eb66b0985dd1730f40134b5854e0cb658ce16
+  sha256: 1934a761b2b4f25e99fa7386de1ad1fc817b4f72075399af6c1d91b97fdca7d9
+  licenca: BSD 3-Clause (LICENSE do repositório oficial)
+  entrada: {forma: [1, 3, 112, 112], cor: RGB, media: 127.5, escala: 0.00784313725490196}
