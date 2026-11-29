@@ -1,0 +1,151 @@
+{
+ "extratores": [
+  {
+   "modelo": "mbf",
+   "motor": "ort",
+   "variante": "u8",
+   "cos_medio": 0.973825,
+   "cos_min": 0.948936,
+   "alerta": true
+  },
+  {
+   "modelo": "mbf",
+   "motor": "ort",
+   "variante": "s8",
+   "cos_medio": 0.973825,
+   "cos_min": 0.948936,
+   "alerta": true
+  },
+  {
+   "modelo": "mbf",
+   "motor": "ncnn",
+   "variante": "int8",
+   "cos_medio": 0.957783,
+   "cos_min": 0.791731,
+   "alerta": true
+  },
+  {
+   "modelo": "edgeface_xs",
+   "motor": "ort",
+   "variante": "u8",
+   "cos_medio": 0.87714,
+   "cos_min": 0.753775,
+   "alerta": true
+  },
+  {
+   "modelo": "edgeface_xs",
+   "motor": "ort",
+   "variante": "s8",
+   "cos_medio": 0.87714,
+   "cos_min": 0.753775,
+   "alerta": true
+  }
+ ],
+ "detectores": [
+  {
+   "modelo": "yunet",
+   "motor": "ort",
+   "variante": "u8",
+   "imagens_mesmo_numero": 1.0,
+   "rostos_casados_iou09": 0.968609865470852,
+   "rostos_ref": 223
+  },
+  {
+   "modelo": "yunet",
+   "motor": "ort",
+   "variante": "s8",
+   "imagens_mesmo_numero": 1.0,
+   "rostos_casados_iou09": 0.968609865470852,
+   "rostos_ref": 223
+  },
+  {
+   "modelo": "yunet",
+   "motor": "ncnn",
+   "variante": "int8",
+   "imagens_mesmo_numero": 1.0,
+   "rostos_casados_iou09": 0.9820627802690582,
+   "rostos_ref": 223
+  },
+  {
+   "modelo": "scrfd500m",
+   "motor": "ort",
+   "variante": "u8",
+   "imagens_mesmo_numero": 0.985,
+   "rostos_casados_iou09": 0.9873949579831933,
+   "rostos_ref": 238
+  },
+  {
+   "modelo": "scrfd500m",
+   "motor": "ort",
+   "variante": "s8",
+   "imagens_mesmo_numero": 0.985,
+   "rostos_casados_iou09": 0.9873949579831933,
+   "rostos_ref": 238
+  },
+  {
+   "modelo": "scrfd500m",
+   "motor": "ncnn",
+   "variante": "int8",
+   "imagens_mesmo_numero": 0.975,
+   "rostos_casados_iou09": 0.9789915966386554,
+   "rostos_ref": 238
+  }
+ ],
+ "perfil_ort": {
+  "edgeface_xs_int8_s8.onnx": [
+   "QGemm",
+   "QLinearConv",
+   "QLinearMatMul"
+  ],
+  "edgeface_xs_int8_u8.onnx": [
+   "QGemm",
+   "QLinearConv",
+   "QLinearMatMul"
+  ],
+  "mbf_int8_s8.onnx": [
+   "QGemm",
+   "QLinearAdd",
+   "QLinearConv"
+  ],
+  "mbf_int8_u8.onnx": [
+   "QGemm",
+   "QLinearAdd",
+   "QLinearConv"
+  ],
+  "scrfd500m_int8_s8.onnx": [
+   "QLinearAdd",
+   "QLinearConv",
+   "QLinearSigmoid"
+  ],
+  "scrfd500m_int8_u8.onnx": [
+   "QLinearAdd",
+   "QLinearConv",
+   "QLinearSigmoid"
+  ],
+  "yunet_int8_s8.onnx": [
+   "QLinearAdd",
+   "QLinearConv",
+   "QLinearSigmoid"
+  ],
+  "yunet_int8_u8.onnx": [
+   "QLinearAdd",
+   "QLinearConv",
+   "QLinearSigmoid"
+  ]
+ },
+ "ncnn_int8": {
+  "mbf_int8.param": {
+   "camadas_int8": 34,
+   "camadas_conv_fc": 50
+  },
+  "scrfd500m_int8.param": {
+   "camadas_int8": 16,
+   "camadas_conv_fc": 60
+  },
+  "yunet_int8.param": {
+   "camadas_int8": 6,
+   "camadas_conv_fc": 53
+  }
+ },
+ "reprova": false
+}
