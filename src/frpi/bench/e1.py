@@ -61,7 +61,7 @@ def executar(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path) -> None:
                            splits=[str(RAIZ_REPO / "configs" / "splits" / "bench_inputs.json")],
                            condicoes={"cooler": prot.get("cooler", "ativo")}, medicao=prot.get("medicao", True))
     t_carga0 = time.perf_counter_ns()
-    obj = fabrica.criar(modelo, motor, prec, thr, entrada=entrada, spinning=int(prot.get("spinning", 1)))
+    obj = fabrica.criar(modelo, motor, prec, thr, entrada=entrada, spinning=int(cfg.get("spinning", prot.get("spinning", 1))))
     t_carga = time.perf_counter_ns() - t_carga0
     xs = entradas(modelo, int(prot.get("n_entradas", 200)))
     fun = obj.extrair if modelo in EXTRATORES else obj.detectar
@@ -132,7 +132,7 @@ def orquestrar(cfg_arq: Path, saida: Path) -> int:
     we = csv.DictWriter(fe, fieldnames=COLUNAS_EXECUCOES)
     if novo:
         we.writeheader(); fe.flush()
-    sysmon = subprocess.Popen([sys.executable, "-m", "frpi.telemetry.sysmon", "--saida", str(saida / f"sysmon_{int(time.time())}.csv")])
+    sysmon = subprocess.Popen([sys.executable, "-m", "frpi.telemetry.sysmon", "--saida", str(saida / f"sysmon_{int(time.time())}.csv")]) if prot.get("sysmon", True) else None
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     try:
         for cid, rep in plano:
@@ -166,7 +166,9 @@ def orquestrar(cfg_arq: Path, saida: Path) -> int:
                          "motivo": ";".join(motivos) if motivos else ""})
             fe.flush()
     finally:
-        sysmon.terminate(); sysmon.wait(); fe.close(); trava.unlink(missing_ok=True)
+        if sysmon is not None:
+            sysmon.terminate(); sysmon.wait()
+        fe.close(); trava.unlink(missing_ok=True)
     with gzip.open(saida / "brutos.csv.gz", "wt", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(COLUNAS_DESEMPENHO)
         for p in sorted((saida / "brutos").glob("*.csv.gz")):
