@@ -21,7 +21,9 @@ GIT_COMMIT
 *.table
 
 # Bases, recortes, embeddings e vídeos: ficam em ~/tcc-dados (termos de uso e LGPD)
-dados/
+/dados/
+# configs/dados/ guarda só checksums e índices (texto), versionados
+!configs/dados/
 *.npy
 *.npz
 *.jpg
