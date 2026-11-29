@@ -12,7 +12,8 @@ Regras:
 - τ de cada configuração: E3, N = 10³, FPIR de 1%, k = 5 (a galeria do vídeo usa k = 5), média dos 5 sorteios;
 - referência pública (D22): SCRFD-500M ORT FP32 + MBF ORT FP32, sempre no E4, fora da seleção;
 - O1 (F8-T3): a menor entrada do detector escolhido com taxa de detecção no ChokePoint a até 2 p.p. da de 640×480
-  (E2det, parte o1); se o detector escolhido não tiver a varredura do O1, vale a do SCRFD-500M ORT da mesma precisão;
+  (E2det, parte o1; no SCRFD-500M do NCNN, formas estáticas 640×640, 480×384, 320×256 e 160×128, D36); se o detector
+  escolhido não tiver a varredura do O1, vale a do SCRFD-500M ORT da mesma precisão;
 - O2 (F8-T3): o maior K ∈ {5, 10, 15} com FNIR por trilha dentro do IC95% da linha de base (K = 1), na referência.
 """
 import argparse
@@ -24,7 +25,7 @@ import pandas as pd
 ap = argparse.ArgumentParser()
 ap.add_argument("--tab3", type=Path, required=True)
 ap.add_argument("--e3", type=Path, required=True)
-ap.add_argument("--e2det", type=Path, required=True)
+ap.add_argument("--e2det", type=Path, nargs="+", required=True)
 ap.add_argument("--o2", type=Path)
 ap.add_argument("--saida", type=Path, required=True)
 a = ap.parse_args()
@@ -32,7 +33,7 @@ t3 = pd.read_csv(a.tab3)
 t3 = t3[(t3["threads"] == 4) & (~t3["config"].str.startswith("o1_"))]
 e3 = pd.read_csv(a.e3)
 e3 = e3[(e3["grupo"] == "todos") & (e3["n_galeria"] == 1000) & (e3["fpir_alvo"] == 0.01)]
-e2 = pd.read_csv(a.e2det)
+e2 = pd.concat([pd.read_csv(x) for x in a.e2det], ignore_index=True)
 rel = {"regras": __doc__.split("Regras:")[1].strip()}
 
 
@@ -90,10 +91,11 @@ o1 = e2[e2["parte"] == "o1"]
 alvo = o1[(o1["detector"] == det["detector"]) & (o1["motor"] == det["motor"]) & (o1["precisao"] == det["precisao"])]
 if alvo.empty:
     alvo = o1[(o1["detector"] == "scrfd500m") & (o1["motor"] == "ort") & (o1["precisao"] == det["precisao"])]
-cheia = float(alvo[alvo["entrada"] == "640x480"]["taxa_deteccao"].iloc[0])
+alvo = alvo.assign(px=alvo["entrada"].str.split("x").apply(lambda v: int(v[0]) * int(v[1])))
+cheia = float(alvo.sort_values("px").iloc[-1]["taxa_deteccao"])  # 640×480 (ORT/OpenCV) ou 640×640 (NCNN estático, D36)
 ok = alvo[alvo["taxa_deteccao"] >= cheia - 0.02].copy()
-ok["px"] = ok["entrada"].str.split("x").apply(lambda v: int(v[0]) * int(v[1]))
 rel["o1_varredura"] = alvo[["detector", "motor", "precisao", "entrada", "taxa_deteccao"]].to_dict("records")
+rel["o1_regra_cheia"] = cheia
 rel["o1_entrada"] = ok.sort_values("px").iloc[0]["entrada"]
 
 if a.o2 and a.o2.exists():

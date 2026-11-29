@@ -61,7 +61,7 @@ def executar_video(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path) ->
     nd = int(cfg.get("nucleos_det", 2))
     thr_det, thr_ext = (nd, 4 - nd) if paralelo else (int(cfg["threads"]), int(cfg["threads"]))
     entrada = tuple(cfg.get("entrada", [640, 480]))
-    arqs = [a for p in (det_cfg, ext_cfg) for a in fabrica.arquivos(*p)]
+    arqs = fabrica.arquivos(*det_cfg, entrada) + fabrica.arquivos(*ext_cfg)
     shas = fabrica._shas()
     mods = {str(a): (str(a), shas.get(str(a.relative_to(C["modelos"])), "")) for a in arqs}
     gal_arq = C["dados"] / "galerias" / f"{ext_cfg[0]}_{ext_cfg[1]}_{ext_cfg[2]}.npz"

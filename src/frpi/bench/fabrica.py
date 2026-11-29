@@ -25,16 +25,21 @@ def _shas() -> dict[str, str]:
     return {linha.split()[1]: linha.split()[0] for linha in (RAIZ_REPO / "configs" / "modelos.sha256").read_text().splitlines() if linha.strip()}
 
 
-def arquivos(modelo: str, motor: str, precisao: str) -> list[Path]:
+def arquivos(modelo: str, motor: str, precisao: str, entrada=None) -> list[Path]:
+    """Arquivos do modelo. O SCRFD-500M no NCNN tem forma estática (RC16): com entrada ≠ 640×640, usa a conversão
+    própria daquela forma (`scrfd500m_<L>x<A>`, feita para o O1; D36)."""
     C, M = caminhos(), modelos()
+    sufixo = ""
+    if modelo == "scrfd500m" and motor == "ncnn" and entrada is not None and tuple(entrada) != (640, 640):
+        sufixo = f"_{entrada[0]}x{entrada[1]}"
     if modelo == "facedetectoryn" or (motor == "ort" and precisao == "fp32"):
         rel = [M["yunet" if modelo == "facedetectoryn" else modelo]["arquivo"]]
     elif motor == "ort":
         rel = [f"int8/{modelo}_int8_{ATIVACAO_INT8}.onnx"]
     elif precisao == "fp32":
-        rel = [f"ncnn/{modelo}.param", f"ncnn/{modelo}.bin"]
+        rel = [f"ncnn/{modelo}{sufixo}.param", f"ncnn/{modelo}{sufixo}.bin"]
     else:
-        rel = [f"int8/{modelo}_int8.param", f"int8/{modelo}_int8.bin"]
+        rel = [f"int8/{modelo}{sufixo}_int8.param", f"int8/{modelo}{sufixo}_int8.bin"]
     shas = _shas()
     if os.environ.get("FRPI_INT8") == "lfw_D25":
         arq = {l.split()[1]: l.split()[0] for l in (RAIZ_REPO / "configs" / "modelos_int8_lfw_D25.sha256").read_text().splitlines() if l.strip()}
@@ -59,7 +64,7 @@ class Extrator:
 
 
 def criar(modelo: str, motor: str, precisao: str, threads: int, entrada=(640, 640), spinning: int = 1):
-    arqs = [str(a) for a in arquivos(modelo, motor, precisao)]
+    arqs = [str(a) for a in arquivos(modelo, motor, precisao, entrada if modelo in ("yunet", "scrfd500m") else None)]
     if modelo == "facedetectoryn":
         return YuNetOCV(arqs[0], threads, entrada=entrada)
     if motor == "ort":

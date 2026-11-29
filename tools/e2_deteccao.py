@@ -34,6 +34,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--n", type=int, default=1000)
 ap.add_argument("--csv", required=True)
 ap.add_argument("--threads", type=int, default=4)
+ap.add_argument("--so-o1-ncnn", action="store_true",
+                help="só a varredura do O1 do SCRFD-500M no NCNN (FP32 e INT8) nas formas estáticas 640×640, 480×384, "
+                     "320×256 e 160×128 (D36), nas mesmas anotações do ChokePoint")
 a = ap.parse_args()
 C = caminhos()
 D = C["dados"]
@@ -43,7 +46,7 @@ o = json.loads((RAIZ_REPO / "configs" / "splits" / "celeba_openset.json").read_t
 todas = sorted(x for v in o["imagens"].values() for x in v)
 sel = todas[:: max(1, len(todas) // a.n)][: a.n]
 gt_c = pontos_alinhados(D / "celeba")
-celeba = [(cv2.imread(str(D / "celeba" / "img_align_celeba" / f)), np.array(gt_c[f], np.float64).reshape(5, 2)) for f in sel]
+celeba = [] if a.so_o1_ncnn else [(cv2.imread(str(D / "celeba" / "img_align_celeba" / f)), np.array(gt_c[f], np.float64).reshape(5, 2)) for f in sel]
 
 # ChokePoint (sessões de teste)
 ck = D / "chokepoint" / "ex"
@@ -89,7 +92,7 @@ def gravar(**k):
     print({x: k[x] for x in k if x not in ("git_commit", "data_utc")}, flush=True)
 
 
-variantes = [("facedetectoryn", "ocv", "fp32")] + [(m, mo, pr) for m in ("yunet", "scrfd500m") for mo in ("ort", "ncnn") for pr in ("fp32", "int8")]
+variantes = [] if a.so_o1_ncnn else [("facedetectoryn", "ocv", "fp32")] + [(m, mo, pr) for m in ("yunet", "scrfd500m") for mo in ("ort", "ncnn") for pr in ("fp32", "int8")]
 saidas_celeba = {}
 for m, mo, pr in variantes:
     det = fabrica.criar(m, mo, pr, a.threads, entrada=(640, 640))
@@ -112,8 +115,11 @@ for (m, mo, pr), saidas in saidas_celeba.items():
     gravar(parte="concordancia", detector=m, motor=mo, precisao=pr, entrada="640x640", n=tot, referencia="_".join(ref),
            rostos_casados_iou09=round(cas / max(tot, 1), 4), erro_medio_pontos_px=round(float(np.mean(erros)) if erros else float("nan"), 3))
 
-for L, A in ((640, 480), (480, 360), (320, 240), (160, 120)):
-    for m, mo, pr in (("facedetectoryn", "ocv", "fp32"), ("scrfd500m", "ort", "fp32"), ("scrfd500m", "ort", "int8")):
+VARREDURA = ([((640, 640), ("scrfd500m", "ncnn", p)) for p in ("fp32", "int8")] + [((L, A), ("scrfd500m", "ncnn", p)) for L, A in ((480, 384), (320, 256), (160, 128)) for p in ("fp32", "int8")]
+             if a.so_o1_ncnn else [((L, A), v) for L, A in ((640, 480), (480, 360), (320, 240), (160, 120))
+                                    for v in (("facedetectoryn", "ocv", "fp32"), ("scrfd500m", "ort", "fp32"), ("scrfd500m", "ort", "int8"))])
+for (L, A), (m, mo, pr) in VARREDURA:
+    if True:
         det = fabrica.criar(m, mo, pr, a.threads, entrada=(L, A))
         gravar(parte="o1", detector=m, motor=mo, precisao=pr, entrada=f"{L}x{A}", n=len(anot), taxa_deteccao=round(taxa_chokepoint(det), 4))
 
