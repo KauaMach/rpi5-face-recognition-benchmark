@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frpi"
+version = "0.1.0"
+description = "Identificação facial 1:N em conjunto aberto no Raspberry Pi 5: pipeline, benchmarks, testes e análise (TCC II, Ciência da Computação, UFPI)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kauã Machado da Silva" }]
+# As dependências ficam travadas em requirements-*.txt (D21), uma lista por máquina.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integracao: exige modelos e bases (rodar com: pytest -m integracao)",
+]

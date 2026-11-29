@@ -1,0 +1,4 @@
+# O insightface 2.1 declara opencv-python; o cv2 vem do opencv-python-headless 5.1.0.95,
+# como no plano (§3.2). Os dois pacotes instalam o mesmo módulo cv2 e não podem coexistir.
+# Instalar o lock com --no-deps (ou uv pip sync), para o pip não reintroduzir o opencv-python.
+opencv-python ; sys_platform == "never"

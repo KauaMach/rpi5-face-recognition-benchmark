@@ -1,0 +1,58 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Configuração desta máquina e commit gravado pelo sync_pi.sh
+configs/caminhos.yaml
+GIT_COMMIT
+
+# Modelos: ficam em ~/tcc-modelos; o SHA-256 vai em configs/modelos.sha256
+*.onnx
+*.param
+*.bin
+*.pt
+*.pth
+*.tflite
+*.table
+
+# Bases, recortes, embeddings e vídeos: ficam em ~/tcc-dados (termos de uso e LGPD)
+dados/
+*.npy
+*.npz
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.pgm
+*.ppm
+*.tif
+*.tiff
+*.webp
+*.gif
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.7z
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Figuras de análise (gráficos gerados por analise/gerar_tudo.py) podem ser versionadas
+!analise/figuras/*.png
+!analise/figuras/*.pdf
+!analise/figuras/*.svg
+
+# Credenciais
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*

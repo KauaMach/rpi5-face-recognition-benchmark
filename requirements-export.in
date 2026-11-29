@@ -1,0 +1,10 @@
+# Notebook, só para exportar o EdgeFace-XS (F3-T2). PyTorch para CPU (D21).
+# Dependências declaradas no hubconf.py oficial do EdgeFace: torch, torchvision e timm.
+# Gerar (restrito ao lock do notebook, para não divergir dele):
+#   uv pip compile requirements-export.in -c requirements-dev.txt --python-version 3.13 \
+#     --python-platform x86_64-manylinux_2_28 --index-url https://pypi.org/simple \
+#     --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match \
+#     --emit-index-url -o requirements-export.txt
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+timm==1.0.31
