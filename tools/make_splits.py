@@ -4,7 +4,7 @@
 Uso: python tools/make_splits.py --raiz ~/tcc-dados/lfw_sk/lfw_home [--semente 20261129] [--saida configs/splits]
 
 Arquivos:
-- calib.json: 500 imagens, uma por pessoa, de pessoas com uma única imagem (calibração do INT8, D1/D25);
+- lfw_calib.json (antigo calib.json, da D25; usado pelos INT8 arquivados): 500 imagens, uma por pessoa, de pessoas com uma única imagem (calibração do INT8, D1/D25);
 - bench_inputs.json: 200 imagens de outras pessoas com uma única imagem (entradas fixas do E1);
 - lfw_openset.json: para N ∈ {100; 1000} × sorteios 1–5 e N = 1680 (sorteio 1): galeria tirada das pessoas com
   ≥ 2 imagens; cadastro = 1ª imagem (k = 1) ou 5 primeiras (k = 5, só para pessoas com ≥ 6 imagens e N ≤ 311);
@@ -61,7 +61,7 @@ def gerar(raiz: Path, semente: int) -> dict[str, dict]:
                 gal5 = sorted(r.sample(ricos, n))
                 openset["blocos"].append({"n": n, "sorteio": s, "k": 5, **bloco(gal5, True)})
     openset["blocos"].append({"n": len(multi), "sorteio": 1, "k": 1, **bloco(sorted(multi), False)})
-    return {"calib.json": calib, "bench_inputs.json": bench, "lfw_openset.json": openset}
+    return {"lfw_calib.json": calib, "bench_inputs.json": bench, "lfw_openset.json": openset}
 
 
 def main() -> None:
