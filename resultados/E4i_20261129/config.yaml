@@ -1,0 +1,59 @@
+# Gerado por tools/gerar_e4i.py (D30). Não editar à mão.
+protocolo:
+  exp_id: E4i
+  repeticoes: 5
+  semente: 20261130
+  W: 29
+  M: 1200
+  T0_c: 63
+  espera_max_s: 300
+  n_entradas: 200
+  spinning: 1
+  cooler: ativo
+  rotulo: preliminar (D23, D30); energia estimada pelo PMIC (D19)
+configuracoes:
+- id: scrfd500m_ort_fp32_640x640+mbf_ort_fp32_t4
+  modelo: pipeline
+  detector: scrfd500m
+  motor_det: ort
+  prec_det: fp32
+  extrator: mbf
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+  n_galeria: 1000
+  tau: 0.5
+  otimizacoes: nenhuma
+- id: scrfd500m_ncnn_int8_640x640+mbf_ort_fp32_t4
+  modelo: pipeline
+  detector: scrfd500m
+  motor_det: ncnn
+  prec_det: int8
+  extrator: mbf
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+  n_galeria: 1000
+  tau: 0.5
+  otimizacoes: nenhuma
+- id: scrfd500m_ncnn_int8_640x640+edgeface_xs_ort_fp32_t4
+  modelo: pipeline
+  detector: scrfd500m
+  motor_det: ncnn
+  prec_det: int8
+  extrator: edgeface_xs
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+  n_galeria: 1000
+  tau: 0.5
+  otimizacoes: nenhuma
