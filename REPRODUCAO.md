@@ -4,7 +4,7 @@ Passo a passo para refazer, do zero, os números do TCC. Todo número vem de um 
 
 Duas máquinas:
 - notebook x86-64 com Linux: conversão, quantização, recortes, análise;
-- Raspberry Pi 5 de 8 GB com ventoinha (Active Cooler oficial: [PREENCHER: autor]) e fonte de 5 A (modelo: [PREENCHER: autor]): toda medição de tempo, energia (estimada pelo PMIC) e temperatura.
+- Raspberry Pi 5 de 8 GB com o Active Cooler oficial e a fonte oficial Raspberry Pi (informada como de 25 W; negocia 5 A): toda medição de tempo, energia (estimada pelo PMIC) e temperatura.
 
 Tempo total aproximado no Pi: 7 h.
 

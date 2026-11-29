@@ -14,7 +14,7 @@ Medir, no Raspberry Pi 5, o custo da identificação facial 1:N em conjunto aber
 
 | Máquina | Papel |
 | --- | --- |
-| Raspberry Pi 5 (8 GB), ventoinha PWM com tacômetro (Active Cooler oficial: [PREENCHER: autor]), fonte que negocia 5 A (modelo: [PREENCHER: autor]), Ethernet | Toda medição (tempo, energia estimada, temperatura) e parte dos embeddings usados nas métricas de acurácia |
+| Raspberry Pi 5 (8 GB), Active Cooler oficial, fonte oficial Raspberry Pi (informada como de 25 W; negocia 5 A), Ethernet | Toda medição (tempo, energia estimada, temperatura) e parte dos embeddings usados nas métricas de acurácia |
 | Notebook x86-64 (Linux) | Desenvolvimento, testes, conversão e quantização dos modelos, análise e figuras |
 
 Python 3.13 nas duas máquinas. As dependências ficam travadas em `requirements-*.txt`, gerados a partir de `requirements-*.in` com `uv pip compile`:
