@@ -91,13 +91,17 @@ def executar(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path) -> None:
             "extrator": cfg.get("extrator", modelo if modelo in EXTRATORES else ""), "motor": motor, "precisao": prec, "threads": thr,
             "entrada": f"{entrada[0]}x{entrada[1]}" if modelo not in EXTRATORES else "112x112", "n_galeria": cfg.get("n_galeria", ""),
             "otimizacoes": cfg.get("otimizacoes", "nenhuma"), "cooler": prot.get("cooler", "ativo")}
+    n_rostos = 0
     for it in range(M):
         r = fun(xs[(W + it) % len(xs)])
+        if pipeline:
+            n_rostos += len(r[0])
         ts = time.time()
         for etapa, ns in r[-1].items():
             w.escrever(**base, iter=it, etapa=etapa, ns=ns, timestamp=f"{ts:.6f}")
     w.fechar()
-    man["observacoes"] = {"rss_pico_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, "carga_ns": t_carga, "n_entradas": len(xs)}
+    man["observacoes"] = {"rss_pico_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, "carga_ns": t_carga, "n_entradas": len(xs),
+                         "n_rostos_medidos": n_rostos if pipeline else None, "iteracoes_medidas": M}
     manifest.gravar(man, saida / "manifest")
 
 
