@@ -36,6 +36,11 @@ def itens_calibracao(C):
         yield img, recorte
 
 
+# D28: no EdgeFace-XS, quantizar Add/Mul/Softmax/LayerNorm destrói a fidelidade (cosseno médio 0,22 no I5);
+# só Conv/MatMul/Gemm são quantizados (cosseno médio 0,88). Os demais modelos usam o padrão do ONNX Runtime.
+OP_TYPES = {"edgeface_xs": ["Conv", "MatMul", "Gemm"]}
+
+
 def blob_yunet(img):
     return np.ascontiguousarray(cv2.resize(img, (640, 640)).transpose(2, 0, 1)[None], dtype=np.float32)
 
@@ -90,7 +95,8 @@ def main():
             destino = a.saida / f"{mod}_int8_{sufixo}.onnx"
             quantize_static(str(pre), str(destino), Leitor(nome_entrada, lotes), quant_format=QuantFormat.QDQ,
                             per_channel=True, weight_type=QuantType.QInt8, activation_type=ativ,
-                            calibrate_method=CalibrationMethod.MinMax)
+                            calibrate_method=CalibrationMethod.MinMax,
+                            op_types_to_quantize=OP_TYPES.get(mod))
             print(f"{mod} {sufixo}: {destino} ({destino.stat().st_size} bytes)")
 
 
