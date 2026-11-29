@@ -1,0 +1,143 @@
+checagem,item,estado,detalhe
+C1,edgeface_xs_ort_fp32_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,edgeface_xs_ort_fp32_t1,ok,meia-largura 0.82%
+C1,edgeface_xs_ort_fp32_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,edgeface_xs_ort_fp32_t2,ok,meia-largura 0.62%
+C1,edgeface_xs_ort_fp32_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,edgeface_xs_ort_fp32_t4,ok,meia-largura 0.59%
+C1,edgeface_xs_ort_int8_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,edgeface_xs_ort_int8_t1,ok,meia-largura 0.47%
+C1,edgeface_xs_ort_int8_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,edgeface_xs_ort_int8_t2,ok,meia-largura 0.72%
+C1,edgeface_xs_ort_int8_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,edgeface_xs_ort_int8_t4,ok,meia-largura 0.29%
+C1,facedetectoryn_ocv_fp32_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,facedetectoryn_ocv_fp32_t1,ok,meia-largura 0.65%
+C1,facedetectoryn_ocv_fp32_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,facedetectoryn_ocv_fp32_t2,ok,meia-largura 0.99%
+C1,o1_facedetectoryn_160x120_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_facedetectoryn_160x120_t4,ok,meia-largura 0.49%
+C1,o1_facedetectoryn_320x240_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_facedetectoryn_320x240_t4,ok,meia-largura 0.62%
+C1,o1_facedetectoryn_480x360_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_facedetectoryn_480x360_t4,ok,meia-largura 0.42%
+C1,o1_facedetectoryn_640x480_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_facedetectoryn_640x480_t4,ok,meia-largura 0.42%
+C1,facedetectoryn_ocv_fp32_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,facedetectoryn_ocv_fp32_t4,ok,meia-largura 0.60%
+C1,mbf_ncnn_fp32_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ncnn_fp32_t1,ok,meia-largura 0.09%
+C1,mbf_ncnn_fp32_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ncnn_fp32_t2,ok,meia-largura 0.26%
+C1,mbf_ncnn_fp32_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ncnn_fp32_t4,ok,meia-largura 0.53%
+C1,mbf_ncnn_int8_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ncnn_int8_t1,ok,meia-largura 1.72%
+C1,mbf_ncnn_int8_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ncnn_int8_t2,ok,meia-largura 0.10%
+C1,mbf_ncnn_int8_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ncnn_int8_t4,ok,meia-largura 0.67%
+C1,mbf_ort_fp32_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ort_fp32_t1,ok,meia-largura 0.28%
+C1,mbf_ort_fp32_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ort_fp32_t2,ok,meia-largura 0.14%
+C1,mbf_ort_fp32_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ort_fp32_t4,ok,meia-largura 0.26%
+C1,mbf_ort_int8_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ort_int8_t1,ok,meia-largura 0.19%
+C1,mbf_ort_int8_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ort_int8_t2,ok,meia-largura 1.52%
+C1,mbf_ort_int8_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,mbf_ort_int8_t4,ok,meia-largura 0.57%
+C1,scrfd500m_ncnn_fp32_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ncnn_fp32_t1,ok,meia-largura 0.29%
+C1,scrfd500m_ncnn_fp32_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ncnn_fp32_t2,ok,meia-largura 0.14%
+C1,scrfd500m_ncnn_fp32_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ncnn_fp32_t4,ok,meia-largura 0.31%
+C1,scrfd500m_ncnn_int8_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ncnn_int8_t1,ok,meia-largura 0.63%
+C1,scrfd500m_ncnn_int8_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ncnn_int8_t2,ok,meia-largura 0.34%
+C1,scrfd500m_ncnn_int8_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ncnn_int8_t4,ok,meia-largura 0.36%
+C1,scrfd500m_ort_fp32_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ort_fp32_t1,ok,meia-largura 0.16%
+C1,scrfd500m_ort_fp32_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ort_fp32_t2,ok,meia-largura 0.13%
+C1,o1_scrfd500m_ort_fp32_160x120_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ort_fp32_160x120_t4,ok,meia-largura 0.52%
+C1,o1_scrfd500m_ort_fp32_320x240_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ort_fp32_320x240_t4,ok,meia-largura 0.51%
+C1,o1_scrfd500m_ort_fp32_480x360_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ort_fp32_480x360_t4,ok,meia-largura 0.69%
+C1,o1_scrfd500m_ort_fp32_640x480_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ort_fp32_640x480_t4,ok,meia-largura 0.20%
+C1,scrfd500m_ort_fp32_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ort_fp32_t4,ok,meia-largura 0.21%
+C1,scrfd500m_ort_int8_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ort_int8_t1,ok,meia-largura 0.87%
+C1,scrfd500m_ort_int8_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ort_int8_t2,ok,meia-largura 0.38%
+C1,o1_scrfd500m_ort_int8_160x120_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ort_int8_160x120_t4,ok,meia-largura 0.66%
+C1,o1_scrfd500m_ort_int8_320x240_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ort_int8_320x240_t4,ok,meia-largura 0.33%
+C1,o1_scrfd500m_ort_int8_480x360_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ort_int8_480x360_t4,ok,meia-largura 0.41%
+C1,o1_scrfd500m_ort_int8_640x480_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ort_int8_640x480_t4,ok,meia-largura 0.30%
+C1,scrfd500m_ort_int8_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,scrfd500m_ort_int8_t4,ok,meia-largura 0.57%
+C1,yunet_ncnn_fp32_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ncnn_fp32_t1,ok,meia-largura 0.41%
+C1,yunet_ncnn_fp32_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ncnn_fp32_t2,ok,meia-largura 0.25%
+C1,yunet_ncnn_fp32_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ncnn_fp32_t4,ok,meia-largura 0.33%
+C1,yunet_ncnn_int8_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ncnn_int8_t1,ok,meia-largura 1.41%
+C1,yunet_ncnn_int8_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ncnn_int8_t2,ok,meia-largura 0.70%
+C1,yunet_ncnn_int8_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ncnn_int8_t4,ok,meia-largura 0.73%
+C1,yunet_ort_fp32_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ort_fp32_t1,ok,meia-largura 0.52%
+C1,yunet_ort_fp32_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ort_fp32_t2,ok,meia-largura 0.42%
+C1,yunet_ort_fp32_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ort_fp32_t4,ok,meia-largura 0.72%
+C1,yunet_ort_int8_t1,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ort_int8_t1,ok,meia-largura 0.29%
+C1,yunet_ort_int8_t2,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ort_int8_t2,ok,meia-largura 0.22%
+C1,yunet_ort_int8_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,yunet_ort_int8_t4,ok,meia-largura 0.21%
+C1,o1_scrfd500m_ncnn_fp32_160x128_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ncnn_fp32_160x128_t4,ok,meia-largura 0.67%
+C1,o1_scrfd500m_ncnn_fp32_320x256_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ncnn_fp32_320x256_t4,ok,meia-largura 0.54%
+C1,o1_scrfd500m_ncnn_fp32_480x384_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ncnn_fp32_480x384_t4,ok,meia-largura 0.24%
+C1,o1_scrfd500m_ncnn_int8_160x128_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ncnn_int8_160x128_t4,ok,meia-largura 0.28%
+C1,o1_scrfd500m_ncnn_int8_320x256_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ncnn_int8_320x256_t4,ok,meia-largura 0.34%
+C1,o1_scrfd500m_ncnn_int8_480x384_t4,AVISO,10 válidas (P1: 30; D23: 10)
+C2,o1_scrfd500m_ncnn_int8_480x384_t4,ok,meia-largura 0.46%
+C3,E1_20261129,ok,570 execuções válidas com brutos; com iterações ≠ 200: 0; sem brutos: 0
+C3,E1int8celeba_20261129,ok,21 execuções válidas com brutos; com iterações ≠ 200: 0; sem brutos: 0
+C3,E1o1ncnn_20261129,ok,60 execuções válidas com brutos; com iterações ≠ 200: 0; sem brutos: 0
+C4,E3_20261129/acuracia.csv FPIR,ok,360 linhas; acima de alvo + 1/n: 0
+C4,E3_20261129/acuracia.csv τ×N,ok,grupos com τ não crescente em N: 0
+C4,E3_20261129/acuracia_int8_lfw_D25.csv FPIR,ok,180 linhas; acima de alvo + 1/n: 0
+C4,E3_20261129/acuracia_int8_lfw_D25.csv τ×N,ok,grupos com τ não crescente em N: 0
+C5,I5_pi_celeba_20261129.json,ok,INT8 sem operador inteiro: nenhum
+C6,edgeface_xs_ort_fp32,ok,"cos médio 1.0, mín 0.9999999 (I6: mín ≥ 0,9999)"
+C6,edgeface_xs_ort_int8,FALHOU,"cos médio 0.9725032, mín 0.7321075 (D34: média ≥ 0,999)"
+C6,mbf_ncnn_fp32,ok,"cos médio 1.0, mín 0.9999999 (D34: média ≥ 0,999)"
+C6,mbf_ncnn_int8,FALHOU,"cos médio 0.9981058, mín 0.9955663 (D34: média ≥ 0,999)"
+C6,mbf_ort_fp32,ok,"cos médio 1.0, mín 0.9999998 (I6: mín ≥ 0,9999)"
+C6,mbf_ort_int8,ok,"cos médio 0.9999982, mín 0.9981734 (D34: média ≥ 0,999)"
+C7,vídeo,sem dados,nenhum video_execucoes_*.csv (analise/video.py)
+C8,vídeo,sem dados,idem
