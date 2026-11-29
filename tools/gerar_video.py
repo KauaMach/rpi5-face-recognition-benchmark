@@ -11,7 +11,8 @@ Regras (fixadas antes de ver o E4; plano F8-T2 a F8-T4, protocolo curto D23):
   70 s (energia: ≥ 60 s depois de 5 s de borda); W = 29; T₀ = 63 °C; 5 repetições;
 - E5a (O3): divisão de núcleos detecção:extração ∈ {1:3, 2:2, 3:1}, 3 repetições, na configuração do E4 de maior FPS
   mediano; escolhe a de maior FPS mediano. O1 e K do O2 vêm da seleção (E2det e acurácia no notebook);
-- E5: para cada extrator, a configuração do E4 de maior FPS mediano; níveis nenhuma → O1 → O1+O2 → O1+O2+O3; 5 repetições.
+- E5: para cada extrator, a configuração selecionada no F7-T4 (fora a referência) de maior FPS mediano no E4;
+  sem O1, a entrada é a cheia do detector (640×480; 640×640 no SCRFD-500M do NCNN, forma estática, D36); níveis nenhuma → O1 → O1+O2 → O1+O2+O3; 5 repetições.
 O FPS de cada execução = quadros medidos ÷ duração medida (manifest), sem pandas (roda no Pi).
 """
 import argparse
@@ -31,7 +32,8 @@ def cid(c, sufixo=""):
 def base(c, tau):
     return {"modelo": "video", "detector": c["detector"], "motor_det": c["motor_det"], "prec_det": c["prec_det"],
             "extrator": c["extrator"], "motor_ext": c["motor_ext"], "prec_ext": c["prec_ext"], "threads": 4,
-            "entrada": [640, 480], "seq": "P1E_S2_C1", "n_quadros": 1200, "K": 1, "tau": tau, "otimizacoes": "nenhuma"}
+            "entrada": [640, 640] if (c["detector"], c["motor_det"]) == ("scrfd500m", "ncnn") else [640, 480],
+            "seq": "P1E_S2_C1", "n_quadros": 1200, "K": 1, "tau": tau, "otimizacoes": "nenhuma"}
 
 
 def fps_por_config(dir_: Path) -> dict[str, float]:
@@ -87,7 +89,7 @@ def main():
     K = int(sel["o2_K"])
     cfgs = []
     for ext in sorted({c["extrator"] for c in sel["e4"]}):
-        cands = {k: v for k, v in fps.items() if por_id[k]["extrator"] == ext}
+        cands = {k: v for k, v in fps.items() if por_id[k]["extrator"] == ext and por_id[k].get("rotulo") == "F7-T4"}
         if not cands:
             continue
         melhor = max(cands, key=cands.get)
