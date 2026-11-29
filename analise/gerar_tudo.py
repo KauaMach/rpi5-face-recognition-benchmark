@@ -169,7 +169,7 @@ def main():
             of = t5[(t5.get("grupo", "todos") == "todos") & (t5["n_galeria"] == 1000) & (t5["fpir_alvo"] == 0.01) & (t5["precisao"] == "int8")]
             m = s.merge(of, on=["extrator", "motor", "precisao", "n_galeria", "k", "fpir_alvo"], suffixes=("_lfw", "_celeba"))
             partes.append(md(m[["extrator", "motor", "k", "fnir_media_celeba", "fnir_media_lfw"]],
-                             "Tab. 5c — Sensibilidade do INT8 à calibração (E3, N = 10³, FPIR de 1%)", "FNIR médio com os INT8 calibrados no CelebA (oficiais) e no LFW (arquivados, D33)."))
+                             "Tab. 5c — Sensibilidade do INT8 à calibração (E3, N = 10³, FPIR de 1%)", "FNIR médio com os INT8 calibrados no CelebA (oficiais) e no LFW (arquivados, D33). Os embeddings dos INT8 do LFW foram calculados no notebook (x86); onde o E3 oficial usa os do Pi (EdgeFace-XS INT8 e MBF NCNN INT8, D34), a comparação mistura plataformas e mede também a diferença entre kernels."))
             entradas.append(sens)
         if t3 is not None:
             h2 = tab_h2(t3, t5); h2.to_csv(a.saida / "h2.csv", index=False)
