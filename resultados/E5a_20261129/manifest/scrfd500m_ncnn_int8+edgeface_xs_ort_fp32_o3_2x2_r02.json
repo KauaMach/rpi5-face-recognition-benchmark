@@ -1,0 +1,144 @@
+{
+ "execucao": {
+  "run_id": "scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_2x2_r02",
+  "exp_id": "E5a",
+  "inicio_utc": "2026-11-29T15:37:47.359607+00:00",
+  "git_commit": "83401bda5696989715a0b497bf73f0107ed2f2a2"
+ },
+ "sistema": {
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "uname": "Linux raspberrypi 6.18.60+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 ",
+  "vcgencmd_version": "2026/10/30 20:55:54 \nCopyright (c) 2012 Broadcom\nversion 42d1b6a9 (release) (embedded)",
+  "bootloader": "2026/10/30 20:55:54\nversion 42d1b6a942a00e0814415cee30d97b90a1ae394b (release)\ntimestamp 1793393754\nupdate-time 1795921685\ncapabilities 0x0000007f",
+  "governador": [
+   "performance"
+  ],
+  "ram_kb": "8251584"
+ },
+ "software": {
+  "python": "3.13.5",
+  "pip_freeze": [
+   "annotated-types==0.8.0",
+   "anyio==4.16.0",
+   "certifi==2026.11.20",
+   "charset-normalizer==3.5.3",
+   "flatbuffers==25.12.19",
+   "# Editable install with no version control (frpi==0.1.0)",
+   "-e /home/pi/tcc/experimentos",
+   "grpcio==1.85.4",
+   "h11==0.16.0",
+   "h2==4.4.1",
+   "hpack==4.2.0",
+   "httpcore==1.0.9",
+   "httpx==0.29.0",
+   "hyperframe==6.1.0",
+   "idna==3.20",
+   "iniconfig==2.3.1",
+   "ncnn==1.0.20261020",
+   "numpy==2.5.5",
+   "onnxruntime==1.32.0",
+   "opencv-python-headless==5.1.0.95",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "portalocker==4.4.2",
+   "protobuf==7.36.2",
+   "psutil==7.2.2",
+   "pydantic==2.14.4",
+   "pydantic_core==2.50.5",
+   "Pygments==2.21.0",
+   "pytest==9.2.0",
+   "PyYAML==6.0.4",
+   "qdrant-client==1.20.0",
+   "requests==2.34.2",
+   "tqdm==4.70.1",
+   "typing-inspection==0.4.5",
+   "typing_extensions==4.16.0",
+   "urllib3==2.8.0"
+  ],
+  "pip_freeze_sha256": "2d2ff20a5a134313edb16cf7ce77fe76ed02ff7bba2a5fa7ffbba5103548d580"
+ },
+ "dados_modelos": {
+  "modelos": {
+   "/home/pi/tcc-modelos/int8/scrfd500m_int8.param": {
+    "arquivo": "/home/pi/tcc-modelos/int8/scrfd500m_int8.param",
+    "sha256": "611428d2d939e7d16a512929f4463a84465066394f567c444c2ac1c567336070",
+    "confere": true
+   },
+   "/home/pi/tcc-modelos/int8/scrfd500m_int8.bin": {
+    "arquivo": "/home/pi/tcc-modelos/int8/scrfd500m_int8.bin",
+    "sha256": "b13357af7cf127cdc7946b24b03b575f0eccfa1c896f1467876ad73f864241d9",
+    "confere": true
+   },
+   "/home/pi/tcc-modelos/onnx/edgeface_xs.onnx": {
+    "arquivo": "/home/pi/tcc-modelos/onnx/edgeface_xs.onnx",
+    "sha256": "1934a761b2b4f25e99fa7386de1ad1fc817b4f72075399af6c1d91b97fdca7d9",
+    "confere": true
+   }
+  },
+  "splits": {
+   "/home/pi/tcc/experimentos/configs/splits/chokepoint.json": "1208c3d024e98a831feba2b38513c3c1a76ec525b3feb95d9d4193d400c095b4"
+  }
+ },
+ "configuracao": {
+  "config": {
+   "id": "scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_2x2",
+   "modelo": "video",
+   "detector": "scrfd500m",
+   "motor_det": "ncnn",
+   "prec_det": "int8",
+   "extrator": "edgeface_xs",
+   "motor_ext": "ort",
+   "prec_ext": "fp32",
+   "threads": 4,
+   "entrada": [
+    640,
+    640
+   ],
+   "seq": "P1E_S2_C1",
+   "n_quadros": 1200,
+   "K": 1,
+   "tau": 0.483786,
+   "otimizacoes": "O3",
+   "paralelo": true,
+   "nucleos_det": 2
+  },
+  "protocolo": {
+   "exp_id": "E5a",
+   "repeticoes": 3,
+   "semente": 20261202,
+   "W": 29,
+   "duracao_s": 70,
+   "T0_c": 63.0,
+   "espera_max_s": 300,
+   "spinning": 1,
+   "cooler": "ativo",
+   "rotulo": "preliminar (D23); energia estimada pelo PMIC (D19); config. de maior FPS no E4: scrfd500m_ncnn_int8+edgeface_xs_ort_fp32 (15.56)"
+  },
+  "rep": 2
+ },
+ "paralelismo": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": null,
+  "OMP_WAIT_POLICY": null
+ },
+ "condicoes_fisicas": {
+  "cooler": "ativo"
+ },
+ "estado_termico": {
+  "throttled": "throttled=0x80000",
+  "temp": "temp=63.7'C"
+ },
+ "observacoes": {
+  "rss_pico_mb": 2306.390625,
+  "n_quadros_trecho": 1200,
+  "quadros_medidos": 1505,
+  "extracoes_medidas": 967,
+  "rostos_medidos": 967,
+  "trilhas_com_decisao": 16,
+  "voltas": 2,
+  "duracao_medida_s": 70.06697943900144,
+  "galeria": "/home/pi/tcc-dados/galerias/edgeface_xs_ort_fp32.npz",
+  "tau": 0.483786
+ }
+}

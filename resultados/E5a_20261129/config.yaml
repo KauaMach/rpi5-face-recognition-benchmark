@@ -1,0 +1,71 @@
+# Gerado por tools/gerar_video.py (E5a). Não editar à mão.
+protocolo:
+  exp_id: E5a
+  repeticoes: 3
+  semente: 20261202
+  W: 29
+  duracao_s: 70
+  T0_c: 63.0
+  espera_max_s: 300
+  spinning: 1
+  cooler: ativo
+  rotulo: 'preliminar (D23); energia estimada pelo PMIC (D19); config. de maior FPS
+    no E4: scrfd500m_ncnn_int8+edgeface_xs_ort_fp32 (15.56)'
+configuracoes:
+- id: scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_1x3
+  modelo: video
+  detector: scrfd500m
+  motor_det: ncnn
+  prec_det: int8
+  extrator: edgeface_xs
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+  seq: P1E_S2_C1
+  n_quadros: 1200
+  K: 1
+  tau: 0.483786
+  otimizacoes: O3
+  paralelo: true
+  nucleos_det: 1
+- id: scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_2x2
+  modelo: video
+  detector: scrfd500m
+  motor_det: ncnn
+  prec_det: int8
+  extrator: edgeface_xs
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+  seq: P1E_S2_C1
+  n_quadros: 1200
+  K: 1
+  tau: 0.483786
+  otimizacoes: O3
+  paralelo: true
+  nucleos_det: 2
+- id: scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_3x1
+  modelo: video
+  detector: scrfd500m
+  motor_det: ncnn
+  prec_det: int8
+  extrator: edgeface_xs
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+  seq: P1E_S2_C1
+  n_quadros: 1200
+  K: 1
+  tau: 0.483786
+  otimizacoes: O3
+  paralelo: true
+  nucleos_det: 3

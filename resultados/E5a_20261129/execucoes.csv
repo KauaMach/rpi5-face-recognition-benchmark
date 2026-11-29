@@ -1,0 +1,10 @@
+run_id,config,inicio_utc,fim_utc,temp_inicio_c,throttled_antes,throttled_depois,valida,motivo
+scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_2x2_r01,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_2x2,2026-11-29T15:27:05.647+00:00,2026-11-29T15:28:26.356+00:00,62.80,0x80000,0x80000,True,
+scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_3x1_r01,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_3x1,2026-11-29T15:28:36.359+00:00,2026-11-29T15:29:57.023+00:00,62.80,0x80000,0x80000,True,
+scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_3x1_r03,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_3x1,2026-11-29T15:30:07.025+00:00,2026-11-29T15:31:27.670+00:00,62.25,0x80000,0x80000,True,
+scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_3x1_r02,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_3x1,2026-11-29T15:31:41.672+00:00,2026-11-29T15:33:02.359+00:00,61.15,0x80000,0x80000,True,
+scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_1x3_r02,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_1x3,2026-11-29T15:33:14.362+00:00,2026-11-29T15:34:35.275+00:00,61.15,0x80000,0x80000,True,
+scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_2x2_r03,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_2x2,2026-11-29T15:34:41.276+00:00,2026-11-29T15:36:01.996+00:00,62.80,0x80000,0x80000,True,
+scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_1x3_r01,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_1x3,2026-11-29T15:36:13.998+00:00,2026-11-29T15:37:34.868+00:00,62.80,0x80000,0x80000,True,
+scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_2x2_r02,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_2x2,2026-11-29T15:37:46.870+00:00,2026-11-29T15:39:07.580+00:00,61.70,0x80000,0x80000,True,
+scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_1x3_r03,scrfd500m_ncnn_int8+edgeface_xs_ort_fp32_o3_1x3,2026-11-29T15:39:17.582+00:00,2026-11-29T15:40:38.463+00:00,62.25,0x80000,0x80000,True,
