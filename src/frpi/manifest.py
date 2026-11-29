@@ -32,12 +32,15 @@ def _cmd(*args: str) -> str:
 
 
 def git_commit(raiz: Path = RAIZ_REPO) -> str | None:
-    """Commit do código: GIT_COMMIT (gravado pelo sync_pi.sh) ou, no notebook, o HEAD de uma árvore limpa."""
+    """Commit do código. No notebook (há .git): o HEAD, só com a árvore limpa. No Pi (sem .git): o GIT_COMMIT
+    gravado pelo sync_pi.sh. Sem um deles, None (o modo de medição recusa)."""
+    if (raiz / ".git").exists():
+        if _cmd("git", "-C", str(raiz), "status", "--porcelain"):
+            return None
+        return _cmd("git", "-C", str(raiz), "rev-parse", "HEAD") or None
     arq = raiz / "GIT_COMMIT"
     if arq.exists():
         return arq.read_text().strip() or None
-    if (raiz / ".git").exists() and not _cmd("git", "-C", str(raiz), "status", "--porcelain"):
-        return _cmd("git", "-C", str(raiz), "rev-parse", "HEAD") or None
     return None
 
 
