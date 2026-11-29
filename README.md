@@ -21,8 +21,7 @@ Python 3.13 nas duas máquinas. As dependências ficam travadas em `requirements
 
 | Arquivo | Uso |
 | --- | --- |
-| `requirements-dev.txt` | Notebook (x86-64) |
-| `requirements-export.txt` | Notebook, só para exportar o EdgeFace-XS (PyTorch para CPU) |
+| `requirements-dev.txt` | Notebook (x86-64), com PyTorch só para CPU (exportação do EdgeFace-XS e dependência do `pnnx`) |
 | `requirements-pi.txt` | Raspberry Pi 5 (aarch64) |
 
 ## Estrutura
@@ -54,7 +53,6 @@ Python 3.13 nas duas máquinas. As dependências ficam travadas em `requirements
    ```bash
    uv venv --python 3.13 --seed .venv
    .venv/bin/pip install --no-deps -r requirements-dev.txt
-   .venv/bin/pip install --no-deps -r requirements-export.txt   # só para exportar o EdgeFace-XS
    .venv/bin/pip install -e .
    .venv/bin/pytest -q tests/unit
    ```

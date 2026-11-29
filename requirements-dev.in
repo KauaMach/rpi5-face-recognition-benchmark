@@ -1,7 +1,5 @@
-# Notebook (x86-64, CPython 3.13). Entrada do lock requirements-dev.txt (D21).
-# Gerar: uv pip compile requirements-dev.in --override overrides-dev.txt --python-version 3.13 \
-#          --python-platform x86_64-manylinux_2_28 -o requirements-dev.txt   (ou tools/gerar_locks.sh)
-# Instalar com --no-deps: o insightface declara opencv-python, que conflita com o headless.
+# Notebook (x86-64, CPython 3.13). Entrada do lock requirements-dev.txt (D21). Gerar com tools/gerar_locks.sh.
+# Instalar com --no-deps: o insightface declara opencv-python, que conflita com o headless (overrides-dev.txt).
 # Versões da seção 3.2 do plano (conferidas no PyPI em 24/11/2026 e 28/11/2026):
 onnxruntime==1.32.0
 ncnn==1.0.20261020
@@ -11,6 +9,11 @@ psutil==7.2.2
 onnx==1.23.2
 pnnx==20261020
 scikit-learn==1.9.1
+# PyTorch só para CPU: o pnnx declara torch, e o EdgeFace-XS é exportado com torch, torchvision e timm
+# (dependências do hubconf.py oficial). Sem o índice de CPU, o PyPI entregaria o torch com CUDA.
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+timm==1.0.31
 # "Fixar em F0-T5" (plano, §3.2): últimas versões no PyPI em 28/11/2026.
 insightface==2.1
 pandas==3.1.1

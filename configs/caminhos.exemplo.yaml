@@ -2,4 +2,7 @@
 # As bases e os modelos nunca entram no repositório (plano, §3.5 e §7.2).
 dados: ~/tcc-dados          # celeba/, lfw/, chokepoint/, recortes/, emb/
 modelos: ~/tcc-modelos      # orig/, onnx/, ncnn/, int8/
-ncnn_tools: ~/src/ncnn/build/tools   # só no notebook: ncnnoptimize, ncnn2table, ncnn2int8
+# Só no notebook: ferramentas do NCNN compiladas da tag 20261020 (F0-T5).
+ncnnoptimize: ~/src/ncnn/build/tools/ncnnoptimize
+ncnn2table: ~/src/ncnn/build/tools/quantize/ncnn2table
+ncnn2int8: ~/src/ncnn/build/tools/quantize/ncnn2int8
