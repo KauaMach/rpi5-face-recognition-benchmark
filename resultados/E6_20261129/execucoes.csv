@@ -1,0 +1,4 @@
+run_id,config,inicio_utc,fim_utc,temp_inicio_c,throttled_antes,throttled_depois,valida,motivo
+e6_scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3_r01,e6_scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3,2026-11-29T20:33:02.600+00:00,2026-11-29T21:03:12.622+00:00,58.95,0x80000,0x80000,True,
+e6_scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3_r02,e6_scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3,2026-11-29T21:11:37.653+00:00,2026-11-29T21:41:47.648+00:00,57.30,0x80000,0x80000,True,
+e6_scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3_r03,e6_scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3,2026-11-29T21:48:32.671+00:00,2026-11-29T22:18:42.688+00:00,58.40,0x80000,0x80000,True,

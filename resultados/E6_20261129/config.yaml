@@ -1,0 +1,35 @@
+# Gerado por tools/recomendacao.py (F9-T4; D38, D39). Não editar à mão.
+protocolo:
+  exp_id: E6
+  repeticoes: 3
+  semente: 20261204
+  W: 29
+  duracao_s: 1800
+  T0_c: 99.0
+  partida: plato
+  espera_max_s: 1200
+  teto_c: 59.9
+  spinning: 1
+  cooler: ventoinha padrão (D39)
+  rotulo: E6 só com ventoinha (D39); ambiente 35 °C informado; energia estimada pelo
+    PMIC (D19)
+configuracoes:
+- id: e6_scrfd500m_ncnn_int8+mbf_ort_fp32_O1O2O3
+  modelo: video
+  detector: scrfd500m
+  motor_det: ncnn
+  prec_det: int8
+  extrator: mbf
+  motor_ext: ort
+  prec_ext: fp32
+  threads: 4
+  entrada:
+  - 480
+  - 384
+  seq: P1E_S2_C1
+  n_quadros: 1200
+  K: 15
+  tau: 0.381786
+  otimizacoes: O1+O2+O3
+  paralelo: true
+  nucleos_det: 3
