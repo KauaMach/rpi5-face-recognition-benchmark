@@ -1,0 +1,118 @@
+{
+ "execucao": {
+  "run_id": "o1_facedetectoryn_320x240_t4_r07",
+  "exp_id": "E1",
+  "inicio_utc": "2026-11-29T12:31:59.493214+00:00",
+  "git_commit": "66dd98a53f8e9dd7c65e6e85d6eb44668b071a43"
+ },
+ "sistema": {
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "uname": "Linux raspberrypi 6.18.60+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 ",
+  "vcgencmd_version": "2026/10/30 20:55:54 \nCopyright (c) 2012 Broadcom\nversion 42d1b6a9 (release) (embedded)",
+  "bootloader": "2026/10/30 20:55:54\nversion 42d1b6a942a00e0814415cee30d97b90a1ae394b (release)\ntimestamp 1793393754\nupdate-time 1795921685\ncapabilities 0x0000007f",
+  "governador": [
+   "performance"
+  ],
+  "ram_kb": "8251584"
+ },
+ "software": {
+  "python": "3.13.5",
+  "pip_freeze": [
+   "annotated-types==0.8.0",
+   "anyio==4.16.0",
+   "certifi==2026.11.20",
+   "charset-normalizer==3.5.3",
+   "flatbuffers==25.12.19",
+   "# Editable install with no version control (frpi==0.1.0)",
+   "-e /home/pi/tcc/experimentos",
+   "grpcio==1.85.4",
+   "h11==0.16.0",
+   "h2==4.4.1",
+   "hpack==4.2.0",
+   "httpcore==1.0.9",
+   "httpx==0.29.0",
+   "hyperframe==6.1.0",
+   "idna==3.20",
+   "iniconfig==2.3.1",
+   "ncnn==1.0.20261020",
+   "numpy==2.5.5",
+   "onnxruntime==1.32.0",
+   "opencv-python-headless==5.1.0.95",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "portalocker==4.4.2",
+   "protobuf==7.36.2",
+   "psutil==7.2.2",
+   "pydantic==2.14.4",
+   "pydantic_core==2.50.5",
+   "Pygments==2.21.0",
+   "pytest==9.2.0",
+   "PyYAML==6.0.4",
+   "qdrant-client==1.20.0",
+   "requests==2.34.2",
+   "tqdm==4.70.1",
+   "typing-inspection==0.4.5",
+   "typing_extensions==4.16.0",
+   "urllib3==2.8.0"
+  ],
+  "pip_freeze_sha256": "2d2ff20a5a134313edb16cf7ce77fe76ed02ff7bba2a5fa7ffbba5103548d580"
+ },
+ "dados_modelos": {
+  "modelos": {
+   "/home/pi/tcc-modelos/orig/face_detection_yunet_2023mar.onnx": {
+    "arquivo": "/home/pi/tcc-modelos/orig/face_detection_yunet_2023mar.onnx",
+    "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "confere": true
+   }
+  },
+  "splits": {
+   "/home/pi/tcc/experimentos/configs/splits/bench_inputs.json": "79d37058c4f647f11d41dee83e95986cb002203158ade3cbfcaf800119a1122d"
+  }
+ },
+ "configuracao": {
+  "config": {
+   "id": "o1_facedetectoryn_320x240_t4",
+   "modelo": "facedetectoryn",
+   "motor": "ocv",
+   "precisao": "fp32",
+   "threads": 4,
+   "entrada": [
+    320,
+    240
+   ],
+   "otimizacoes": "O1"
+  },
+  "protocolo": {
+   "exp_id": "E1",
+   "repeticoes": 10,
+   "semente": 20261129,
+   "W": 29,
+   "M": 200,
+   "T0_c": 63.0,
+   "espera_max_s": 300,
+   "n_entradas": 200,
+   "spinning": 1,
+   "cooler": "ativo",
+   "rotulo": "preliminar (protocolo curto, D23)"
+  },
+  "rep": 7
+ },
+ "paralelismo": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": null,
+  "OMP_WAIT_POLICY": null
+ },
+ "condicoes_fisicas": {
+  "cooler": "ativo"
+ },
+ "estado_termico": {
+  "throttled": "throttled=0x80000",
+  "temp": "temp=63.1'C"
+ },
+ "observacoes": {
+  "rss_pico_mb": 99.28125,
+  "carga_ns": 10641181,
+  "n_entradas": 200
+ }
+}

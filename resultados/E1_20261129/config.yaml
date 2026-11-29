@@ -1,0 +1,428 @@
+# Gerado por tools/gerar_e1.py (F6-T2/F7-T1). Não editar à mão.
+protocolo:
+  exp_id: E1
+  repeticoes: 10
+  semente: 20261129
+  W: 29
+  M: 200
+  T0_c: 63.0
+  espera_max_s: 300
+  n_entradas: 200
+  spinning: 1
+  cooler: ativo
+  rotulo: preliminar (protocolo curto, D23)
+configuracoes:
+- id: yunet_ort_fp32_t1
+  modelo: yunet
+  motor: ort
+  precisao: fp32
+  threads: 1
+  entrada:
+  - 640
+  - 640
+- id: yunet_ort_fp32_t2
+  modelo: yunet
+  motor: ort
+  precisao: fp32
+  threads: 2
+  entrada:
+  - 640
+  - 640
+- id: yunet_ort_fp32_t4
+  modelo: yunet
+  motor: ort
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: yunet_ort_int8_t1
+  modelo: yunet
+  motor: ort
+  precisao: int8
+  threads: 1
+  entrada:
+  - 640
+  - 640
+- id: yunet_ort_int8_t2
+  modelo: yunet
+  motor: ort
+  precisao: int8
+  threads: 2
+  entrada:
+  - 640
+  - 640
+- id: yunet_ort_int8_t4
+  modelo: yunet
+  motor: ort
+  precisao: int8
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: yunet_ncnn_fp32_t1
+  modelo: yunet
+  motor: ncnn
+  precisao: fp32
+  threads: 1
+  entrada:
+  - 640
+  - 640
+- id: yunet_ncnn_fp32_t2
+  modelo: yunet
+  motor: ncnn
+  precisao: fp32
+  threads: 2
+  entrada:
+  - 640
+  - 640
+- id: yunet_ncnn_fp32_t4
+  modelo: yunet
+  motor: ncnn
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: yunet_ncnn_int8_t1
+  modelo: yunet
+  motor: ncnn
+  precisao: int8
+  threads: 1
+  entrada:
+  - 640
+  - 640
+- id: yunet_ncnn_int8_t2
+  modelo: yunet
+  motor: ncnn
+  precisao: int8
+  threads: 2
+  entrada:
+  - 640
+  - 640
+- id: yunet_ncnn_int8_t4
+  modelo: yunet
+  motor: ncnn
+  precisao: int8
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ort_fp32_t1
+  modelo: scrfd500m
+  motor: ort
+  precisao: fp32
+  threads: 1
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ort_fp32_t2
+  modelo: scrfd500m
+  motor: ort
+  precisao: fp32
+  threads: 2
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ort_fp32_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ort_int8_t1
+  modelo: scrfd500m
+  motor: ort
+  precisao: int8
+  threads: 1
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ort_int8_t2
+  modelo: scrfd500m
+  motor: ort
+  precisao: int8
+  threads: 2
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ort_int8_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: int8
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ncnn_fp32_t1
+  modelo: scrfd500m
+  motor: ncnn
+  precisao: fp32
+  threads: 1
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ncnn_fp32_t2
+  modelo: scrfd500m
+  motor: ncnn
+  precisao: fp32
+  threads: 2
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ncnn_fp32_t4
+  modelo: scrfd500m
+  motor: ncnn
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ncnn_int8_t1
+  modelo: scrfd500m
+  motor: ncnn
+  precisao: int8
+  threads: 1
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ncnn_int8_t2
+  modelo: scrfd500m
+  motor: ncnn
+  precisao: int8
+  threads: 2
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ncnn_int8_t4
+  modelo: scrfd500m
+  motor: ncnn
+  precisao: int8
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: mbf_ort_fp32_t1
+  modelo: mbf
+  motor: ort
+  precisao: fp32
+  threads: 1
+- id: mbf_ort_fp32_t2
+  modelo: mbf
+  motor: ort
+  precisao: fp32
+  threads: 2
+- id: mbf_ort_fp32_t4
+  modelo: mbf
+  motor: ort
+  precisao: fp32
+  threads: 4
+- id: mbf_ort_int8_t1
+  modelo: mbf
+  motor: ort
+  precisao: int8
+  threads: 1
+- id: mbf_ort_int8_t2
+  modelo: mbf
+  motor: ort
+  precisao: int8
+  threads: 2
+- id: mbf_ort_int8_t4
+  modelo: mbf
+  motor: ort
+  precisao: int8
+  threads: 4
+- id: mbf_ncnn_fp32_t1
+  modelo: mbf
+  motor: ncnn
+  precisao: fp32
+  threads: 1
+- id: mbf_ncnn_fp32_t2
+  modelo: mbf
+  motor: ncnn
+  precisao: fp32
+  threads: 2
+- id: mbf_ncnn_fp32_t4
+  modelo: mbf
+  motor: ncnn
+  precisao: fp32
+  threads: 4
+- id: mbf_ncnn_int8_t1
+  modelo: mbf
+  motor: ncnn
+  precisao: int8
+  threads: 1
+- id: mbf_ncnn_int8_t2
+  modelo: mbf
+  motor: ncnn
+  precisao: int8
+  threads: 2
+- id: mbf_ncnn_int8_t4
+  modelo: mbf
+  motor: ncnn
+  precisao: int8
+  threads: 4
+- id: edgeface_xs_ort_fp32_t1
+  modelo: edgeface_xs
+  motor: ort
+  precisao: fp32
+  threads: 1
+- id: edgeface_xs_ort_fp32_t2
+  modelo: edgeface_xs
+  motor: ort
+  precisao: fp32
+  threads: 2
+- id: edgeface_xs_ort_fp32_t4
+  modelo: edgeface_xs
+  motor: ort
+  precisao: fp32
+  threads: 4
+- id: edgeface_xs_ort_int8_t1
+  modelo: edgeface_xs
+  motor: ort
+  precisao: int8
+  threads: 1
+- id: edgeface_xs_ort_int8_t2
+  modelo: edgeface_xs
+  motor: ort
+  precisao: int8
+  threads: 2
+- id: edgeface_xs_ort_int8_t4
+  modelo: edgeface_xs
+  motor: ort
+  precisao: int8
+  threads: 4
+- id: facedetectoryn_ocv_fp32_t1
+  modelo: facedetectoryn
+  motor: ocv
+  precisao: fp32
+  threads: 1
+  entrada:
+  - 640
+  - 640
+- id: facedetectoryn_ocv_fp32_t2
+  modelo: facedetectoryn
+  motor: ocv
+  precisao: fp32
+  threads: 2
+  entrada:
+  - 640
+  - 640
+- id: facedetectoryn_ocv_fp32_t4
+  modelo: facedetectoryn
+  motor: ocv
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: o1_facedetectoryn_640x480_t4
+  modelo: facedetectoryn
+  motor: ocv
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 480
+  otimizacoes: O1
+- id: o1_scrfd500m_ort_fp32_640x480_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 640
+  - 480
+  otimizacoes: O1
+- id: o1_scrfd500m_ort_int8_640x480_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: int8
+  threads: 4
+  entrada:
+  - 640
+  - 480
+  otimizacoes: O1
+- id: o1_facedetectoryn_480x360_t4
+  modelo: facedetectoryn
+  motor: ocv
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 480
+  - 360
+  otimizacoes: O1
+- id: o1_scrfd500m_ort_fp32_480x360_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 480
+  - 360
+  otimizacoes: O1
+- id: o1_scrfd500m_ort_int8_480x360_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: int8
+  threads: 4
+  entrada:
+  - 480
+  - 360
+  otimizacoes: O1
+- id: o1_facedetectoryn_320x240_t4
+  modelo: facedetectoryn
+  motor: ocv
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 320
+  - 240
+  otimizacoes: O1
+- id: o1_scrfd500m_ort_fp32_320x240_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 320
+  - 240
+  otimizacoes: O1
+- id: o1_scrfd500m_ort_int8_320x240_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: int8
+  threads: 4
+  entrada:
+  - 320
+  - 240
+  otimizacoes: O1
+- id: o1_facedetectoryn_160x120_t4
+  modelo: facedetectoryn
+  motor: ocv
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 160
+  - 120
+  otimizacoes: O1
+- id: o1_scrfd500m_ort_fp32_160x120_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: fp32
+  threads: 4
+  entrada:
+  - 160
+  - 120
+  otimizacoes: O1
+- id: o1_scrfd500m_ort_int8_160x120_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: int8
+  threads: 4
+  entrada:
+  - 160
+  - 120
+  otimizacoes: O1
