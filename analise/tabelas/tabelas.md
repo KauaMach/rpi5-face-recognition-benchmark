@@ -65,6 +65,12 @@ p50/p95 = mediana das medianas/p95 das execuções válidas; IC95% por bootstrap
 | yunet_ort_int8_t1 | yunet | ort | int8 | 1 | 640x640 | 10 | 39.3 | 39.13 | 39.36 | 0.2876 | 39.64 |  | 37.49 |
 | yunet_ort_int8_t2 | yunet | ort | int8 | 2 | 640x640 | 10 | 27.47 | 27.42 | 27.54 | 0.2203 | 27.85 |  | 25.62 |
 | yunet_ort_int8_t4 | yunet | ort | int8 | 4 | 640x640 | 10 | 26.32 | 26.25 | 26.36 | 0.2113 | 27.8 |  | 23.98 |
+| o1_scrfd500m_ncnn_fp32_160x128_t4 | scrfd500m | ncnn | fp32 | 4 | 160x128 | 10 | 3.047 | 3.027 | 3.067 | 0.6674 | 3.118 |  | 2.387 |
+| o1_scrfd500m_ncnn_fp32_320x256_t4 | scrfd500m | ncnn | fp32 | 4 | 320x256 | 10 | 11.72 | 11.68 | 11.81 | 0.5429 | 11.98 |  | 10.01 |
+| o1_scrfd500m_ncnn_fp32_480x384_t4 | scrfd500m | ncnn | fp32 | 4 | 480x384 | 10 | 32.59 | 32.5 | 32.66 | 0.2444 | 33.7 |  | 28.57 |
+| o1_scrfd500m_ncnn_int8_160x128_t4 | scrfd500m | ncnn | int8 | 4 | 160x128 | 10 | 2.322 | 2.314 | 2.327 | 0.2811 | 2.392 |  | 1.681 |
+| o1_scrfd500m_ncnn_int8_320x256_t4 | scrfd500m | ncnn | int8 | 4 | 320x256 | 10 | 6.968 | 6.94 | 6.988 | 0.3431 | 7.084 |  | 5.262 |
+| o1_scrfd500m_ncnn_int8_480x384_t4 | scrfd500m | ncnn | int8 | 4 | 480x384 | 10 | 17.38 | 17.3 | 17.46 | 0.4618 | 17.91 |  | 13.41 |
 
 ## H1 — ANOVA sobre log(mediana da execução)
 
@@ -81,3 +87,207 @@ p50/p95 = mediana das medianas/p95 das execuções válidas; IC95% por bootstrap
 | yunet | 1 | 0.9932 | 0.9649 | 0.994 | True |
 | yunet | 2 | 0.999 | 0.9957 | 0.9935 | True |
 | yunet | 4 | 0.9992 | 0.998 | 0.9893 | True |
+
+## Tab. 4 — E2: LFW (10 partições)
+
+Pares com detecção nas duas imagens (D27); embeddings gerados no Pi; INT8 calibrados no LFW (D25).
+
+| extrator | motor | precisao | acuracia_pct | acuracia_desvio | publicado_pct | n_pares | pares_excluidos_sem_deteccao |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| edgeface_xs | ort | fp32 | 99.3 | 0.003512 | 99.73 | 5885 | 115 |
+| edgeface_xs | ort | int8 | 98.78 | 0.005044 | 99.73 | 5885 | 115 |
+| mbf | ncnn | fp32 | 99.3 | 0.004176 | 99.7 | 5885 | 115 |
+| mbf | ncnn | int8 | 99.3 | 0.003667 | 99.7 | 5885 | 115 |
+| mbf | ort | fp32 | 99.3 | 0.004176 | 99.7 | 5885 | 115 |
+| mbf | ort | int8 | 99.25 | 0.003895 | 99.7 | 5885 | 115 |
+
+## Tab. 5 — E3: conjunto aberto no CelebA (D31)
+
+Média e desvio entre os 5 sorteios; τ pelo quantil dos escores não cadastrados; INT8 oficiais (CelebA, D33).
+
+| extrator | motor | precisao | calibracao | n_galeria | k | fpir_alvo | fnir_media | fnir_desvio | tpir_rank1_media | fpir_obtido_media | limiar_medio | sorteios | n_nao_cadastradas |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| edgeface_xs | ort | fp32 | - | 100 | 1 | 0.001 | 0.143 | 0.03403 | 0.9534 | 0.001009 | 0.4666 | 5 | 8.424e+04 |
+| edgeface_xs | ort | fp32 | - | 100 | 1 | 0.01 | 0.0861 | 0.02746 | 0.9534 | 0.01001 | 0.3934 | 5 | 8.424e+04 |
+| edgeface_xs | ort | fp32 | - | 100 | 5 | 0.001 | 0.05168 | 0.008788 | 0.9796 | 0.001009 | 0.4899 | 5 | 8.424e+04 |
+| edgeface_xs | ort | fp32 | - | 100 | 5 | 0.01 | 0.03339 | 0.008508 | 0.9796 | 0.01001 | 0.4109 | 5 | 8.424e+04 |
+| edgeface_xs | ort | fp32 | - | 1000 | 1 | 0.001 | 0.6965 | 0.07981 | 0.9302 | 0.00101 | 0.6986 | 5 | 7.601e+04 |
+| edgeface_xs | ort | fp32 | - | 1000 | 1 | 0.01 | 0.1503 | 0.01264 | 0.9302 | 0.01001 | 0.4652 | 5 | 7.601e+04 |
+| edgeface_xs | ort | fp32 | - | 1000 | 5 | 0.001 | 0.5918 | 0.1005 | 0.9695 | 0.00101 | 0.7762 | 5 | 7.601e+04 |
+| edgeface_xs | ort | fp32 | - | 1000 | 5 | 0.01 | 0.05294 | 0.004289 | 0.9695 | 0.01001 | 0.4838 | 5 | 7.601e+04 |
+| edgeface_xs | ort | fp32 | - | 5000 | 1 | 0.001 | 0.9267 | 0.002058 | 0.9073 | 0.001016 | 0.8008 | 5 | 3.938e+04 |
+| edgeface_xs | ort | fp32 | - | 5000 | 1 | 0.01 | 0.4736 | 0.0316 | 0.9073 | 0.01002 | 0.6256 | 5 | 3.938e+04 |
+| edgeface_xs | ort | fp32 | - | 5000 | 5 | 0.001 | 0.9156 | 0.01757 | 0.9623 | 0.001016 | 0.8639 | 5 | 3.938e+04 |
+| edgeface_xs | ort | fp32 | - | 5000 | 5 | 0.01 | 0.377 | 0.05131 | 0.9623 | 0.01002 | 0.7195 | 5 | 3.938e+04 |
+| edgeface_xs | ort | int8 | celeba | 100 | 1 | 0.001 | 0.3745 | 0.02806 | 0.9115 | 0.001009 | 0.4632 | 5 | 8.424e+04 |
+| edgeface_xs | ort | int8 | celeba | 100 | 1 | 0.01 | 0.2329 | 0.03524 | 0.9115 | 0.01001 | 0.3991 | 5 | 8.424e+04 |
+| edgeface_xs | ort | int8 | celeba | 100 | 5 | 0.001 | 0.1245 | 0.006148 | 0.9722 | 0.001009 | 0.4957 | 5 | 8.424e+04 |
+| edgeface_xs | ort | int8 | celeba | 100 | 5 | 0.01 | 0.06866 | 0.007989 | 0.9722 | 0.01001 | 0.4235 | 5 | 8.424e+04 |
+| edgeface_xs | ort | int8 | celeba | 1000 | 1 | 0.001 | 0.7156 | 0.04818 | 0.8267 | 0.00101 | 0.5695 | 5 | 7.601e+04 |
+| edgeface_xs | ort | int8 | celeba | 1000 | 1 | 0.01 | 0.4083 | 0.01139 | 0.8267 | 0.01001 | 0.4641 | 5 | 7.601e+04 |
+| edgeface_xs | ort | int8 | celeba | 1000 | 5 | 0.001 | 0.5946 | 0.07859 | 0.95 | 0.00101 | 0.669 | 5 | 7.601e+04 |
+| edgeface_xs | ort | int8 | celeba | 1000 | 5 | 0.01 | 0.1364 | 0.006753 | 0.95 | 0.01001 | 0.49 | 5 | 7.601e+04 |
+| edgeface_xs | ort | int8 | celeba | 5000 | 1 | 0.001 | 0.9263 | 0.005105 | 0.7592 | 0.001016 | 0.6732 | 5 | 3.938e+04 |
+| edgeface_xs | ort | int8 | celeba | 5000 | 1 | 0.01 | 0.5809 | 0.01339 | 0.7592 | 0.01002 | 0.5259 | 5 | 3.938e+04 |
+| edgeface_xs | ort | int8 | celeba | 5000 | 5 | 0.001 | 0.907 | 0.02007 | 0.9287 | 0.001016 | 0.7659 | 5 | 3.938e+04 |
+| edgeface_xs | ort | int8 | celeba | 5000 | 5 | 0.01 | 0.3721 | 0.04558 | 0.9287 | 0.01002 | 0.6036 | 5 | 3.938e+04 |
+| mbf | ncnn | fp32 | - | 100 | 1 | 0.001 | 0.1131 | 0.02831 | 0.9568 | 0.001009 | 0.3587 | 5 | 8.424e+04 |
+| mbf | ncnn | fp32 | - | 100 | 1 | 0.01 | 0.06994 | 0.02506 | 0.9568 | 0.01001 | 0.2968 | 5 | 8.424e+04 |
+| mbf | ncnn | fp32 | - | 100 | 5 | 0.001 | 0.04219 | 0.008173 | 0.9824 | 0.001009 | 0.3872 | 5 | 8.424e+04 |
+| mbf | ncnn | fp32 | - | 100 | 5 | 0.01 | 0.02832 | 0.008698 | 0.9824 | 0.01001 | 0.3196 | 5 | 8.424e+04 |
+| mbf | ncnn | fp32 | - | 1000 | 1 | 0.001 | 0.7021 | 0.0601 | 0.9389 | 0.00101 | 0.6079 | 5 | 7.601e+04 |
+| mbf | ncnn | fp32 | - | 1000 | 1 | 0.01 | 0.1259 | 0.01134 | 0.9389 | 0.01001 | 0.3563 | 5 | 7.601e+04 |
+| mbf | ncnn | fp32 | - | 1000 | 5 | 0.001 | 0.598 | 0.09103 | 0.9722 | 0.00101 | 0.7062 | 5 | 7.601e+04 |
+| mbf | ncnn | fp32 | - | 1000 | 5 | 0.01 | 0.04327 | 0.0048 | 0.9722 | 0.01001 | 0.3818 | 5 | 7.601e+04 |
+| mbf | ncnn | fp32 | - | 5000 | 1 | 0.001 | 0.9335 | 0.004523 | 0.9215 | 0.001016 | 0.7289 | 5 | 3.938e+04 |
+| mbf | ncnn | fp32 | - | 5000 | 1 | 0.01 | 0.4649 | 0.03155 | 0.9215 | 0.01002 | 0.5271 | 5 | 3.938e+04 |
+| mbf | ncnn | fp32 | - | 5000 | 5 | 0.001 | 0.9189 | 0.01976 | 0.9663 | 0.001016 | 0.809 | 5 | 3.938e+04 |
+| mbf | ncnn | fp32 | - | 5000 | 5 | 0.01 | 0.357 | 0.05219 | 0.9663 | 0.01002 | 0.6333 | 5 | 3.938e+04 |
+| mbf | ncnn | int8 | celeba | 100 | 1 | 0.001 | 0.1543 | 0.03349 | 0.9523 | 0.001009 | 0.3725 | 5 | 8.424e+04 |
+| mbf | ncnn | int8 | celeba | 100 | 1 | 0.01 | 0.09879 | 0.02664 | 0.9523 | 0.01001 | 0.3141 | 5 | 8.424e+04 |
+| mbf | ncnn | int8 | celeba | 100 | 5 | 0.001 | 0.05259 | 0.008111 | 0.9819 | 0.001009 | 0.407 | 5 | 8.424e+04 |
+| mbf | ncnn | int8 | celeba | 100 | 5 | 0.01 | 0.03403 | 0.006783 | 0.9819 | 0.01001 | 0.3406 | 5 | 8.424e+04 |
+| mbf | ncnn | int8 | celeba | 1000 | 1 | 0.001 | 0.6993 | 0.05009 | 0.9264 | 0.00101 | 0.5846 | 5 | 7.601e+04 |
+| mbf | ncnn | int8 | celeba | 1000 | 1 | 0.01 | 0.1733 | 0.01194 | 0.9264 | 0.01001 | 0.3714 | 5 | 7.601e+04 |
+| mbf | ncnn | int8 | celeba | 1000 | 5 | 0.001 | 0.5925 | 0.08869 | 0.9714 | 0.00101 | 0.6867 | 5 | 7.601e+04 |
+| mbf | ncnn | int8 | celeba | 1000 | 5 | 0.01 | 0.05418 | 0.005238 | 0.9714 | 0.01001 | 0.4003 | 5 | 7.601e+04 |
+| mbf | ncnn | int8 | celeba | 5000 | 1 | 0.001 | 0.9281 | 0.008059 | 0.9014 | 0.001016 | 0.7054 | 5 | 3.938e+04 |
+| mbf | ncnn | int8 | celeba | 5000 | 1 | 0.01 | 0.4699 | 0.03654 | 0.9014 | 0.01002 | 0.5066 | 5 | 3.938e+04 |
+| mbf | ncnn | int8 | celeba | 5000 | 5 | 0.001 | 0.9183 | 0.02478 | 0.9635 | 0.001016 | 0.7947 | 5 | 3.938e+04 |
+| mbf | ncnn | int8 | celeba | 5000 | 5 | 0.01 | 0.3587 | 0.05592 | 0.9635 | 0.01002 | 0.6145 | 5 | 3.938e+04 |
+| mbf | ort | fp32 | - | 100 | 1 | 0.001 | 0.1131 | 0.02831 | 0.9568 | 0.001009 | 0.3587 | 5 | 8.424e+04 |
+| mbf | ort | fp32 | - | 100 | 1 | 0.01 | 0.06994 | 0.02506 | 0.9568 | 0.01001 | 0.2968 | 5 | 8.424e+04 |
+| mbf | ort | fp32 | - | 100 | 5 | 0.001 | 0.04219 | 0.008173 | 0.9824 | 0.001009 | 0.3872 | 5 | 8.424e+04 |
+| mbf | ort | fp32 | - | 100 | 5 | 0.01 | 0.02832 | 0.008698 | 0.9824 | 0.01001 | 0.3196 | 5 | 8.424e+04 |
+| mbf | ort | fp32 | - | 1000 | 1 | 0.001 | 0.7021 | 0.06011 | 0.9389 | 0.00101 | 0.6079 | 5 | 7.601e+04 |
+| mbf | ort | fp32 | - | 1000 | 1 | 0.01 | 0.1259 | 0.01134 | 0.9389 | 0.01001 | 0.3563 | 5 | 7.601e+04 |
+| mbf | ort | fp32 | - | 1000 | 5 | 0.001 | 0.598 | 0.09103 | 0.9722 | 0.00101 | 0.7062 | 5 | 7.601e+04 |
+| mbf | ort | fp32 | - | 1000 | 5 | 0.01 | 0.04327 | 0.0048 | 0.9722 | 0.01001 | 0.3818 | 5 | 7.601e+04 |
+| mbf | ort | fp32 | - | 5000 | 1 | 0.001 | 0.9335 | 0.004523 | 0.9215 | 0.001016 | 0.7289 | 5 | 3.938e+04 |
+| mbf | ort | fp32 | - | 5000 | 1 | 0.01 | 0.4649 | 0.03155 | 0.9215 | 0.01002 | 0.5271 | 5 | 3.938e+04 |
+| mbf | ort | fp32 | - | 5000 | 5 | 0.001 | 0.9189 | 0.01976 | 0.9663 | 0.001016 | 0.809 | 5 | 3.938e+04 |
+| mbf | ort | fp32 | - | 5000 | 5 | 0.01 | 0.357 | 0.05219 | 0.9663 | 0.01002 | 0.6333 | 5 | 3.938e+04 |
+| mbf | ort | int8 | celeba | 100 | 1 | 0.001 | 0.1393 | 0.02516 | 0.9565 | 0.001009 | 0.3618 | 5 | 8.424e+04 |
+| mbf | ort | int8 | celeba | 100 | 1 | 0.01 | 0.08316 | 0.02863 | 0.9565 | 0.01001 | 0.2996 | 5 | 8.424e+04 |
+| mbf | ort | int8 | celeba | 100 | 5 | 0.001 | 0.04635 | 0.009834 | 0.981 | 0.001009 | 0.3908 | 5 | 8.424e+04 |
+| mbf | ort | int8 | celeba | 100 | 5 | 0.01 | 0.03133 | 0.008512 | 0.981 | 0.01001 | 0.3243 | 5 | 8.424e+04 |
+| mbf | ort | int8 | celeba | 1000 | 1 | 0.001 | 0.6923 | 0.06486 | 0.9325 | 0.00101 | 0.5768 | 5 | 7.601e+04 |
+| mbf | ort | int8 | celeba | 1000 | 1 | 0.01 | 0.1532 | 0.0109 | 0.9325 | 0.01001 | 0.3575 | 5 | 7.601e+04 |
+| mbf | ort | int8 | celeba | 1000 | 5 | 0.001 | 0.5734 | 0.1028 | 0.9711 | 0.00101 | 0.6765 | 5 | 7.601e+04 |
+| mbf | ort | int8 | celeba | 1000 | 5 | 0.01 | 0.04975 | 0.005115 | 0.9711 | 0.01001 | 0.3858 | 5 | 7.601e+04 |
+| mbf | ort | int8 | celeba | 5000 | 1 | 0.001 | 0.9324 | 0.005881 | 0.9087 | 0.001016 | 0.6988 | 5 | 3.938e+04 |
+| mbf | ort | int8 | celeba | 5000 | 1 | 0.01 | 0.4699 | 0.03429 | 0.9087 | 0.01002 | 0.5024 | 5 | 3.938e+04 |
+| mbf | ort | int8 | celeba | 5000 | 5 | 0.001 | 0.9152 | 0.02407 | 0.9645 | 0.001016 | 0.7863 | 5 | 3.938e+04 |
+| mbf | ort | int8 | celeba | 5000 | 5 | 0.01 | 0.3537 | 0.04211 | 0.9645 | 0.01002 | 0.6103 | 5 | 3.938e+04 |
+
+## Tab. 5b — E3 por grupo (Male), N = 10³, FPIR global de 1%
+
+FNIR e FPIR de cada grupo no τ global (plano, F7-T3).
+
+| extrator | motor | precisao | k | grupo | fnir_media | fnir_desvio | fpir_obtido_media |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| edgeface_xs | ort | fp32 | 1 | female | 0.1863 | 0.01342 | 0.01417 |
+| edgeface_xs | ort | fp32 | 1 | male | 0.0983 | 0.01092 | 0.004537 |
+| edgeface_xs | ort | fp32 | 5 | female | 0.06953 | 0.006388 | 0.01416 |
+| edgeface_xs | ort | fp32 | 5 | male | 0.02968 | 0.002335 | 0.004555 |
+| edgeface_xs | ort | int8 | 1 | female | 0.488 | 0.01055 | 0.01429 |
+| edgeface_xs | ort | int8 | 1 | male | 0.2934 | 0.0113 | 0.004378 |
+| edgeface_xs | ort | int8 | 5 | female | 0.1747 | 0.01078 | 0.0147 |
+| edgeface_xs | ort | int8 | 5 | male | 0.08235 | 0.003825 | 0.003842 |
+| mbf | ncnn | fp32 | 1 | female | 0.1602 | 0.01226 | 0.01458 |
+| mbf | ncnn | fp32 | 1 | male | 0.07641 | 0.01068 | 0.004 |
+| mbf | ncnn | fp32 | 5 | female | 0.05787 | 0.006438 | 0.01439 |
+| mbf | ncnn | fp32 | 5 | male | 0.02282 | 0.003545 | 0.004245 |
+| mbf | ncnn | int8 | 1 | female | 0.2175 | 0.0118 | 0.01455 |
+| mbf | ncnn | int8 | 1 | male | 0.1095 | 0.01332 | 0.00403 |
+| mbf | ncnn | int8 | 5 | female | 0.0712 | 0.00689 | 0.01419 |
+| mbf | ncnn | int8 | 5 | male | 0.03032 | 0.003389 | 0.004513 |
+| mbf | ort | fp32 | 1 | female | 0.1602 | 0.01226 | 0.01458 |
+| mbf | ort | fp32 | 1 | male | 0.07641 | 0.01068 | 0.004 |
+| mbf | ort | fp32 | 5 | female | 0.05787 | 0.006438 | 0.01439 |
+| mbf | ort | fp32 | 5 | male | 0.02282 | 0.003545 | 0.004245 |
+| mbf | ort | int8 | 1 | female | 0.1933 | 0.01182 | 0.01467 |
+| mbf | ort | int8 | 1 | male | 0.09537 | 0.01004 | 0.003878 |
+| mbf | ort | int8 | 5 | female | 0.06552 | 0.00702 | 0.01433 |
+| mbf | ort | int8 | 5 | male | 0.02764 | 0.002885 | 0.004324 |
+
+## Tab. 5c — Sensibilidade do INT8 à calibração (E3, N = 10³, FPIR de 1%)
+
+FNIR médio com os INT8 calibrados no CelebA (oficiais) e no LFW (arquivados, D33).
+
+| extrator | motor | k | fnir_media_celeba | fnir_media_lfw |
+| --- | --- | --- | --- | --- |
+| edgeface_xs | ort | 1 | 0.4083 | 0.4079 |
+| edgeface_xs | ort | 5 | 0.1364 | 0.1325 |
+| mbf | ncnn | 1 | 0.1733 | 0.165 |
+| mbf | ncnn | 5 | 0.05418 | 0.05248 |
+| mbf | ort | 1 | 0.1532 | 0.1433 |
+| mbf | ort | 5 | 0.04975 | 0.04689 |
+
+## H2 — INT8 × FP32 no extrator
+
+Redução do p50 (E1, 4 threads, IC95% combinado de forma conservadora) e perda de TPIR a FPIR de 1% (E3, N = 10³, k = 1). Regra da §7.4. Fonte do E3: resultados/E3_20261129. Se for o E3 do notebook, EdgeFace-XS INT8 e MBF NCNN INT8 são provisórios (paridade reprovada, D34); o definitivo usa os embeddings do Pi (E3pi).
+
+| extrator | motor | p50_fp32_ms | p50_int8_ms | reducao_pct | reducao_ic95 | tpir_fp32 | tpir_int8 | perda_pp | reducao_abaixo_30 | perda_ate_1pp | h2_sustentada |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mbf | ort | 16.71 | 24.06 | -44.03 | [-45.7; -43.3] | 0.8741 | 0.8468 | 2.727 | True | False | False |
+| mbf | ncnn | 17.83 | 15.54 | 12.87 | [11.7; 13.7] | 0.8741 | 0.8267 | 4.738 | True | False | False |
+| edgeface_xs | ort | 7.826 | 8.743 | -11.73 | [-12.9; -10.9] | 0.8497 | 0.5917 | 25.81 | True | False | False |
+
+## Tab. E2det — detectores: taxa de detecção, concordância e tempo (D3, D36)
+
+Taxa contra as anotações (erro de Jesorsky ≤ 0,25): CelebA alinhado e ChokePoint S2–S4 (1.000 cada), 640×640; concordância com a referência (IoU ≥ 0,9); p50 do E1 a 4 threads.
+
+| detector | motor | precisao | celeba | chokepoint | rostos_casados_iou09 | erro_medio_pontos_px | p50_total_ms |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| facedetectoryn | ocv | fp32 | 0.975 | 0.71 |  |  | 37.37 |
+| scrfd500m | ncnn | fp32 | 0.994 | 0.989 | 1 | 0 | 83.36 |
+| scrfd500m | ncnn | int8 | 0.993 | 0.987 | 0.998 | 0.779 | 42.09 |
+| scrfd500m | ort | fp32 | 0.994 | 0.989 |  |  | 52.29 |
+| scrfd500m | ort | int8 | 0.993 | 0.942 | 0.995 | 0.459 | 35.67 |
+| yunet | ncnn | fp32 | 0.975 | 0.71 | 1 | 0 | 56.46 |
+| yunet | ncnn | int8 | 0.975 | 0.664 | 0.9888 | 0.482 | 47.65 |
+| yunet | ort | fp32 | 0.975 | 0.71 | 1 | 0 | 40.37 |
+| yunet | ort | int8 | 0.976 | 0.6 | 0.9767 | 0.708 | 26.32 |
+
+## Tab. O1 — taxa de detecção no ChokePoint × entrada do detector (F8-T3)
+
+Regra: a menor entrada com taxa a até 2 p.p. da cheia. SCRFD-500M no NCNN em formas estáticas (D36): tempo das formas reduzidas no E1o1ncnn (tab3_e1_o1ncnn.csv).
+
+| detector | motor | precisao | entrada | taxa_deteccao | p50_total_ms |
+| --- | --- | --- | --- | --- | --- |
+| facedetectoryn | ocv | fp32 | 640x480 | 0.904 | 26.49 |
+| scrfd500m | ort | fp32 | 640x480 | 0.99 | 38.27 |
+| scrfd500m | ort | int8 | 640x480 | 0.942 | 25.76 |
+| facedetectoryn | ocv | fp32 | 480x360 | 0.863 | 13.97 |
+| scrfd500m | ort | fp32 | 480x360 | 0.988 | 22.2 |
+| scrfd500m | ort | int8 | 480x360 | 0.668 | 14.54 |
+| facedetectoryn | ocv | fp32 | 320x240 | 0.608 | 5.682 |
+| scrfd500m | ort | fp32 | 320x240 | 0.967 | 9.068 |
+| scrfd500m | ort | int8 | 320x240 | 0.263 | 5.946 |
+| facedetectoryn | ocv | fp32 | 160x120 | 0.128 | 1.505 |
+| scrfd500m | ort | fp32 | 160x120 | 0.652 | 3.123 |
+| scrfd500m | ort | int8 | 160x120 | 0.005 | 1.973 |
+| scrfd500m | ncnn | fp32 | 640x640 | 0.989 | 83.36 |
+| scrfd500m | ncnn | int8 | 640x640 | 0.987 | 42.09 |
+| scrfd500m | ncnn | fp32 | 480x384 | 0.988 | 32.59 |
+| scrfd500m | ncnn | int8 | 480x384 | 0.983 | 17.38 |
+| scrfd500m | ncnn | fp32 | 320x256 | 0.967 | 11.72 |
+| scrfd500m | ncnn | int8 | 320x256 | 0.958 | 6.968 |
+| scrfd500m | ncnn | fp32 | 160x128 | 0.652 | 3.047 |
+| scrfd500m | ncnn | int8 | 160x128 | 0.61 | 2.322 |
+
+## Tab. O1-LFW — taxa de detecção × resolução (LFW, complementar; D26/D32)
+
+Regra do plano: menor resolução a até 2 p.p. da cheia.
+
+| detector | resolucao_equivalente | taxa_deteccao | largura_mediana_rosto_px_entrada | escolhida_pela_regra |
+| --- | --- | --- | --- | --- |
+| facedetectoryn | 640x480 | 1 | 92.9 | False |
+| facedetectoryn | 480x360 | 0.996 | 69.7 | False |
+| facedetectoryn | 320x240 | 0.991 | 46.5 | True |
+| facedetectoryn | 160x120 | 0.6315 | 23.2 | False |
+| scrfd500m_ort_fp32 | 640x480 | 1 | 92.9 | False |
+| scrfd500m_ort_fp32 | 480x360 | 1 | 69.7 | False |
+| scrfd500m_ort_fp32 | 320x240 | 1 | 46.5 | False |
+| scrfd500m_ort_fp32 | 160x120 | 0.9995 | 23.2 | True |

@@ -1,0 +1,10 @@
+detector,motor,precisao,celeba,chokepoint,rostos_casados_iou09,erro_medio_pontos_px,p50_total_ms
+facedetectoryn,ocv,fp32,0.975,0.71,,,37.3656185
+scrfd500m,ncnn,fp32,0.994,0.989,1.0,0.0,83.36134225
+scrfd500m,ncnn,int8,0.993,0.987,0.998,0.779,42.085173499999996
+scrfd500m,ort,fp32,0.994,0.989,,,52.292313
+scrfd500m,ort,int8,0.993,0.942,0.995,0.459,35.6713225
+yunet,ncnn,fp32,0.975,0.71,1.0,0.0,56.4618225
+yunet,ncnn,int8,0.975,0.664,0.9888,0.482,47.6505835
+yunet,ort,fp32,0.975,0.71,1.0,0.0,40.37369975
+yunet,ort,int8,0.976,0.6,0.9767,0.708,26.317783499999997
