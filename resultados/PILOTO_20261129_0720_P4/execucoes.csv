@@ -1,0 +1,4 @@
+run_id,config,inicio_utc,fim_utc,temp_inicio_c,throttled_antes,throttled_depois,valida,motivo
+mbf_ort_fp32_t4_semsysmon_r02,mbf_ort_fp32_t4_semsysmon,2026-11-29T10:27:33.752+00:00,2026-11-29T10:27:51.228+00:00,70.50,0x80000,0x80000,True,
+mbf_ort_fp32_t4_semsysmon_r03,mbf_ort_fp32_t4_semsysmon,2026-11-29T10:27:53.229+00:00,2026-11-29T10:28:10.737+00:00,68.30,0x80000,0x80000,True,
+mbf_ort_fp32_t4_semsysmon_r01,mbf_ort_fp32_t4_semsysmon,2026-11-29T10:28:12.738+00:00,2026-11-29T10:28:30.184+00:00,67.75,0x80000,0x80000,True,

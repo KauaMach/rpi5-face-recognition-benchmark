@@ -1,0 +1,4 @@
+# P4 (custo do sysmon): a mesma configuração sem o sysmon; comparar com mbf_ort_fp32_t4 do piloto (com sysmon).
+protocolo: {exp_id: PILOTO_P4, repeticoes: 3, semente: 3, W: 0, M: 1000, T0_c: 75, espera_max_s: 120, n_entradas: 200, spinning: 1, cooler: ativo, sysmon: false}
+configuracoes:
+  - {id: mbf_ort_fp32_t4_semsysmon, modelo: mbf, motor: ort, precisao: fp32, threads: 4}

@@ -1,0 +1,8 @@
+# Piloto curto (D23; plano F6-T1): W = 0 e M = 1000 para medir o aquecimento; 3 execuções por configuração.
+protocolo: {exp_id: PILOTO, repeticoes: 3, semente: 2, W: 0, M: 1000, T0_c: 75, espera_max_s: 120, n_entradas: 200, spinning: 1, cooler: ativo}
+configuracoes:
+  - {id: yunet_ort_fp32_t4, modelo: yunet, motor: ort, precisao: fp32, threads: 4, entrada: [640, 640]}
+  - {id: yunet_ort_int8_t4, modelo: yunet, motor: ort, precisao: int8, threads: 4, entrada: [640, 640]}
+  - {id: mbf_ort_fp32_t4, modelo: mbf, motor: ort, precisao: fp32, threads: 4}
+  - {id: mbf_ort_int8_t4, modelo: mbf, motor: ort, precisao: int8, threads: 4}
+  - {id: mbf_ort_fp32_t4_spin0, modelo: mbf, motor: ort, precisao: fp32, threads: 4, spinning: 0}

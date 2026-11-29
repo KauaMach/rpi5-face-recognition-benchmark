@@ -1,6 +1,6 @@
-# Protocolo de medição (PROTOCOLO.md) — RASCUNHO
+# Protocolo de medição (PROTOCOLO.md) — CONGELADO (F6-T2, 29/11/2026; protocolo curto, D23)
 
-**Estado:** rascunho do F0-T4 (28/11/2026). Os valores marcados "a fixar no piloto" são definidos no F6-T1 e congelados no F6-T2, com o commit `F6-T2: protocolo congelado` e a aprovação do autor no `DECISOES.md`. Depois do congelamento, qualquer mudança exige registro no `DECISOES.md` e aprovação do autor; resultados de antes e de depois da mudança não se misturam (plano, §0, regra 10).
+**Estado:** congelado no F6-T2 em 29/11/2026, com os valores do piloto curto (`analise/piloto.md`; D23, D29). Antes era o rascunho do F0-T4 (28/11/2026). Os valores foram definidos no F6-T1 e congelados no F6-T2, com o commit `F6-T2: protocolo congelado` e a aprovação do autor no `DECISOES.md`. Depois do congelamento, qualquer mudança exige registro no `DECISOES.md` e aprovação do autor; resultados de antes e de depois da mudança não se misturam (plano, §0, regra 10).
 
 ## 1. Condições fixas (RNF5; plano, §3.1 e F1-T2)
 
@@ -13,20 +13,20 @@
 - Medição só com a árvore Git limpa; o manifesto registra o commit (`GIT_COMMIT`).
 - Temperatura ambiente anotada no início de cada sessão (obrigatória no E6).
 
-## 2. Parâmetros a fixar no piloto (F6-T1)
+## 2. Parâmetros fixados no piloto (F6-T1)
 
 | Parâmetro | Como fixar (plano, F6-T1) | Valor |
 | --- | --- | --- |
-| W (aquecimento) | 5 execuções × 1.000 iterações; W = primeira iteração em que a mediana móvel (janela de 20) fica a ±2% da mediana final, mais 50% de folga | a fixar no piloto |
-| M (iterações medidas por execução) | menor M que dá IC95% da mediana da execução dentro de ±1% | a fixar no piloto |
-| Repetições | 30; se o IC95% da mediana entre execuções passar de ±5%, 50 | a fixar no piloto |
-| T₀ | temperatura ociosa estável + 5 °C, medida | a fixar no piloto |
-| Espera entre execuções | até a temperatura voltar a T₀ | a fixar no piloto |
-| Custo do sysmon (P4) | mediana com e sem sysmon; diferença < 1% | a fixar no piloto |
-| `allow_spinning` do ONNX Runtime | 0 ou 1: menor p50 com acurácia LFW igual | a fixar no piloto |
-| Ativação INT8 do ONNX Runtime | `QUInt8` ou `QInt8`: menor p50 com acurácia LFW igual | a fixar no piloto |
-| Energia estimada (PMIC) | potência ociosa; janela ≥ 60 s; intervalo real de amostragem (I10) | a fixar no piloto |
-| Duração de E1–E6 | estimada com os valores acima, para revisar o cronograma | a fixar no piloto |
+| W (aquecimento) | 5 execuções × 1.000 iterações; W = primeira iteração em que a mediana móvel (janela de 20) fica a ±2% da mediana final, mais 50% de folga | **29 iterações** (W da execução = 19 em todas; ⌈1,5 × 19⌉) |
+| M (iterações medidas por execução) | menor M que dá IC95% da mediana da execução dentro de ±1% | **200 iterações** (mínimo pela regra: 20; D29) |
+| Repetições | 30; se o IC95% da mediana entre execuções passar de ±5%, 50 | **10** (D23, protocolo curto; P1 reprovado até as 30 repetições) |
+| T₀ | temperatura ociosa estável + 5 °C, medida | **63 °C** (ociosa média 57,9 °C no F1-T6 + 5 °C) |
+| Espera entre execuções | até a temperatura voltar a T₀ | **até T₀, no máximo 300 s; acima disso a execução roda e fica inválida** |
+| Custo do sysmon (P4) | mediana com e sem sysmon; diferença < 1% | **+0,78%** (MBF ORT FP32, 4 threads): ok |
+| `allow_spinning` do ONNX Runtime | 0 ou 1: menor p50 com acurácia LFW igual | **1** (p50 16,75 ms contra 17,27 ms com 0) |
+| Ativação INT8 do ONNX Runtime | `QUInt8` ou `QInt8`: menor p50 com acurácia LFW igual | **QUInt8** (saídas idênticas às do QInt8 no Pi, I5; D29) |
+| Energia estimada (PMIC) | potência ociosa; janela ≥ 60 s; intervalo real de amostragem (I10) | **ociosa 2,699 W (estimada pelo PMIC, F1-T6); janela ≥ 60 s; 1,01 amostra/s** |
+| Duração de E1–E6 | estimada com os valores acima, para revisar o cronograma | **E1: 57 configurações × 10 = 570 execuções; cerca de 5 h** |
 
 ## 3. Execução
 
@@ -36,7 +36,7 @@
 - O *runner* retoma de onde parou (não repete `run_id` concluído) e grava `FIM` ao terminar.
 - O manifesto registra as variáveis de ambiente e as opções dos motores:
   - `OMP_NUM_THREADS` e `OPENBLAS_NUM_THREADS` (= 1 na busca, F5-T2);
-  - ONNX Runtime: `intra_op_num_threads` = n, `inter_op_num_threads` = 1, execução sequencial, otimização de grafo `ORT_ENABLE_ALL`, `allow_spinning` (a fixar no piloto);
+  - ONNX Runtime: `intra_op_num_threads` = n, `inter_op_num_threads` = 1, execução sequencial, otimização de grafo `ORT_ENABLE_ALL`, `allow_spinning` = 1;
   - NCNN: `num_threads` = n, Vulkan desligado, FP16 desligado em todas as condições (armazenamento, aritmética e *packed*), `use_int8_inference` conforme a precisão.
 
 ## 4. Descarte
