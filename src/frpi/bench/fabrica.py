@@ -1,10 +1,13 @@
 """Fábrica de detectores e extratores a partir da configuração (modelo, motor, precisão, threads, entrada).
 
 Confere o SHA-256 de cada arquivo contra `configs/modelos.sha256` antes de carregar (SEG1).
+Com `FRPI_INT8=lfw_D25` no ambiente, os INT8 vêm de `<modelos>/int8_lfw_D25/` (calibrados no LFW e arquivados, D33),
+conferidos contra `configs/modelos_int8_lfw_D25.sha256`; serve só para a análise de sensibilidade do E3.
 Extratores devolvem `extrair(recorte) -> (embedding L2, tempos{ext_pre, ext_inf, ext_pos})`.
 """
 from __future__ import annotations
 
+import os
 import time
 from pathlib import Path
 
@@ -33,6 +36,10 @@ def arquivos(modelo: str, motor: str, precisao: str) -> list[Path]:
     else:
         rel = [f"int8/{modelo}_int8.param", f"int8/{modelo}_int8.bin"]
     shas = _shas()
+    if os.environ.get("FRPI_INT8") == "lfw_D25":
+        arq = {l.split()[1]: l.split()[0] for l in (RAIZ_REPO / "configs" / "modelos_int8_lfw_D25.sha256").read_text().splitlines() if l.strip()}
+        return [verificar_modelo(C["modelos"] / r.replace("int8/", "int8_lfw_D25/", 1), arq[r]) if r.startswith("int8/")
+                else verificar_modelo(C["modelos"] / r, shas[r]) for r in rel]
     return [verificar_modelo(C["modelos"] / r, shas[r]) for r in rel]
 
 
