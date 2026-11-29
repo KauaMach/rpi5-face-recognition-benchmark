@@ -27,18 +27,20 @@ from frpi.gallery import Galeria, template  # noqa: E402
 from frpi.io.lfw import ler_pares  # noqa: E402
 
 COLS = ["exp_id", "extrator", "motor", "precisao", "k", "sorteio", "n_galeria", "fpir_alvo", "fpir_obtido", "fnir",
-        "tpir_rank1", "limiar", "n_cadastradas", "n_nao_cadastradas", "grupo", "sondas_sem_deteccao"]
+        "tpir_rank1", "limiar", "n_cadastradas", "n_nao_cadastradas", "grupo", "sondas_sem_deteccao", "pessoas_sem_cadastro"]
 
 
 def avaliar_bloco(E: dict, b: dict):
-    ids = list(b["galeria"])
+    """Pessoas sem nenhuma imagem de cadastro detectada saem da galeria; as sondas delas contam como sem detecção."""
+    ids = [p for p in b["galeria"] if any(a in E for a in b["cadastro"][p])]
+    fora = len(b["galeria"]) - len(ids)
     T = np.stack([template(np.stack([E[a] for a in b["cadastro"][p] if a in E])) for p in ids])
     gal = Galeria(T, ids)
     pos = {p: i for i, p in enumerate(ids)}
     cad, verd, sem = [], [], 0
     for p, arqs in b["sondas_cadastradas"].items():
         for a in arqs:
-            if a in E:
+            if a in E and p in pos:
                 cad.append(E[a]); verd.append(pos[p])
             else:
                 sem += 1
@@ -46,7 +48,7 @@ def avaliar_bloco(E: dict, b: dict):
     sem += sum(1 for a in b["sondas_nao_cadastradas"] if a not in E)
     i_c, s_c = gal.buscar_lote(np.stack(cad)); _, s_n = gal.buscar_lote(np.stack(nao))
     acerto = i_c == np.array(verd)
-    return s_c, acerto, s_n, sem
+    return s_c, acerto, s_n, sem, fora
 
 
 def main():
@@ -68,13 +70,13 @@ def main():
         z = np.load(npz); E = dict(zip(z["arquivos"].tolist(), z["emb"]))
         base = {"exp_id": "E3", "extrator": modelo, "motor": motor, "precisao": prec, "grupo": "todos"}
         for b in blocos:
-            s_c, acerto, s_n, sem = avaliar_bloco(E, b)
+            s_c, acerto, s_n, sem, fora = avaliar_bloco(E, b)
             for alvo in (0.01, 0.001):
                 t = tau_para_fpir(s_n, alvo)
                 wa.writerow({**base, "k": b["k"], "sorteio": b["sorteio"], "n_galeria": b["n"], "fpir_alvo": alvo,
                              "fpir_obtido": f"{fpir(s_n, t):.6f}", "fnir": f"{fnir(s_c, acerto, t):.6f}",
                              "tpir_rank1": f"{acerto.mean():.6f}", "limiar": f"{t:.6f}", "n_cadastradas": len(s_c),
-                             "n_nao_cadastradas": len(s_n), "sondas_sem_deteccao": sem})
+                             "n_nao_cadastradas": len(s_n), "sondas_sem_deteccao": sem, "pessoas_sem_cadastro": fora})
             for tau, fp, fn in det(s_c, acerto, s_n, 100):
                 wd.writerow([modelo, motor, prec, b["k"], b["sorteio"], b["n"], f"{tau:.5f}", f"{fp:.6f}", f"{fn:.6f}"])
         rel = lambda p: str(p.relative_to(raiz))  # noqa: E731
