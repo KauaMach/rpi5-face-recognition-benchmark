@@ -35,7 +35,7 @@ def git_commit(raiz: Path = RAIZ_REPO) -> str | None:
     """Commit do código. No notebook (há .git): o HEAD, só com a árvore limpa. No Pi (sem .git): o GIT_COMMIT
     gravado pelo sync_pi.sh. Sem um deles, None (o modo de medição recusa)."""
     if (raiz / ".git").exists():
-        if _cmd("git", "-C", str(raiz), "status", "--porcelain"):
+        if _cmd("git", "-C", str(raiz), "status", "--porcelain", "--untracked-files=no"):
             return None
         return _cmd("git", "-C", str(raiz), "rev-parse", "HEAD") or None
     arq = raiz / "GIT_COMMIT"
