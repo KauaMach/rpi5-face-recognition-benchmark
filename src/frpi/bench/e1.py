@@ -48,8 +48,80 @@ def entradas(modelo: str, n: int):
     return [cv2.imread(str(C["dados"] / "lfw_sk" / "lfw_home" / a)) for a in arqs]
 
 
+def executar_video(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path) -> None:
+    """Uma execução do pipeline de vídeo (E4, E5a, E5; F8): trecho do ChokePoint em RAM, janela por tempo."""
+    from frpi import manifest
+    from frpi.bench import fabrica
+    from frpi.gallery import Galeria
+    from frpi.pipeline import video
+    C = caminhos()
+    det_cfg = (cfg["detector"], cfg["motor_det"], cfg["prec_det"])
+    ext_cfg = (cfg["extrator"], cfg["motor_ext"], cfg["prec_ext"])
+    paralelo = bool(cfg.get("paralelo", False))
+    nd = int(cfg.get("nucleos_det", 2))
+    thr_det, thr_ext = (nd, 4 - nd) if paralelo else (int(cfg["threads"]), int(cfg["threads"]))
+    entrada = tuple(cfg.get("entrada", [640, 480]))
+    arqs = [a for p in (det_cfg, ext_cfg) for a in fabrica.arquivos(*p)]
+    shas = fabrica._shas()
+    mods = {str(a): (str(a), shas.get(str(a.relative_to(C["modelos"])), "")) for a in arqs}
+    gal_arq = C["dados"] / "galerias" / f"{ext_cfg[0]}_{ext_cfg[1]}_{ext_cfg[2]}.npz"
+    man = manifest.coletar(run_id, prot["exp_id"], {"config": cfg, "protocolo": prot, "rep": rep}, mods,
+                           splits=[str(RAIZ_REPO / "configs" / "splits" / "chokepoint.json")],
+                           condicoes={"cooler": prot.get("cooler", "ativo")}, medicao=prot.get("medicao", True))
+    ck = C["dados"] / "chokepoint" / "ex"
+    quadros, gts, nums = video.carregar_trecho(ck, cfg["seq"], cfg.get("n_quadros"))
+    z = np.load(gal_arq)
+    T, ids = z["templates"], z["ids"].tolist()
+    tau = float(cfg["tau"])
+    spin = int(cfg.get("spinning", prot.get("spinning", 1)))
+    otim = cfg.get("otimizacoes", "nenhuma")
+    base = {"exp_id": prot["exp_id"], "run_id": run_id, "rep": rep, "modelo": f"{det_cfg[0]}+{ext_cfg[0]}", "extrator": ext_cfg[0],
+            "motor": f"{det_cfg[1]}+{ext_cfg[1]}", "precisao": f"{det_cfg[2]}+{ext_cfg[2]}",
+            "threads": f"{thr_det}+{thr_ext}" if paralelo else thr_det, "entrada": f"{entrada[0]}x{entrada[1]}",
+            "n_galeria": len(ids), "otimizacoes": otim, "cooler": prot.get("cooler", "ativo")}
+    arq_brutos = saida / "brutos" / f"{run_id}.csv.gz"
+    arq_brutos.unlink(missing_ok=True)
+
+    class _Esc:
+        def __init__(self):
+            self.w = EscritorDesempenho(arq_brutos)
+
+        def linha(self, it, tempos):
+            ts = f"{time.time():.6f}"
+            for etapa, ns in tempos.items():
+                self.w.escrever(**base, iter=it, etapa=etapa, ns=ns, timestamp=ts)
+
+        def fechar(self):
+            self.w.fechar()
+
+    def cria_det():
+        return fabrica.criar(*det_cfg, thr_det, entrada=entrada, spinning=spin)
+
+    def cria_dec():
+        return video.Decisor(fabrica.criar(*ext_cfg, thr_ext, spinning=spin), Galeria(T, ids), tau)
+
+    r = video.rodar(cria_det, cria_dec, _Esc, quadros, gts, nums, float(prot.get("duracao_s", 70)), int(prot["W"]),
+                    int(cfg.get("K", 1)), paralelo=paralelo, nucleos_det=list(range(nd)) if paralelo else None,
+                    nucleos_ext=list(range(nd, 4)) if paralelo else None, max_quadros=cfg.get("max_quadros"))
+    import json as _json
+    conhecidas = set(_json.loads((RAIZ_REPO / "configs" / "splits" / "chokepoint.json").read_text())["conhecidas"])
+    linhas = video.avaliar_trilhas(r["gt_trilha"], r["decisao"], ids, conhecidas)
+    (saida / "trilhas").mkdir(exist_ok=True)
+    with open(saida / "trilhas" / f"{run_id}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["tid", "quadros", "quadros_com_gt", "pessoa", "conhecida", "decisao", "escore", "acerto"])
+        w.writeheader(); w.writerows(linhas)
+    rss = (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss + resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss) / 1024
+    man["observacoes"] = {"rss_pico_mb": rss, "n_quadros_trecho": len(quadros), "quadros_medidos": r["quadros_medidos"],
+                         "extracoes_medidas": r["extracoes_medidas"], "rostos_medidos": r["rostos_medidos"],
+                         "trilhas_com_decisao": r["trilhas_com_decisao"], "voltas": r["voltas"],
+                         "duracao_medida_s": r["duracao_medida_s"], "galeria": str(gal_arq), "tau": tau}
+    manifest.gravar(man, saida / "manifest")
+
+
 def executar(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path) -> None:
     """Uma execução (processo novo)."""
+    if cfg["modelo"] == "video":
+        return executar_video(cfg, prot, run_id, rep, saida)
     from frpi import manifest
     from frpi.bench import fabrica
     thr = int(cfg["threads"])
