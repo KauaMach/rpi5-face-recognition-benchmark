@@ -1,0 +1,6 @@
+# I9 (F5-T4): pipeline paralelo (O3, 2:2) × sequencial na referência pública (SCRFD-500M + MBF, ORT FP32; D22),
+# 600 primeiros quadros de P1E_S2_C1, uma volta (max_quadros), sem aquecimento. τ do E3 (N = 10³, k = 5, FPIR 1%).
+protocolo: {exp_id: I9, repeticoes: 1, semente: 20261129, W: 0, duracao_s: 9999, T0_c: 63.0, espera_max_s: 300, spinning: 1, cooler: ativo, sysmon: false}
+configuracoes:
+- {id: seq, modelo: video, detector: scrfd500m, motor_det: ort, prec_det: fp32, extrator: mbf, motor_ext: ort, prec_ext: fp32, threads: 4, entrada: [640, 480], seq: P1E_S2_C1, n_quadros: 600, max_quadros: 600, K: 1, tau: 0.381786, otimizacoes: nenhuma}
+- {id: par, modelo: video, detector: scrfd500m, motor_det: ort, prec_det: fp32, extrator: mbf, motor_ext: ort, prec_ext: fp32, threads: 4, entrada: [640, 480], seq: P1E_S2_C1, n_quadros: 600, max_quadros: 600, K: 1, tau: 0.381786, paralelo: true, nucleos_det: 2, otimizacoes: O3}

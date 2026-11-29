@@ -1,0 +1,3 @@
+run_id,config,inicio_utc,fim_utc,temp_inicio_c,throttled_antes,throttled_depois,valida,motivo
+par_r01,par,2026-11-29T14:14:07.319+00:00,2026-11-29T14:15:36.516+00:00,71.60,0x80000,0x80000,False,temp_inicial_acima_de_T0
+seq_r01,seq,2026-11-29T14:20:36.655+00:00,2026-11-29T14:23:10.457+00:00,72.15,0x80000,0x80000,False,temp_inicial_acima_de_T0

@@ -1,0 +1,11 @@
+{
+ "trilhas": 6,
+ "decisoes_diferentes": 0,
+ "maior_diferenca_escore": 2.9999999999752447e-06,
+ "quadros_seq": 600,
+ "quadros_par": 600,
+ "extracoes_seq": 387,
+ "extracoes_par": 387,
+ "sem_quadro_perdido_ou_repetido": true,
+ "I9": "ok"
+}
