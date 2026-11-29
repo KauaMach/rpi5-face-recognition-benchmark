@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="2.873" timestamp="2026-11-29T07:38:51.237571-03:00" hostname="fedora"><testcase classname="tests.integration.test_pipeline_int" name="test_i8_pipeline_igual_as_chamadas_isoladas" time="2.665" /></testsuite></testsuites>

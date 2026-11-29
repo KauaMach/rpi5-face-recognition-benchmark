@@ -52,19 +52,35 @@ def executar(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path) -> None:
     """Uma execução (processo novo)."""
     from frpi import manifest
     from frpi.bench import fabrica
-    modelo, motor, prec, thr = cfg["modelo"], cfg["motor"], cfg["precisao"], int(cfg["threads"])
+    thr = int(cfg["threads"])
     entrada = tuple(cfg.get("entrada", [640, 640]))
-    arqs = fabrica.arquivos(modelo, motor, prec)
+    pipeline = cfg["modelo"] == "pipeline"
+    if pipeline:  # E4i (D30): detector + extrator + busca + decisão sobre imagens paradas
+        partes = [(cfg["detector"], cfg["motor_det"], cfg["prec_det"]), (cfg["extrator"], cfg["motor_ext"], cfg["prec_ext"])]
+        modelo = f"{cfg['detector']}+{cfg['extrator']}"; motor = f"{cfg['motor_det']}+{cfg['motor_ext']}"; prec = f"{cfg['prec_det']}+{cfg['prec_ext']}"
+    else:
+        modelo, motor, prec = cfg["modelo"], cfg["motor"], cfg["precisao"]
+        partes = [(modelo, motor, prec)]
+    arqs = [a for m_, mo_, pr_ in partes for a in fabrica.arquivos(m_, mo_, pr_)]
     shas = fabrica._shas()
     mods = {str(a): (str(a), shas[str(a.relative_to(caminhos()["modelos"]))]) for a in arqs}
     man = manifest.coletar(run_id, prot["exp_id"], {"config": cfg, "protocolo": prot, "rep": rep}, mods,
                            splits=[str(RAIZ_REPO / "configs" / "splits" / "bench_inputs.json")],
                            condicoes={"cooler": prot.get("cooler", "ativo")}, medicao=prot.get("medicao", True))
     t_carga0 = time.perf_counter_ns()
-    obj = fabrica.criar(modelo, motor, prec, thr, entrada=entrada, spinning=int(cfg.get("spinning", prot.get("spinning", 1))))
+    spin = int(cfg.get("spinning", prot.get("spinning", 1)))
+    if pipeline:
+        from frpi.gallery import Galeria
+        from frpi.pipeline.sequencial import PipelineSequencial
+        det = fabrica.criar(cfg["detector"], cfg["motor_det"], cfg["prec_det"], thr, entrada=entrada, spinning=spin)
+        ext = fabrica.criar(cfg["extrator"], cfg["motor_ext"], cfg["prec_ext"], thr, spinning=spin)
+        G = np.random.default_rng(int(prot["semente"])).normal(size=(int(cfg["n_galeria"]), 512)).astype(np.float32)
+        obj = PipelineSequencial(det, ext, Galeria(G / np.linalg.norm(G, axis=1, keepdims=True), list(range(len(G)))), float(cfg.get("tau", 0.5)))
+    else:
+        obj = fabrica.criar(modelo, motor, prec, thr, entrada=entrada, spinning=spin)
     t_carga = time.perf_counter_ns() - t_carga0
-    xs = entradas(modelo, int(prot.get("n_entradas", 200)))
-    fun = obj.extrair if modelo in EXTRATORES else obj.detectar
+    xs = entradas(modelo if not pipeline else "pipeline", int(prot.get("n_entradas", 200)))
+    fun = obj.processar if pipeline else (obj.extrair if modelo in EXTRATORES else obj.detectar)
     W, M = int(prot["W"]), int(prot["M"])
     for i in range(W):
         fun(xs[i % len(xs)])
@@ -72,8 +88,8 @@ def executar(cfg: dict, prot: dict, run_id: str, rep: int, saida: Path) -> None:
     arq_brutos.unlink(missing_ok=True)  # nova tentativa recomeça do zero (S3)
     w = EscritorDesempenho(arq_brutos)
     base = {"exp_id": prot["exp_id"], "run_id": run_id, "rep": rep, "modelo": modelo,
-            "extrator": modelo if modelo in EXTRATORES else "", "motor": motor, "precisao": prec, "threads": thr,
-            "entrada": f"{entrada[0]}x{entrada[1]}" if modelo not in EXTRATORES else "112x112",
+            "extrator": cfg.get("extrator", modelo if modelo in EXTRATORES else ""), "motor": motor, "precisao": prec, "threads": thr,
+            "entrada": f"{entrada[0]}x{entrada[1]}" if modelo not in EXTRATORES else "112x112", "n_galeria": cfg.get("n_galeria", ""),
             "otimizacoes": cfg.get("otimizacoes", "nenhuma"), "cooler": prot.get("cooler", "ativo")}
     for it in range(M):
         r = fun(xs[(W + it) % len(xs)])
