@@ -1,0 +1,62 @@
+# Conferência do D33 (INT8 recalibrados no CelebA): 7 configurações INT8 × 3 repetições, protocolo do E1 (D29).
+protocolo:
+  exp_id: E1int8celeba
+  repeticoes: 3
+  semente: 20261130
+  W: 29
+  M: 200
+  T0_c: 63.0
+  espera_max_s: 300
+  n_entradas: 200
+  spinning: 1
+  cooler: ativo
+  rotulo: 'conferência por amostra: INT8 calibrados no CelebA × E1 (INT8 do LFW),
+    mesmo protocolo (D29, D33)'
+configuracoes:
+- id: yunet_ort_int8_t4
+  modelo: yunet
+  motor: ort
+  precisao: int8
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: yunet_ncnn_int8_t4
+  modelo: yunet
+  motor: ncnn
+  precisao: int8
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ort_int8_t4
+  modelo: scrfd500m
+  motor: ort
+  precisao: int8
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: scrfd500m_ncnn_int8_t4
+  modelo: scrfd500m
+  motor: ncnn
+  precisao: int8
+  threads: 4
+  entrada:
+  - 640
+  - 640
+- id: mbf_ort_int8_t4
+  modelo: mbf
+  motor: ort
+  precisao: int8
+  threads: 4
+- id: mbf_ncnn_int8_t4
+  modelo: mbf
+  motor: ncnn
+  precisao: int8
+  threads: 4
+- id: edgeface_xs_ort_int8_t4
+  modelo: edgeface_xs
+  motor: ort
+  precisao: int8
+  threads: 4
