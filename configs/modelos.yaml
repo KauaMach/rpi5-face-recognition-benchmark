@@ -25,7 +25,7 @@ mbf:
 edgeface_xs:
   arquivo: onnx/edgeface_xs.onnx
   torchscript: onnx/edgeface_xs.pt
-  origem: https://github.com/otroshi/edgeface (commit ba95553), checkpoints/edgeface_xs_gamma_06.pt, exportado por tools/export_edgeface.py
+  origem: https://github.com/otroshi/edgeface (commit ba95553), checkpoints/edgeface_xs_gamma_06.pt, exportado por scripts/export_edgeface.py
   sha256_checkpoint: 5ae7504cd9aee0a5d52c2115fd2eb66b0985dd1730f40134b5854e0cb658ce16
   sha256: 1934a761b2b4f25e99fa7386de1ad1fc817b4f72075399af6c1d91b97fdca7d9
   licenca: BSD 3-Clause (LICENSE do repositório oficial)

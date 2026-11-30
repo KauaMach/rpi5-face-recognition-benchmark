@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # F1-T2 — Configuração fixa do Pi 5 (roda NO PI, como root). Plano v2.0, F1-T2; D16 (sistema convertido).
 # Uso (do notebook):
-#   scp -F configs/ssh_pi5.conf tools/pi_config_f1t2.sh pi5:~/
-#   tools/pi.sh 'sudo -b setsid nohup bash ~/pi_config_f1t2.sh > ~/pi_config_f1t2.log 2>&1 < /dev/null'
+#   scp -F configs/ssh_pi5.conf scripts/pi_config_f1t2.sh pi5:~/
+#   scripts/pi.sh 'sudo -b setsid nohup bash ~/pi_config_f1t2.sh > ~/pi_config_f1t2.log 2>&1 < /dev/null'
 # Ao terminar, reinicia o Pi. Idempotente: pode rodar de novo sem duplicar as mudanças.
 set -uo pipefail
 export DEBIAN_FRONTEND=noninteractive

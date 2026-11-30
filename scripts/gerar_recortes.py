@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recortes de referência 112×112 do LFW com o FaceDetectorYN FP32 (plano, F3-T6; D25).
 
-Uso: python tools/gerar_recortes.py --raiz ~/tcc-dados/lfw_sk/lfw_home --saida ~/tcc-dados/recortes/lfw \
+Uso: python scripts/gerar_recortes.py --raiz ~/tcc-dados/lfw_sk/lfw_home --saida ~/tcc-dados/recortes/lfw \
         --modelo ~/tcc-modelos/orig/face_detection_yunet_2023mar.onnx [--threads 8]
 Para cada imagem, detecta na resolução original, escolhe o rosto mais próximo do centro (regra do plano para o LFW),
 alinha para 112×112 e grava PNG fora do Git. O índice (CSV, versionado) registra caixa, pontos, escore e falhas.
@@ -20,7 +20,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--raiz", type=Path, required=True)
 ap.add_argument("--saida", type=Path, required=True)
 ap.add_argument("--modelo", type=Path, required=True)
-ap.add_argument("--indice", type=Path, default=Path("configs/dados/recortes_lfw.csv"))
+ap.add_argument("--indice", type=Path, default=Path("data/recortes_lfw.csv"))
 ap.add_argument("--threads", type=int, default=8)
 a = ap.parse_args()
 raiz, saida = a.raiz.expanduser(), a.saida.expanduser()

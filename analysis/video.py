@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Análise do vídeo (E4, E5a, E5; F8): tempo por etapa, latência por quadro, FPS e energia **estimada pelo PMIC**.
 
-Uso: python analise/video.py resultados/E4_<data> [resultados/E5_<data> ...] [--p-ociosa 2.699] [--saida analise/tabelas]
+Uso: python analysis/video.py results/E4_<data> [results/E5_<data> ...] [--p-ociosa 2.699] [--saida analysis/tables]
 Por execução válida: p50 e p95 da latência do quadro (etapa `quadro`), FPS = quadros medidos ÷ duração medida (manifest),
 tempo médio por quadro de cada etapa, ext_inf por extração (checagem 7.6 contra o E1), energia na janela do primeiro ao
 último quadro com 5 s de borda (trapézios sobre o pmic_w do sysmon): J/quadro, J/identificação (extrações) e J/pessoa
@@ -122,7 +122,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dirs", type=Path, nargs="+")
     ap.add_argument("--p-ociosa", type=float, default=2.699)
-    ap.add_argument("--saida", type=Path, default=Path("analise/tabelas"))
+    ap.add_argument("--saida", type=Path, default=Path("analysis/tables"))
     a = ap.parse_args()
     a.saida.mkdir(parents=True, exist_ok=True)
     blocos = ["# Vídeo (E4, E5a, E5) — preliminar (D23); energia estimada pelo PMIC (D19)\n"]

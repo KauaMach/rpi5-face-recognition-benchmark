@@ -1,7 +1,7 @@
 """Leitor do LFW: imagens originais (JPG) e `pairs.txt` com 10 partições (plano, F2-T2).
 
 Uso:
-    python -m frpi.io.lfw --raiz ~/tcc-dados/lfw_sk/lfw_home --checar [--sha256 configs/dados/lfw.SHA256SUMS]
+    python -m frpi.io.lfw --raiz ~/tcc-dados/lfw_sk/lfw_home --checar [--sha256 data/lfw.SHA256SUMS]
 A raiz contém `lfw/<Pessoa>/<Pessoa>_0001.jpg` e `pairs.txt`. Os arrays devolvidos pelo scikit-learn não são usados.
 """
 from __future__ import annotations

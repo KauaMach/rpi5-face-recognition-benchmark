@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Análise do piloto curto (plano F6-T1; D23): W, M, spinning, P4 e duração estimada do E1.
 
-Uso: python analise/piloto.py resultados/PILOTO_<data> [resultados/PILOTO_<data>_P4] > analise/piloto.md
+Uso: python analysis/piloto.py results/PILOTO_<data> [results/PILOTO_<data>_P4] > analysis/piloto.md
 - Tempo por iteração = soma das etapas (det_* ou ext_*) da iteração.
 - W: primeira iteração em que a mediana móvel (janela de 20) entra e fica a ±2% da mediana final (iterações 500–999),
   mais 50% de folga; vale o maior entre as execuções.

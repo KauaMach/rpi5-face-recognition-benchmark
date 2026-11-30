@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """F7-T4 — seleção para o pipeline (regra fixada antes do E4; D3) e parâmetros do E5a (O1 e O2), gerada por script.
 
-Uso: python analise/selecao_f7t4.py --tab3 analise/tabelas/tab3_e1.csv --e3 resultados/E3_<data>/acuracia.csv \
-        --e2det resultados/E2det_<data>.csv --o2 resultados/E5a_O2_acc_<data>/resumo.csv --saida resultados/selecao_F7T4_<data>.json
+Uso: python analysis/selecao_f7t4.py --tab3 analysis/tables/tab3_e1.csv --e3 results/E3_<data>/acuracia.csv \
+        --e2det results/E2det_<data>.csv --o2 results/E5a_O2_acc_<data>/resumo.csv --saida results/selecao_F7T4_<data>.json
 
 Regras:
 - extratores (F7-T4): para cada extrator, a configuração FP32 de menor p50 no E1 (4 threads) e a INT8 de menor p50 cuja

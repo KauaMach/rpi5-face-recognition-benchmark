@@ -50,7 +50,7 @@ def coletar(run_id: str, exp_id: str, config: dict, modelos: dict[str, tuple[str
     """modelos: {nome: (caminho, sha256 registrado)}. Levanta RecusaMedicao em modo de medição se algo não conferir."""
     commit = git_commit(raiz)
     if medicao and not commit:
-        raise RecusaMedicao("falta o GIT_COMMIT (rode tools/sync_pi.sh com a árvore limpa)")
+        raise RecusaMedicao("falta o GIT_COMMIT (rode scripts/sync_pi.sh com a árvore limpa)")
     modelos_info = {}
     for nome, (caminho, esperado) in (modelos or {}).items():
         real = sha256(caminho)

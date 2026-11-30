@@ -2,9 +2,9 @@
 """Configurações do vídeo (F8): E4, E5a (O3) e E5, a partir da seleção do F7-T4 e dos resultados anteriores.
 
 Uso:
-  python tools/gerar_video.py e4 --selecao resultados/selecao_F7T4_<data>.json [--repeticoes 5]
-  python tools/gerar_video.py e5a_o3 --selecao ... --e4 resultados/E4_<data>           # O3 na melhor config. do E4
-  python tools/gerar_video.py e5 --selecao ... --e4 resultados/E4_<data> --e5a resultados/E5a_<data>
+  python scripts/gerar_video.py e4 --selecao results/selecao_F7T4_<data>.json [--repeticoes 5]
+  python scripts/gerar_video.py e5a_o3 --selecao ... --e4 results/E4_<data>           # O3 na melhor config. do E4
+  python scripts/gerar_video.py e5 --selecao ... --e4 results/E4_<data> --e5a results/E5a_<data>
 Regras (fixadas antes de ver o E4; plano F8-T2 a F8-T4, protocolo curto D23):
 - E4: pipeline sequencial, 4 threads por rede, sem otimizações (entrada 640×480, K = 1), nas configurações do F7-T4 e na
   referência pública (SCRFD-500M + MBF, ORT FP32; D22); trecho = 1.200 primeiros quadros de P1E_S2_C1 em laço; janela de
@@ -52,7 +52,7 @@ def fps_por_config(dir_: Path) -> dict[str, float]:
 def gravar(nome, exp, rep, sem, cfgs, rotulo):
     prot = {"exp_id": exp, "repeticoes": rep, "semente": sem, **PROT, "rotulo": rotulo}
     with open(nome, "w", encoding="utf-8") as f:
-        f.write(f"# Gerado por tools/gerar_video.py ({exp}). Não editar à mão.\n")
+        f.write(f"# Gerado por scripts/gerar_video.py ({exp}). Não editar à mão.\n")
         yaml.safe_dump({"protocolo": prot, "configuracoes": cfgs}, f, allow_unicode=True, sort_keys=False)
     print(f"{nome}: {len(cfgs)} configurações × {rep} repetições: {[c['id'] for c in cfgs]}")
 

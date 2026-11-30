@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Acurácia no LFW (10 partições, 6.000 pares) de uma configuração de extrator (F3-T7 e E2).
 
-Uso: python tools/e2_lfw.py --modelo mbf|edgeface_xs --motor ort|ncnn --precisao fp32|int8 [--threads 4]
-        [--exp E2piloto] [--csv resultados/E2piloto_<data>.csv] [--maquina pi]
+Uso: python scripts/e2_lfw.py --modelo mbf|edgeface_xs --motor ort|ncnn --precisao fp32|int8 [--threads 4]
+        [--exp E2piloto] [--csv results/E2piloto_<data>.csv] [--maquina pi]
 Usa os recortes de referência (F3-T6). Imagens sem detecção usam um recorte alinhado pelos pontos médios das faces
 detectadas no LFW (as imagens do LFW vêm centradas); o número de pares afetados vai para o CSV.
 Grava os embeddings (L2) em ~/tcc-dados/emb/<exp>_<modelo>_<motor>_<precisao>_<maquina>.npz (fora do Git).
@@ -59,7 +59,7 @@ def main():
     C, M = caminhos(), modelos()
     raiz = C["dados"] / "lfw_sk" / "lfw_home"
     rec = C["dados"] / "recortes" / "lfw"
-    idx = list(csv.DictReader(open(RAIZ_REPO / "configs" / "dados" / "recortes_lfw.csv", encoding="utf-8")))
+    idx = list(csv.DictReader(open(RAIZ_REPO / "data" / "recortes_lfw.csv", encoding="utf-8")))
     detectado = {r["arquivo"]: r["detectado"] == "1" for r in idx}
     pts = np.array([[float(r[f"p{i}{c}"]) for i in range(5) for c in "xy"] for r in idx if r["detectado"] == "1"])
     pontos_medios = pts.mean(0).reshape(5, 2)

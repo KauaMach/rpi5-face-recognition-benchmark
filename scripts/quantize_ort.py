@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """INT8 estático no ONNX Runtime (plano, F4-T1 e F4-T2; D1 = a, D31: calibração com 500 imagens do CelebA).
 
-Uso: python tools/quantize_ort.py [--modelos mbf edgeface_xs yunet scrfd500m] [--saida ~/tcc-modelos/int8]
+Uso: python scripts/quantize_ort.py [--modelos mbf edgeface_xs yunet scrfd500m] [--saida ~/tcc-modelos/int8]
 Para cada modelo: preprocess do ONNX Runtime, depois quantize_static com QDQ, per_channel=True, pesos QInt8,
 calibração MinMax e duas ativações (QUInt8 -> *_int8_u8.onnx; QInt8 -> *_int8_s8.onnx). O piloto escolhe uma (F6).
 A calibração usa o mesmo pré-processamento da inferência: recortes 112×112 para os extratores e as imagens inteiras
@@ -23,11 +23,11 @@ from frpi.embed.preproc import preparar
 
 
 def itens_calibracao(C):
-    """Os 500 itens de calib.json (CelebA, D31) preparados por tools/preparar_calib.py: (imagem inteira, recorte)."""
+    """Os 500 itens de calib.json (CelebA, D31) preparados por scripts/preparar_calib.py: (imagem inteira, recorte)."""
     s = C["dados"] / "calib_celeba"
     recs = (s / "calib_recortes.txt").read_text().split()
     imgs = (s / "calib_imagens.txt").read_text().split()
-    assert len(recs) == len(imgs) == 500, "rode tools/preparar_calib.py antes"
+    assert len(recs) == len(imgs) == 500, "rode scripts/preparar_calib.py antes"
     for i, r in zip(imgs, recs):
         yield cv2.imread(i), cv2.imread(r)
 

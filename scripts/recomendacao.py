@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Recomendação de configuração (plano §7.4) e geração do configs/e6.yaml (F9-T4; D38, D39).
 
-Uso: python tools/recomendacao.py --e5 analise/tabelas/tab_video_E5_<data>.csv --e3 resultados/E3pi_<data>/acuracia.csv \
-        --selecao resultados/selecao_F7T4_<data>.json --e5cfg resultados/E5_<data>/config.yaml --saida resultados/recomendacao_<data>.json
+Uso: python scripts/recomendacao.py --e5 analysis/tables/tab_video_E5_<data>.csv --e3 results/E3pi_<data>/acuracia.csv \
+        --selecao results/selecao_F7T4_<data>.json --e5cfg results/E5_<data>/config.yaml --saida results/recomendacao_<data>.json
 Regra: entre as configurações do E5 com O1+O2+O3, a de menor J/pessoa (estimado pelo PMIC) cujo FNIR a FPIR de 1% no E3
 (N = 10³, k = 1) fique a até 1 p.p. do melhor; empate → maior FPS. Gera configs/e6.yaml: a configuração recomendada,
 3 execuções de 30 min (janela de 1.800 s), partida pelo platô ocioso (D38), ventoinha padrão (D39), sysmon a 1 Hz.
@@ -46,6 +46,6 @@ prot = {"exp_id": "E6", "repeticoes": 3, "semente": 20261204, "W": 29, "duracao_
         "espera_max_s": 1200, "teto_c": 59.9, "spinning": 1, "cooler": "ventoinha padrão (D39)",
         "rotulo": "E6 só com ventoinha (D39); ambiente 35 °C informado; energia estimada pelo PMIC (D19)"}
 with open(a.e6, "w", encoding="utf-8") as f:
-    f.write("# Gerado por tools/recomendacao.py (F9-T4; D38, D39). Não editar à mão.\n")
+    f.write("# Gerado por scripts/recomendacao.py (F9-T4; D38, D39). Não editar à mão.\n")
     yaml.safe_dump({"protocolo": prot, "configuracoes": [c6]}, f, allow_unicode=True, sort_keys=False)
 print(json.dumps({k: res[k] for k in ("candidatas", "recomendada")}, ensure_ascii=False, indent=1, default=float))

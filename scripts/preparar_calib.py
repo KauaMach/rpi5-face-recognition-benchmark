@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """F4-T1 (D1 = a, D31): os 500 itens de calibração do CelebA, com o mesmo pré-processamento da inferência.
 
-Uso: python tools/preparar_calib.py [--saida ~/tcc-dados/calib_celeba]
+Uso: python scripts/preparar_calib.py [--saida ~/tcc-dados/calib_celeba]
 Grava, fora do Git:
 - recortes/<arquivo>.png: o recorte de referência (F3-T6) ou, se a referência falhou, o alinhamento pelos pontos
   anotados (`list_landmarks_align_celeba.txt`); entrada dos extratores (ONNX Runtime e `ncnn2table`);
@@ -33,7 +33,7 @@ s = a.saida.expanduser()
 for sub in ("recortes", "imagens", "scrfd640"):
     (s / sub).mkdir(parents=True, exist_ok=True)
 arqs = json.loads((RAIZ_REPO / "configs" / "splits" / "calib.json").read_text())["arquivos"]
-idx = {r["arquivo"]: r for r in csv.DictReader(gzip.open(RAIZ_REPO / "configs" / "dados" / "recortes_celeba.csv.gz", "rt", encoding="utf-8"))}
+idx = {r["arquivo"]: r for r in csv.DictReader(gzip.open(RAIZ_REPO / "data" / "recortes_celeba.csv.gz", "rt", encoding="utf-8"))}
 gt = pontos_alinhados(raiz)
 ref = fb = 0
 listas = {"recortes": [], "imagens": [], "scrfd640": []}

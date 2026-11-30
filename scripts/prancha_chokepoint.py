@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """F2-T3: prancha com 5 quadros anotados por câmera de P1E_S1 (olhos em vermelho), para escolher a câmera (D32).
-Uso: python tools/prancha_chokepoint.py <saida.jpg>  (a imagem fica fora do Git)"""
+Uso: python scripts/prancha_chokepoint.py <saida.jpg>  (a imagem fica fora do Git)"""
 import sys, cv2, numpy as np
 from pathlib import Path
 from frpi.io.chokepoint import ler_groundtruth, quadros

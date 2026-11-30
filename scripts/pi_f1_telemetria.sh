@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Sequências de telemetria do F1, rodadas NO PI (plano v2.0, F1-T4, F1-T5 e F1-T6).
 # Uso (no Pi, a partir de ~/tcc/experimentos):
-#   tools/pi_f1_telemetria.sh t4   # 60 s ocioso + 60 s de stress-ng --cpu 4 (sysmon e seu custo de CPU)
-#   tools/pi_f1_telemetria.sh t5   # stress-ng --cpu 4 por 600 s, com sysmon (checagem térmica e elétrica)
-#   tools/pi_f1_telemetria.sh t6   # 30 s ocioso, 30 s de stress-ng, 30 s ocioso, com marcadores (I10)
-# Grava em resultados/F1<modo>_<data>/ e cria o arquivo FIM ao terminar. Nada mais deve rodar no Pi durante a execução.
+#   scripts/pi_f1_telemetria.sh t4   # 60 s ocioso + 60 s de stress-ng --cpu 4 (sysmon e seu custo de CPU)
+#   scripts/pi_f1_telemetria.sh t5   # stress-ng --cpu 4 por 600 s, com sysmon (checagem térmica e elétrica)
+#   scripts/pi_f1_telemetria.sh t6   # 30 s ocioso, 30 s de stress-ng, 30 s ocioso, com marcadores (I10)
+# Grava em results/F1<modo>_<data>/ e cria o arquivo FIM ao terminar. Nada mais deve rodar no Pi durante a execução.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 MODO=${1:?uso: $0 t4|t5|t6}
 PY=${PY:-$HOME/tcc/.venv/bin/python}
-DIR="resultados/F1${MODO^^}_$(date +%Y%m%d_%H%M%S)"
+DIR="results/F1${MODO^^}_$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$DIR"
 marca() { echo "$1,$(date +%s%N),$(python3 -c 'import time; print(time.monotonic_ns())')" >> "$DIR/marcadores.csv"; }
 echo "evento,epoch_ns,mono_ns" > "$DIR/marcadores.csv"

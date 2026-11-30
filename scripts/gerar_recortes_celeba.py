@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recortes de referência 112×112 do CelebA com o FaceDetectorYN FP32 (plano, F3-T6; D31).
 
-Uso: python tools/gerar_recortes_celeba.py --raiz ~/tcc-dados/celeba --saida ~/tcc-dados/recortes/celeba \
+Uso: python scripts/gerar_recortes_celeba.py --raiz ~/tcc-dados/celeba --saida ~/tcc-dados/recortes/celeba \
         --modelo ~/tcc-modelos/orig/face_detection_yunet_2023mar.onnx [--processos 14]
 Imagens: as de `celeba_openset.json` (até 15 por identidade) e as 500 de `calib.json`. Só há a versão alinhada
 (178×218, menor que 640): detecta na resolução original. Entre as detecções, escolhe a de olhos mais perto dos
@@ -57,7 +57,7 @@ def main():
     ap.add_argument("--raiz", type=Path, required=True)
     ap.add_argument("--saida", type=Path, required=True)
     ap.add_argument("--modelo", type=Path, required=True)
-    ap.add_argument("--indice", type=Path, default=RAIZ_REPO / "configs" / "dados" / "recortes_celeba.csv.gz")
+    ap.add_argument("--indice", type=Path, default=RAIZ_REPO / "data" / "recortes_celeba.csv.gz")
     ap.add_argument("--processos", type=int, default=14)
     a = ap.parse_args()
     raiz, saida = a.raiz.expanduser(), a.saida.expanduser()

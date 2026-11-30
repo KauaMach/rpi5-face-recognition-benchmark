@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """F4-T1 (D31): compara a estrutura dos INT8 calibrados no CelebA com os do LFW (D25, arquivados).
 
-Uso: python tools/comparar_int8.py [--novo ~/tcc-modelos/int8] [--antigo ~/tcc-modelos/int8_lfw_D25] [--json saída]
+Uso: python scripts/comparar_int8.py [--novo ~/tcc-modelos/int8] [--antigo ~/tcc-modelos/int8_lfw_D25] [--json saída]
 ONNX: sequência de operadores, nomes e formas dos inicializadores e tipos (só os valores de escala e ponto zero
 podem mudar). NCNN: o .param precisa ser idêntico (as escalas ficam no .bin). Se a estrutura é a mesma, o custo de
 inferência é o mesmo, e o tempo do E1 medido com os INT8 do LFW vale para os do CelebA (conferido no Pi por amostra).

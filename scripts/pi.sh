@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Executa um comando no Pi: tools/pi.sh 'comando'  (equivale ao "ssh pi5 '...'" do plano).
+# Executa um comando no Pi: scripts/pi.sh 'comando'  (equivale ao "ssh pi5 '...'" do plano).
 # Usa configs/ssh_pi5.conf se existir; senão, o Host pi5 do ~/.ssh/config.
 set -euo pipefail
 cd "$(dirname "$0")/.."

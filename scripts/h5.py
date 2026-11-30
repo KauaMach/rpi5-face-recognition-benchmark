@@ -2,19 +2,19 @@
 """H5 — teste rápido do filtro por gênero (plano, F8-T5, passos 1 a 5; D6 = b; a escala de 10⁶ saiu pela D22).
 
 Passos:
-  preparar (notebook): python tools/h5.py preparar --emb ~/tcc-dados/emb_celeba/oficial/E3_mbf_ort_fp32.npz
+  preparar (notebook): python scripts/h5.py preparar --emb ~/tcc-dados/emb_celeba/oficial/E3_mbf_ort_fp32.npz
       grava ~/tcc-dados/h5/galeria_n5000.npz: templates (1ª imagem detectada entre as 5 de cadastro) da galeria
       N = 5.000 (sorteio 1, só para o tempo da busca) e o rótulo Male da
       identidade (maioria das imagens);
-  tempo (Pi): python tools/h5.py tempo --saida resultados/H5_<data>.csv [--execucoes 10] [--buscas 300]
+  tempo (Pi): python scripts/h5.py tempo --saida results/H5_<data>.csv [--execucoes 10] [--buscas 300]
       custo da busca top-1 (Galeria.buscar, OPENBLAS 1 thread) para N ∈ {10²; 10³; 5×10³} com os templates reais e
       N ∈ {10⁴; 3×10⁴; 7×10⁴; 10⁵} com vetores unitários aleatórios (o tempo não depende do conteúdo); sem filtro e
       com o filtro ideal (busca só na partição do rótulo da sonda, pré-separada); tₐ = genderage.onnx (buffalo_s,
       ONNX Runtime FP32) com 1, 2 e 4 threads; protocolo curto (D23): 10 execuções;
-  acuracia (notebook): python tools/h5.py acuracia --emb ... --saida resultados/H5acc_<data>.csv
+  acuracia (notebook): python scripts/h5.py acuracia --emb ... --saida results/H5acc_<data>.csv
       com os escores do E3 (N = 10³, k = 1, 5 sorteios), FNIR e FPIR com e sem o filtro ideal no mesmo τ (FPIR de 1%
       sem filtro), e FNIR por grupo;
-  analisar (notebook): python tools/h5.py analisar --tempo resultados/H5_<data>.csv --saida resultados/H5_resumo_<data>.json
+  analisar (notebook): python scripts/h5.py analisar --tempo results/H5_<data>.csv --saida results/H5_resumo_<data>.json
       regressão t(N) = a + c·N (P5: R² ≥ 0,95), p = fração da partição, N* = tₐ / ((1 − p)·c) e veredito (N* > 10⁴).
 """
 from __future__ import annotations

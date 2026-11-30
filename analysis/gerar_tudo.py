@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Gera as tabelas da §7.5 a partir dos CSV brutos (plano F10-T1), sem passo manual. Resultados preliminares (D23).
 
-Uso: python analise/gerar_tudo.py --e1 resultados/E1_<data> --e2 resultados/E2_LFW_<data> --e3 resultados/E3_<data> \
-        --e2det resultados/E2det_<data>.csv resultados/E2det_o1ncnn_<data>.csv --o1 resultados/O1_deteccao_<data>.csv \
-        [--e3-sens resultados/E3_<data>/acuracia_int8_lfw_D25.csv]
-Saídas em analise/tabelas/ (CSV e Markdown) e o SHA-256 das entradas em analise/ENTRADAS.sha256.
+Uso: python analysis/gerar_tudo.py --e1 results/E1_<data> --e2 results/E2_LFW_<data> --e3 results/E3_<data> \
+        --e2det results/E2det_<data>.csv results/E2det_o1ncnn_<data>.csv --o1 results/O1_deteccao_<data>.csv \
+        [--e3-sens results/E3_<data>/acuracia_int8_lfw_D25.csv]
+Saídas em analysis/tables/ (CSV e Markdown) e o SHA-256 das entradas em analysis/ENTRADAS.sha256.
 - Tab. 3 (E1): por configuração, mediana das medianas das execuções válidas (p50) e da p95, com IC95% por bootstrap
   (10.000 reamostragens das execuções, semente 20261129). Detectores: total (det_pre + det_inf + det_pos) e det_inf.
 - Tab. 4 (E2): LFW por configuração × valor publicado. Tab. 5 (E3): FNIR a FPIR de 1% e 0,1% e TPIR rank-1, média ±
@@ -134,7 +134,7 @@ def main():
     ap.add_argument("--e2", type=Path, help="pasta com e2_lfw.csv (padrão: a do --e3, formato antigo)")
     ap.add_argument("--e2det", type=Path, nargs="*", default=[])
     ap.add_argument("--e3-sens", type=Path, help="acuracia dos INT8 calibrados no LFW (padrão: <e3>/acuracia_int8_lfw_D25.csv)")
-    ap.add_argument("--saida", type=Path, default=Path("analise/tabelas"))
+    ap.add_argument("--saida", type=Path, default=Path("analysis/tables"))
     a = ap.parse_args()
     a.saida.mkdir(parents=True, exist_ok=True)
     entradas, partes = [], [f"# Tabelas preliminares\n\n{ROTULO}\n"]
@@ -199,7 +199,7 @@ def main():
                          "Tab. O1-LFW — taxa de detecção × resolução (LFW, complementar; D26/D32)", "Regra do plano: menor resolução a até 2 p.p. da cheia."))
         entradas.append(a.o1)
     (a.saida / "tabelas.md").write_text("\n".join(partes), encoding="utf-8")
-    with open("analise/ENTRADAS.sha256", "w", encoding="utf-8") as f:
+    with open("analysis/ENTRADAS.sha256", "w", encoding="utf-8") as f:
         for p in entradas:
             f.write(f"{hashlib.sha256(Path(p).read_bytes()).hexdigest()}  {p}\n")
     print(f"tabelas em {a.saida}/ ({len(partes) - 1} blocos)")

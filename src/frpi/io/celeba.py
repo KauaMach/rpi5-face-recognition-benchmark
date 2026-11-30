@@ -1,7 +1,7 @@
 """Leitor do CelebA (versão alinhada `img_align_celeba`): identidades, atributos e pontos (plano, F2-T1).
 
 Uso:
-    python -m frpi.io.celeba --raiz ~/tcc-dados/celeba --checar [--sha256 configs/dados/celeba.SHA256SUMS]
+    python -m frpi.io.celeba --raiz ~/tcc-dados/celeba --checar [--sha256 data/celeba.SHA256SUMS]
 A raiz contém `img_align_celeba/*.jpg` (ou o zip), `Anno/identity_CelebA.txt`, `Anno/list_attr_celeba.txt`,
 `Anno/list_landmarks_align_celeba.txt` e `Eval/list_eval_partition.txt`. Só a versão alinhada e recortada
 (178×218) foi baixada: o enquadramento é mais fácil que o uso real (limitação registrada no LIMITACOES.md).

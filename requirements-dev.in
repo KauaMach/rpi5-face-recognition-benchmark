@@ -1,4 +1,4 @@
-# Notebook (x86-64, CPython 3.13). Entrada do lock requirements-dev.txt (D21). Gerar com tools/gerar_locks.sh.
+# Notebook (x86-64, CPython 3.13). Entrada do lock requirements-dev.txt (D21). Gerar com scripts/gerar_locks.sh.
 # Instalar com --no-deps: o insightface declara opencv-python, que conflita com o headless (overrides-dev.txt).
 # Versões da seção 3.2 do plano (conferidas no PyPI em 24/11/2026 e 28/11/2026):
 onnxruntime==1.32.0

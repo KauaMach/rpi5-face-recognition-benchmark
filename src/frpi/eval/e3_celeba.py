@@ -1,6 +1,6 @@
 """E3 — identificação 1:N em conjunto aberto no CelebA (plano, F7-T3; D31) a partir dos embeddings.
 
-Uso: python -m frpi.eval.e3_celeba --emb-dir ~/tcc-dados/emb_celeba/oficial --saida resultados/E3_<data>
+Uso: python -m frpi.eval.e3_celeba --emb-dir ~/tcc-dados/emb_celeba/oficial --saida results/E3_<data>
      [--calibracao celeba|lfw_D25]   # rótulo da calibração dos INT8 (D33), gravado no CSV
 
 Para cada configuração (E3_<modelo>_<motor>_<precisao>.npz), cada bloco de celeba_openset.json (N, sorteio) e

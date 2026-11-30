@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """I4: NCNN FP32 × ONNX Runtime FP32, por modelo (plano, §6.2).
 
-Uso: python tools/i4_ncnn.py [--threads 4] [--int8]   (--int8: I5, INT8 × FP32 no mesmo motor, depois do F4)
+Uso: python scripts/i4_ncnn.py [--threads 4] [--int8]   (--int8: I5, INT8 × FP32 no mesmo motor, depois do F4)
 Extratores: cosseno dos embeddings em 500 recortes (média ≥ 0,999 e mínimo ≥ 0,99).
 Detectores: diferença máxima absoluta nas saídas brutas em 200 imagens, saída por saída (registro; a concordância
 das detecções é o I1/I11, depois do F5-T1). Também confere que a saída i do NCNN corresponde à saída i do ONNX.

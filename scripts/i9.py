@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """I9 — pipeline paralelo (O3) × sequencial numa sequência do ChokePoint (plano §6.2; F5-T4).
 
-Uso: python tools/i9.py resultados/I9_<data>   (execuções `seq_r01` e `par_r01` do runner, mesmo trecho, uma volta)
+Uso: python scripts/i9.py results/I9_<data>   (execuções `seq_r01` e `par_r01` do runner, mesmo trecho, uma volta)
 Critério: identidades iguais por trilha, escores a ±10⁻⁵, mesma contagem de quadros e de extrações, e nenhum quadro
 perdido ou repetido no processo de extração (iterações 0..n−1, cada uma uma vez, na etapa `quadro`).
 """

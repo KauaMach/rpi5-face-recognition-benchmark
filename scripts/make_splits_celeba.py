@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Splits sem vazamento no CelebA e no ChokePoint (plano, F2-T5; D31, D32). Grava só IDs e nomes de arquivo.
 
-Uso: python tools/make_splits_celeba.py --celeba ~/tcc-dados/celeba --chokepoint ~/tcc-dados/chokepoint/ex \
+Uso: python scripts/make_splits_celeba.py --celeba ~/tcc-dados/celeba --chokepoint ~/tcc-dados/chokepoint/ex \
         [--semente 20261129] [--saida configs/splits]
 
 Arquivos:

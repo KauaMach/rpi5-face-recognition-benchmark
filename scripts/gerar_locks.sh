@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenera os locks de dependências a partir dos requirements-*.in (D21).
-# Uso: tools/gerar_locks.sh   (exige o uv; UV=/caminho/do/uv para outro binário)
+# Uso: scripts/gerar_locks.sh   (exige o uv; UV=/caminho/do/uv para outro binário)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 UV=${UV:-uv}

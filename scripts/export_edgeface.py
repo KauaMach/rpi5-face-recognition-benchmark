@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exporta o EdgeFace-XS (γ = 0,6) para ONNX (opset 17, forma fixa) e TorchScript, e confere o I3 (plano, F3-T2).
 
-Uso: python tools/export_edgeface.py --repo ~/src/edgeface-gh --saida ~/tcc-modelos/onnx [--recortes DIR]
+Uso: python scripts/export_edgeface.py --repo ~/src/edgeface-gh --saida ~/tcc-modelos/onnx [--recortes DIR]
 O modelo é montado com o código oficial (`backbones.get_model`) e o checkpoint do repositório.
 I3: cosseno entre ONNX Runtime e PyTorch em 100 recortes (≥ 0,9999). Sem recortes, usa 100 entradas aleatórias
 e avisa que o I3 definitivo exige recortes reais.

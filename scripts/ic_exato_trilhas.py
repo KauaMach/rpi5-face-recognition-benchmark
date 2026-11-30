@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""IC95% exato (Clopper-Pearson) de FNIR e FPIR por trilha, a partir do resumo de tools/acuracia_video.py.
+"""IC95% exato (Clopper-Pearson) de FNIR e FPIR por trilha, a partir do resumo de scripts/acuracia_video.py.
 
-Uso: python tools/ic_exato_trilhas.py resultados/E4acc_<data>/resumo.csv
+Uso: python scripts/ic_exato_trilhas.py results/E4acc_<data>/resumo.csv
 Com poucas trilhas e nenhum erro, o bootstrap dá [0; 0], que é degenerado; o intervalo exato mostra a incerteza real.
 Grava resumo_ic_exato.csv na mesma pasta.
 """

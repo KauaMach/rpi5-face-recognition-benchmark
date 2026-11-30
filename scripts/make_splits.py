@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera os splits sem vazamento a partir do LFW (plano F2-T5, adaptado pela D25). Grava só IDs e nomes de arquivo.
 
-Uso: python tools/make_splits.py --raiz ~/tcc-dados/lfw_sk/lfw_home [--semente 20261129] [--saida configs/splits]
+Uso: python scripts/make_splits.py --raiz ~/tcc-dados/lfw_sk/lfw_home [--semente 20261129] [--saida configs/splits]
 
 Arquivos:
 - lfw_calib.json (antigo calib.json, da D25; usado pelos INT8 arquivados): 500 imagens, uma por pessoa, de pessoas com uma única imagem (calibração do INT8, D1/D25);

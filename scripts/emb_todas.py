@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Embeddings (L2) de todos os recortes do LFW com detecção, para uma configuração de extrator (E2 e E3; rodar no Pi).
 
-Uso: python tools/emb_todas.py --modelo mbf --motor ort --precisao fp32 [--threads 4]
+Uso: python scripts/emb_todas.py --modelo mbf --motor ort --precisao fp32 [--threads 4]
 Grava ~/tcc-dados/emb/E3_<modelo>_<motor>_<precisao>.npz (fora do Git) com `arquivos` e `emb`, e imprime o SHA-256.
 O INT8 do ONNX Runtime usa a ativação da D29 (fabrica.ATIVACAO_INT8).
 """
@@ -26,7 +26,7 @@ ap.add_argument("--dir", type=Path, help="pasta de saída (padrão: ~/tcc-dados/
 a = ap.parse_args()
 C = caminhos()
 rec = C["dados"] / "recortes" / "lfw"
-arqs = [r["arquivo"] for r in csv.DictReader(open(RAIZ_REPO / "configs" / "dados" / "recortes_lfw.csv", encoding="utf-8")) if r["detectado"] == "1"]
+arqs = [r["arquivo"] for r in csv.DictReader(open(RAIZ_REPO / "data" / "recortes_lfw.csv", encoding="utf-8")) if r["detectado"] == "1"]
 ext = fabrica.criar(a.modelo, a.motor, a.precisao, a.threads)
 t0 = time.perf_counter()
 emb = np.stack([ext.extrair(cv2.imread(str(rec / Path(f).with_suffix(".png"))))[0] for f in arqs]).astype(np.float32)

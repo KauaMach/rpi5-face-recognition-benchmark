@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # INT8 no NCNN (plano, F4-T3): ncnnoptimize -> ncnn2table (KL) -> ncnn2int8, para YuNet, MBF e SCRFD-500M.
 # O EdgeFace-XS não tem versão NCNN (RC1). Calibração: os 500 itens do calib.json (CelebA; D1 = a, D31).
-# Uso: tools/quantize_ncnn.sh [~/tcc-modelos]
+# Uso: scripts/quantize_ncnn.sh [~/tcc-modelos]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 M="${1:-$HOME/tcc-modelos}"
@@ -9,7 +9,7 @@ T="$HOME/src/ncnn/build/tools"
 D="$HOME/tcc-dados"
 mkdir -p "$M/int8/trabalho"
 W="$M/int8/trabalho"
-# listas de calibração (os 500 itens do calib.json, CelebA, D31), preparadas por tools/preparar_calib.py:
+# listas de calibração (os 500 itens do calib.json, CelebA, D31), preparadas por scripts/preparar_calib.py:
 # recortes 112×112, imagens alinhadas inteiras (YuNet: esticadas para 640×640, como na inferência) e quadros 640×640
 # com a imagem no canto (SCRFD, como na inferência)
 for l in recortes imagens scrfd640; do cp "$D/calib_celeba/calib_$l.txt" "$W/calib_$l.txt"; done

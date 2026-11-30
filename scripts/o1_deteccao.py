@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """O1 — taxa de detecção × resolução de entrada do detector, no LFW (D26; adapta o critério do F8-T3/E5a).
 
-Uso: python tools/o1_deteccao.py [--n 2000] [--csv resultados/O1_deteccao_<data>.csv]
+Uso: python scripts/o1_deteccao.py [--n 2000] [--csv results/O1_deteccao_<data>.csv]
 Referência: o rosto central detectado pelo FaceDetectorYN na resolução cheia (índice dos recortes, F3-T6).
 Para cada fator f ∈ {1; 0,75; 0,5; 0,25} (correspondentes a 640×480, 480×360, 320×240 e 160×120 num quadro 640×480),
 o detector recebe a imagem reduzida (entrada = f × lado) e devolve as caixas no quadro cheio; o rosto de referência
@@ -29,7 +29,7 @@ ap.add_argument("--csv")
 a = ap.parse_args()
 C, M = caminhos(), modelos()
 raiz = C["dados"] / "lfw_sk" / "lfw_home"
-idx = [r for r in csv.DictReader(open(RAIZ_REPO / "configs" / "dados" / "recortes_lfw.csv", encoding="utf-8")) if r["detectado"] == "1"]
+idx = [r for r in csv.DictReader(open(RAIZ_REPO / "data" / "recortes_lfw.csv", encoding="utf-8")) if r["detectado"] == "1"]
 idx = idx[::max(1, len(idx) // a.n)][: a.n]
 yunet = str(C["modelos"] / M["yunet"]["arquivo"])
 rede_scrfd = RedeORT(str(C["modelos"] / M["scrfd500m"]["arquivo"]), 4)

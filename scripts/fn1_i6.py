@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""FN1 (portão do LFW) e I6 (notebook × Pi) a partir dos embeddings gravados pelo tools/e2_lfw.py (D27).
+"""FN1 (portão do LFW) e I6 (notebook × Pi) a partir dos embeddings gravados pelo scripts/e2_lfw.py (D27).
 
-Uso: python tools/fn1_i6.py --emb-dir ~/tcc-dados/emb --exp E2piloto
+Uso: python scripts/fn1_i6.py --emb-dir ~/tcc-dados/emb --exp E2piloto
 FN1 (D27): acurácia nas 10 partições sobre os pares com detecção nas duas imagens (falhas de detecção fora e
 relatadas, como no E3); também relata a acurácia com todos os 6.000 pares (recorte alternativo nas falhas).
 I6: cosseno entre os embeddings do notebook e do Pi (ONNX Runtime FP32) nos 100 primeiros recortes detectados.
@@ -23,7 +23,7 @@ ap.add_argument("--emb-dir", type=Path, default=caminhos()["dados"] / "emb")
 ap.add_argument("--exp", default="E2piloto")
 a = ap.parse_args()
 raiz = caminhos()["dados"] / "lfw_sk" / "lfw_home"
-det = {r["arquivo"]: r["detectado"] == "1" for r in csv.DictReader(open(RAIZ_REPO / "configs" / "dados" / "recortes_lfw.csv", encoding="utf-8"))}
+det = {r["arquivo"]: r["detectado"] == "1" for r in csv.DictReader(open(RAIZ_REPO / "data" / "recortes_lfw.csv", encoding="utf-8"))}
 _, _, pares = ler_pares(raiz)
 rel = lambda p: str(p.relative_to(raiz))  # noqa: E731
 ig = np.array([s for *_, s in pares]); part = np.array([k for k, *_ in pares])

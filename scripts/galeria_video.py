@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Galeria do vídeo (F8-T1; D32): pessoas conhecidas do ChokePoint (k = 5, sessão S1) + 1.000 distratores do CelebA.
 
-Uso (no Pi): python tools/galeria_video.py --modelo mbf --motor ort --precisao fp32 [--threads 4]
+Uso (no Pi): python scripts/galeria_video.py --modelo mbf --motor ort --precisao fp32 [--threads 4]
 Cadastro do ChokePoint (regra de chokepoint.json): para cada pessoa conhecida, os quadros anotados de P1E_S1_C1 com
 distância entre os olhos ≥ a mediana da pessoa; 5 igualmente espaçados (se um falhar, o próximo candidato). O rosto
 vem do detector de referência (FaceDetectorYN FP32) no quadro original 800×600, aceito se o erro de Jesorsky contra
 os olhos anotados for ≤ 0,25, e é alinhado para 112×112. Distratores: as 5 primeiras imagens de cada identidade
 (recortes de referência do F3-T6 que existirem). Template = média renormalizada (k = 5).
 Grava ~/tcc-dados/galerias/<modelo>_<motor>_<precisao>.npz (templates, ids) e, versionado,
-resultados/galeria_video_cadastro.csv (quadros usados no cadastro).
+results/galeria_video_cadastro.csv (quadros usados no cadastro).
 """
 import argparse
 import csv
@@ -72,7 +72,7 @@ for i in ck_cfg["distratores_celeba"]:
 destino = D / "galerias" / f"{a.modelo}_{a.motor}_{a.precisao}.npz"
 destino.parent.mkdir(parents=True, exist_ok=True)
 np.savez(destino, templates=np.stack(templates).astype(np.float32), ids=np.array(ids))
-saida_csv = RAIZ_REPO / "resultados" / "galeria_video_cadastro.csv"
+saida_csv = RAIZ_REPO / "results" / "galeria_video_cadastro.csv"
 if not saida_csv.exists():
     with open(saida_csv, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(usados[0])); w.writeheader(); w.writerows(usados)

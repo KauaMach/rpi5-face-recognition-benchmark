@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """I5: INT8 × FP32 no mesmo motor (plano, §6.2; F4-T2, F4-T3, F4-T4). Rodar no Pi (kernels INT8 do ARM).
 
-Uso: python tools/i5_int8.py [--threads 4] [--base celeba|lfw] [--int8 ~/tcc-modelos/int8] [--json resultados/I5_<data>.json]
+Uso: python scripts/i5_int8.py [--threads 4] [--base celeba|lfw] [--int8 ~/tcc-modelos/int8] [--json results/I5_<data>.json]
 --base celeba (D31): 500 recortes de referência e 200 imagens alinhadas do CelebA fora da calibração;
 --base lfw: os itens usados na 1ª rodada (D25). --int8 aponta para outra pasta de INT8 (ex.: os arquivados do LFW).
 Extratores: cosseno em 500 recortes (alerta se a média < 0,98; não reprova). Detectores: concordância das detecções
@@ -39,7 +39,7 @@ else:
     import csv, gzip
     from frpi.config import RAIZ_REPO
     calib = set(json.loads((RAIZ_REPO / "configs" / "splits" / "calib.json").read_text())["arquivos"])
-    ok = [r["arquivo"] for r in csv.DictReader(gzip.open(RAIZ_REPO / "configs" / "dados" / "recortes_celeba.csv.gz", "rt", encoding="utf-8"))
+    ok = [r["arquivo"] for r in csv.DictReader(gzip.open(RAIZ_REPO / "data" / "recortes_celeba.csv.gz", "rt", encoding="utf-8"))
           if r["detectado"] == "1" and r["arquivo"] not in calib]
     recortes = [cv2.imread(str(C["dados"] / "recortes" / "celeba" / Path(f).with_suffix(".png"))) for f in ok[::max(1, len(ok) // 500)][:500]]
     imgs = [cv2.imread(str(C["dados"] / "celeba" / "img_align_celeba" / f)) for f in ok[7::max(1, len(ok) // 200)][:200]]

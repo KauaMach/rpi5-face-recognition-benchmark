@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Figuras da §7.5 a partir das tabelas de analise/gerar_tudo.py e dos CSV brutos (legíveis em escala de cinza).
+"""Figuras da §7.5 a partir das tabelas de analysis/gerar_tudo.py e dos CSV brutos (legíveis em escala de cinza).
 
-Uso: python analise/figuras.py --tabelas analise/tabelas --e3 resultados/E3_<data> [--saida analise/figuras]
+Uso: python analysis/figures.py --tabelas analysis/tables --e3 results/E3_<data> [--saida analysis/figures]
 Fig. 1: p50 por modelo × motor × precisão (4 threads, 640×640/112×112), com IC95%. Fig. 2: speedup × threads.
 Fig. 3: DET (N = 1.000, k = 1, sorteio 1). Fig. 4: FNIR a FPIR de 1% × N (média ± desvio). Fig. O1: detecção e tempo.
 """
@@ -109,9 +109,9 @@ def fig_o1(tab: Path, t3: pd.DataFrame, saida: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tabelas", type=Path, default=Path("analise/tabelas"))
+    ap.add_argument("--tabelas", type=Path, default=Path("analysis/tables"))
     ap.add_argument("--e3", type=Path)
-    ap.add_argument("--saida", type=Path, default=Path("analise/figuras"))
+    ap.add_argument("--saida", type=Path, default=Path("analysis/figures"))
     a = ap.parse_args()
     a.saida.mkdir(parents=True, exist_ok=True)
     t3p = a.tabelas / "tab3_e1.csv"

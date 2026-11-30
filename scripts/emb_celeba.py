@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Embeddings (L2) dos recortes do CelebA aceitos no F3-T6, para uma configuração de extrator (E3; D34: notebook).
 
-Uso: python tools/emb_celeba.py --modelo mbf --motor ort --precisao fp32 [--processos 8] [--dir ~/tcc-dados/emb_celeba]
+Uso: python scripts/emb_celeba.py --modelo mbf --motor ort --precisao fp32 [--processos 8] [--dir ~/tcc-dados/emb_celeba]
      [--amostra 1000]   # só os primeiros n recortes em ordem (paridade notebook × Pi, D34)
 Grava <dir>/E3_<modelo>_<motor>_<precisao>.npz (fora do Git) com `arquivos` e `emb`, e imprime o SHA-256.
 Cada processo usa 1 thread. Com FRPI_INT8=lfw_D25, usa os INT8 arquivados (D33).
@@ -44,7 +44,7 @@ def main():
     ap.add_argument("--amostra", type=int)
     a = ap.parse_args()
     calib = set(json.loads((RAIZ_REPO / "configs" / "splits" / "calib.json").read_text())["arquivos"])
-    arqs = [r["arquivo"] for r in csv.DictReader(gzip.open(RAIZ_REPO / "configs" / "dados" / "recortes_celeba.csv.gz", "rt", encoding="utf-8"))
+    arqs = [r["arquivo"] for r in csv.DictReader(gzip.open(RAIZ_REPO / "data" / "recortes_celeba.csv.gz", "rt", encoding="utf-8"))
             if r["detectado"] == "1" and r["arquivo"] not in calib]
     if a.amostra:
         arqs = arqs[: a.amostra]

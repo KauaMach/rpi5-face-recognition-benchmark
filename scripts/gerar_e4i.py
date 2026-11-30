@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera configs/e4i.yaml (D30): pipeline sobre imagens, 4 threads, 1.200 quadros por execução, energia pelo PMIC.
 
-Uso: python tools/gerar_e4i.py --config "scrfd500m ort fp32 mbf ort fp32 640x640" [--config ...] [--repeticoes 5]
+Uso: python scripts/gerar_e4i.py --config "scrfd500m ort fp32 mbf ort fp32 640x640" [--config ...] [--repeticoes 5]
 Cada --config: detector motor_det prec_det extrator motor_ext prec_ext entrada. A primeira é a referência pública
 (SCRFD-500M + MBF, ORT FP32; D22). Parâmetros do protocolo congelado (D29): W = 29, T₀ = 63 °C, spinning 1.
 """
@@ -26,6 +26,6 @@ for c in a.config:
 prot = {"exp_id": "E4i", "repeticoes": a.repeticoes, "semente": 20261130, "W": 29, "M": a.M, "T0_c": 63, "espera_max_s": 300,
         "n_entradas": 200, "spinning": 1, "cooler": "ativo", "rotulo": "preliminar (D23, D30); energia estimada pelo PMIC (D19)"}
 with open(a.saida, "w", encoding="utf-8") as f:
-    f.write("# Gerado por tools/gerar_e4i.py (D30). Não editar à mão.\n")
+    f.write("# Gerado por scripts/gerar_e4i.py (D30). Não editar à mão.\n")
     yaml.safe_dump({"protocolo": prot, "configuracoes": cfgs}, f, allow_unicode=True, sort_keys=False)
 print(f"{a.saida}: {len(cfgs)} configurações × {a.repeticoes} repetições")

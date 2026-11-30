@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Análise do E6 (F9-T4; D39: só ventoinha padrão, H7 não testada): estabilidade em 30 min contínuos.
 
-Uso: python tools/analise_e6.py resultados/E6_<data>
+Uso: python scripts/analise_e6.py results/E6_<data>
 Por execução: FPS por janela de 10 s (carimbos da etapa `quadro`), FPS dos 2 min iniciais × 5 min finais, variação
 percentual, critério "estável" da §7.4 para a condição com cooler (sem *throttling* novo e FPS final a ±5% do inicial),
 temperatura (máxima e média dos 5 min finais), frequência mínima, bits do get_throttled, energia estimada pelo PMIC na

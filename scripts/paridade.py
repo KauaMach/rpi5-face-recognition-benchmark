@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D34 — paridade notebook × Pi dos embeddings do CelebA (estende o I6 às 6 configurações de extrator).
 
-Uso: python tools/paridade.py [--pi ~/tcc-dados/emb_celeba_pi] [--nb ~/tcc-dados/emb_celeba/oficial] [--csv resultados/paridade_<data>.csv]
+Uso: python scripts/paridade.py [--pi ~/tcc-dados/emb_celeba_pi] [--nb ~/tcc-dados/emb_celeba/oficial] [--csv results/paridade_<data>.csv]
 Para cada configuração, cosseno entre o embedding do Pi (1.000 primeiros recortes) e o do notebook (mesmos arquivos).
 Critério do I6 (ORT FP32): cosseno mínimo ≥ 0,9999. Para as outras, relata média e mínimo; o E3 calculado no notebook
 vale para o Pi se o cosseno médio ficar ≥ 0,999 (critério fixado na D34).

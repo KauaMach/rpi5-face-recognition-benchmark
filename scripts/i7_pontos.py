@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """I7: pontos dos recortes de referência (notebook) × detecção no Pi, em 500 imagens (plano, §6.2).
 
-No Pi:       python tools/i7_pontos.py detectar --saida resultados/I7_pi.csv [--base celeba]
-No notebook: python tools/i7_pontos.py comparar --pi resultados/I7_pi.csv [--base celeba]
+No Pi:       python scripts/i7_pontos.py detectar --saida results/I7_pi.csv [--base celeba]
+No notebook: python scripts/i7_pontos.py comparar --pi results/I7_pi.csv [--base celeba]
 --base celeba (D31, padrão do plano): as 500 primeiras imagens aceitas do índice do CelebA (fora da calibração);
 --base lfw: as 500 primeiras do LFW (1ª rodada, D25).
 Critério: erro médio dos pontos ≤ 0,5 px.
@@ -24,9 +24,9 @@ def primeiras_500():
         import gzip
         import json
         calib = set(json.loads((RAIZ_REPO / "configs" / "splits" / "calib.json").read_text())["arquivos"])
-        idx = csv.DictReader(gzip.open(RAIZ_REPO / "configs" / "dados" / "recortes_celeba.csv.gz", "rt", encoding="utf-8"))
+        idx = csv.DictReader(gzip.open(RAIZ_REPO / "data" / "recortes_celeba.csv.gz", "rt", encoding="utf-8"))
         return [r for r in idx if r["detectado"] == "1" and r["arquivo"] not in calib][:500]
-    return [r for r in csv.DictReader(open(RAIZ_REPO / "configs" / "dados" / "recortes_lfw.csv", encoding="utf-8")) if r["detectado"] == "1"][:500]
+    return [r for r in csv.DictReader(open(RAIZ_REPO / "data" / "recortes_lfw.csv", encoding="utf-8")) if r["detectado"] == "1"][:500]
 
 
 def detectar(saida):

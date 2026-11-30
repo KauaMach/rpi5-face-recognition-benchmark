@@ -1,6 +1,6 @@
 """E3 — conjunto aberto no LFW (plano F7-T3, adaptado pela D25) e E2 (LFW 1:1, D27) a partir dos embeddings.
 
-Uso: python -m frpi.eval.e3 --emb-dir ~/tcc-dados/emb --saida resultados/E3_<data>
+Uso: python -m frpi.eval.e3 --emb-dir ~/tcc-dados/emb --saida results/E3_<data>
 Para cada configuração (arquivo E3_<modelo>_<motor>_<precisao>.npz) e cada bloco de lfw_openset.json (N, sorteio, k):
 templates da galeria, busca top-1 em blocos, τ pelo quantil dos não cadastrados para FPIR de 1% e 0,1%, FNIR,
 TPIR rank-1 e pontos da DET. Sondas sem detecção ficam fora e são contadas (F3-T6). Grava acuracia.csv (esquema da

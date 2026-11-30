@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lista entradas, saídas, formas, opset e IR de modelos ONNX e roda o onnx.checker (plano, F3-T3).
 
-Uso: python tools/inspect_onnx.py modelo1.onnx [modelo2.onnx ...]
+Uso: python scripts/inspect_onnx.py modelo1.onnx [modelo2.onnx ...]
 """
 import sys
 

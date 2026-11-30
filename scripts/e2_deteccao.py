@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """F7-T2 (parte de detecção, D3) e critério do O1 no vídeo (F8-T3/E5a; D32). Rodar no Pi.
 
-Uso (no Pi): python tools/e2_deteccao.py [--n 1000] --csv resultados/E2det_<data>.csv
+Uso (no Pi): python scripts/e2_deteccao.py [--n 1000] --csv results/E2det_<data>.csv
 
 Variantes: FaceDetectorYN (OpenCV, FP32) e YuNet e SCRFD-500M × ORT/NCNN × FP32/INT8, todas a 640×640, 4 threads.
 Partes (coluna `parte`):

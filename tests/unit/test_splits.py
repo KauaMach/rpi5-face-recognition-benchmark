@@ -22,7 +22,7 @@ def pessoa(arquivo):
 
 def _carregar_modulo(nome):
     from importlib import util
-    spec = util.spec_from_file_location(nome, SPLITS.parents[1] / "tools" / f"{nome}.py")
+    spec = util.spec_from_file_location(nome, SPLITS.parents[1] / "scripts" / f"{nome}.py")
     m = util.module_from_spec(spec); spec.loader.exec_module(m)
     return m
 

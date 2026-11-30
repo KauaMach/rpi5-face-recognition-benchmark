@@ -1,6 +1,6 @@
 """Runner do microbenchmark E1 (e do piloto F6 e das resoluções do O1) — plano, F5-T5, F6-T1 e F7-T1.
 
-Uso (no Pi):  python -m frpi.bench.e1 --config configs/e1.yaml --saida resultados/E1_<data>
+Uso (no Pi):  python -m frpi.bench.e1 --config configs/e1.yaml --saida results/E1_<data>
 Orquestrador: sorteia a ordem (config × repetição) com semente; para cada execução espera a temperatura ≤ T₀, lê o
 get_throttled antes e depois, roda a execução num processo novo e registra em execucoes.csv; retoma de onde parou
 (pula run_id concluído; refaz uma vez o que falhou); mantém o sysmon a 1 Hz; ao fim, junta os CSV e cria FIM.

@@ -1,4 +1,4 @@
-# Gerado por tools/gerar_e4i.py (D30). Não editar à mão.
+# Gerado por scripts/gerar_e4i.py (D30). Não editar à mão.
 protocolo:
   exp_id: E4i
   repeticoes: 5

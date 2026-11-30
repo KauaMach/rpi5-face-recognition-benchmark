@@ -1,4 +1,4 @@
-# Gerado por tools/gerar_e1.py (F6-T2/F7-T1). Não editar à mão.
+# Gerado por scripts/gerar_e1.py (F6-T2/F7-T1). Não editar à mão.
 protocolo:
   exp_id: E1
   repeticoes: 10

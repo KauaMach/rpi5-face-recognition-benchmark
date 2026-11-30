@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Energia **estimada pelo PMIC** por execução do E4i (pipeline sobre imagens; D30), com as métricas da §7.1.
 
-Uso: python analise/energia_e4i.py resultados/E4i_<data> [--p-ociosa 2.699]
+Uso: python analysis/energia_e4i.py results/E4i_<data> [--p-ociosa 2.699]
 Janela de cada execução = do primeiro ao último quadro medido (carimbos do CSV bruto), com corte de 5 s nas bordas
 (a execução precisa durar ≥ 70 s para a janela útil ter ≥ 60 s). Integra o pmic_w do sysmon por trapézios
 (frpi.telemetry.energia). Grava energia_resumo.csv (colunas da §7.2) e imprime o resumo por configuração.

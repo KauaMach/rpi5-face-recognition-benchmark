@@ -2,8 +2,8 @@
 """Imprime as versões do ambiente e confere o mínimo para rodar o frpi.
 
 Uso:
-    python tools/check_env.py          # texto
-    python tools/check_env.py --json   # JSON (para o manifesto)
+    python scripts/check_env.py          # texto
+    python scripts/check_env.py --json   # JSON (para o manifesto)
 
 Sai com código 1 se faltar um pacote obrigatório ou se o OpenCV não tiver o
 cv2.FaceDetectorYN (plano, F0-T3 e F1-T3).

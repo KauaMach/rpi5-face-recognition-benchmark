@@ -8,7 +8,7 @@ Código dos experimentos do TCC II *Pipeline de Reconhecimento Facial Otimizado 
 
 Medir, no Raspberry Pi 5, o custo da identificação facial 1:N em conjunto aberto (com rejeição de desconhecidos) e recomendar uma configuração. As medidas são tempo por etapa, vazão, energia estimada pelo PMIC, temperatura e erro com desconhecidos.
 
-**Regra:** todo número do TCC sai de um script deste repositório e de um CSV em `resultados/`. CSV bruto nunca é editado à mão.
+**Regra:** todo número do TCC sai de um script deste repositório e de um CSV em `results/`. CSV bruto nunca é editado à mão.
 
 ## Máquinas
 
@@ -30,23 +30,23 @@ Python 3.13 nas duas máquinas. As dependências ficam travadas em `requirements
 | --- | --- |
 | `src/frpi/` | Pacote: detecção, alinhamento, extração, galeria e busca, rastreamento, pipelines, *runners*, avaliação, telemetria e leitores |
 | `configs/` | YAML por experimento, modelos com SHA-256 e *splits* (só IDs e nomes de arquivo) |
-| `tools/` | Utilitários: `check_env.py`, `sync_pi.sh` e, mais tarde, conversão e quantização |
+| `scripts/` | Utilitários: `check_env.py`, `sync_pi.sh` e, mais tarde, conversão e quantização |
 | `tests/` | Testes unitários (sem modelos nem bases) e de integração (`pytest -m integracao`) |
-| `resultados/` | CSV brutos, manifestos, logs de comandos e relatórios de teste |
-| `analise/` | Scripts que geram todas as tabelas e figuras a partir dos CSV |
+| `results/` | CSV brutos, manifestos, logs de comandos e relatórios de teste |
+| `analysis/` | Scripts que geram todas as tabelas e figuras a partir dos CSV |
 | `docs/` | `PROGRESSO.md`, `DECISOES.md`, `AMBIENTE.md`, `PROTOCOLO.md` e `LIMITACOES.md` |
 
 ## Experimentos e resultados (preliminares)
 
 | ID | O que mede | Saída | Resultado principal |
 | --- | --- | --- | --- |
-| E1 | Latência por modelo × motor (ONNX Runtime, NCNN) × precisão (FP32, INT8) × threads | `resultados/E1_20261129`, `analise/tabelas/tab3_e1.csv` | INT8 nem sempre acelera (MBF ORT: 16,7 → 24,1 ms); SCRFD-500M INT8 no NCNN: 42,1 ms |
-| E2 | LFW 1:1 e detecção (CelebA, ChokePoint) | `resultados/E2_LFW_20261129`, `E2det_*.csv` | MBF e EdgeFace-XS FP32: 99,30% (5.885 pares) |
-| E3 | FNIR a FPIR de 1% e 0,1% × N (CelebA, conjunto aberto), por grupo | `resultados/E3pi_20261129` | MBF FP32, N = 1.000, k = 1: 0,126; mulheres 0,160 × homens 0,076 |
-| E4 / E4i | Pipeline completo sem otimizações (vídeo do ChokePoint / imagens) | `resultados/E4_*`, `E4i_*`, `analise_video_20261129` | Referência 12,2 FPS e 52,3 J/pessoa (vídeo) |
-| E5 | Ablação nenhuma → O1 → O1+O2 → O1+O2+O3 | `resultados/E5_*`, `analise_video_20261129` | 14,3 → 53,6 FPS e 35,6 → 8,7 J/pessoa (MBF) |
-| H5 | Filtro por gênero (custo da busca e N\*) | `resultados/H5_*` | N\* = 19,7 mil / 12,0 mil / 9,0 mil (classificador com 1/2/4 threads) |
-| E6 | 30 min contínuos com a ventoinha (estabilidade; H7 não testada, D39) | `resultados/E6_*` | ver `docs/PROGRESSO.md` |
+| E1 | Latência por modelo × motor (ONNX Runtime, NCNN) × precisão (FP32, INT8) × threads | `results/E1_20261129`, `analysis/tables/tab3_e1.csv` | INT8 nem sempre acelera (MBF ORT: 16,7 → 24,1 ms); SCRFD-500M INT8 no NCNN: 42,1 ms |
+| E2 | LFW 1:1 e detecção (CelebA, ChokePoint) | `results/E2_LFW_20261129`, `E2det_*.csv` | MBF e EdgeFace-XS FP32: 99,30% (5.885 pares) |
+| E3 | FNIR a FPIR de 1% e 0,1% × N (CelebA, conjunto aberto), por grupo | `results/E3pi_20261129` | MBF FP32, N = 1.000, k = 1: 0,126; mulheres 0,160 × homens 0,076 |
+| E4 / E4i | Pipeline completo sem otimizações (vídeo do ChokePoint / imagens) | `results/E4_*`, `E4i_*`, `analise_video_20261129` | Referência 12,2 FPS e 52,3 J/pessoa (vídeo) |
+| E5 | Ablação nenhuma → O1 → O1+O2 → O1+O2+O3 | `results/E5_*`, `analise_video_20261129` | 14,3 → 53,6 FPS e 35,6 → 8,7 J/pessoa (MBF) |
+| H5 | Filtro por gênero (custo da busca e N\*) | `results/H5_*` | N\* = 19,7 mil / 12,0 mil / 9,0 mil (classificador com 1/2/4 threads) |
+| E6 | 30 min contínuos com a ventoinha (estabilidade; H7 não testada, D39) | `results/E6_*` | ver `docs/PROGRESSO.md` |
 
 Vereditos e recomendação: `docs/HIPOTESES.md`. Limitações: `docs/LIMITACOES.md`. Decisões: `docs/DECISOES.md`.
 

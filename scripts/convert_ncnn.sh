@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Converte os modelos para NCNN FP32 com o pnnx (plano, F3-T8; §3.4, item 2: fp16=0).
-# Uso: tools/convert_ncnn.sh [~/tcc-modelos]   (pnnx do venv do projeto)
+# Uso: scripts/convert_ncnn.sh [~/tcc-modelos]   (pnnx do venv do projeto)
 # Os ONNX originais têm IR ≤ 8 (≤ 13), então o ir_down do plano não é necessário. O EdgeFace entra pelo TorchScript.
 set -euo pipefail
 cd "$(dirname "$0")/.."

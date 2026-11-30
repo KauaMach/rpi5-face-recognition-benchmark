@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Checagens dos resultados (plano §7.6 e F10; equivale ao `analise/checagens.py` do plano), só sobre CSV/JSON já gravados.
+"""Checagens dos resultados (plano §7.6 e F10; equivale ao `analysis/checagens.py` do plano), só sobre CSV/JSON já gravados.
 
-Uso: python analise/verificar_resultados.py [--tabelas analise/tabelas] [--resultados resultados] [--data 20261129]
-Checagens (cada uma vira uma linha ok / FALHOU / AVISO / sem dados em analise/tabelas/verificacao.{csv,md}):
+Uso: python analysis/verificar_resultados.py [--tabelas analysis/tables] [--resultados results] [--data 20261129]
+Checagens (cada uma vira uma linha ok / FALHOU / AVISO / sem dados em analysis/tables/verificacao.{csv,md}):
 - C1 E1, execuções válidas por configuração: 30 pelo P1; 10 pelo protocolo curto (D23) → AVISO se < 30, FALHOU se < 10;
 - C2 E1, meia-largura do IC95% da mediana ≤ 5% (P1);
 - C3 E1, cada execução válida com M = 200 iterações medidas (brutos);
@@ -12,7 +12,7 @@ Checagens (cada uma vira uma linha ok / FALHOU / AVISO / sem dados em analise/ta
 - C7 vídeo, soma das etapas × latência média do quadro por execução, só no sequencial (no O3 a `fila` é separada e
   as etapas correm em paralelo): |soma − quadro| ≤ 5% do quadro;
 - C8 vídeo (E4), ext_inf por extração a ±10% do p50 do ext_inf no E1 (mesmo extrator, motor e precisão, 4 threads).
-Para C7 e C8 lê analise/tabelas/video_execucoes_<exp>.csv (gerado por analise/video.py, da sessão do Pi).
+Para C7 e C8 lê analysis/tables/video_execucoes_<exp>.csv (gerado por analysis/video.py, da sessão do Pi).
 """
 from __future__ import annotations
 
@@ -91,7 +91,7 @@ PADRAO_EXT = re.compile(r"\+(mbf|edgeface_xs)_(ort|ncnn)_(fp32|int8)")
 def c7_c8(tab: Path, t3: pd.DataFrame | None):
     arqs = sorted(tab.glob("video_execucoes_*.csv"))
     if not arqs:
-        reg("C7", "vídeo", "sem dados", "nenhum video_execucoes_*.csv (analise/video.py)")
+        reg("C7", "vídeo", "sem dados", "nenhum video_execucoes_*.csv (analysis/video.py)")
         reg("C8", "vídeo", "sem dados", "idem"); return
     for p in arqs:
         v = pd.read_csv(p)
@@ -119,8 +119,8 @@ def c7_c8(tab: Path, t3: pd.DataFrame | None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tabelas", type=Path, default=Path("analise/tabelas"))
-    ap.add_argument("--resultados", type=Path, default=Path("resultados"))
+    ap.add_argument("--tabelas", type=Path, default=Path("analysis/tables"))
+    ap.add_argument("--resultados", type=Path, default=Path("results"))
     ap.add_argument("--data", default="20261129")
     a = ap.parse_args()
     t3p = a.tabelas / "tab3_e1.csv"
@@ -133,7 +133,7 @@ def main():
     df.to_csv(a.tabelas / "verificacao.csv", index=False)
     resumo = df.groupby(["checagem", "estado"]).size().unstack(fill_value=0)
     falhas = df[df["estado"].isin(["FALHOU", "AVISO"])]
-    txt = ["# Verificação dos resultados (§7.6)\n", "Gerado por `analise/verificar_resultados.py` a partir dos CSV/JSON gravados.\n",
+    txt = ["# Verificação dos resultados (§7.6)\n", "Gerado por `analysis/verificar_resultados.py` a partir dos CSV/JSON gravados.\n",
            "## Resumo\n", "| checagem | " + " | ".join(resumo.columns) + " |", "| --- |" + " --- |" * len(resumo.columns)]
     txt += [f"| {i} | " + " | ".join(str(x) for x in r) + " |" for i, r in resumo.iterrows()]
     txt += ["", "## Falhas e avisos\n", "| checagem | item | estado | detalhe |", "| --- | --- | --- | --- |"]

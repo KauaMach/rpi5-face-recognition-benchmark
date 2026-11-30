@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Acurácia por trilha no vídeo (E4/E5a/E5; F8-T2): FNIR e FPIR por trilha nas sessões de teste do ChokePoint (D35).
 
-Uso: python tools/acuracia_video.py --config "scrfd500m ort fp32 mbf ort fp32" --entrada 640x480 --K 1 --tau 0.4 \
-        --saida resultados/E4acc_<data> [--rotulo e4_ref] [--threads 8]
+Uso: python scripts/acuracia_video.py --config "scrfd500m ort fp32 mbf ort fp32" --entrada 640x480 --K 1 --tau 0.4 \
+        --saida results/E4acc_<data> [--rotulo e4_ref] [--threads 8]
 Roda o pipeline sequencial sobre P1E_S2_C1, P1E_S3_C1 e P1E_S4_C1 inteiras (uma volta, sem janela de tempo, sem
 medir tempo), com a galeria do vídeo (~/tcc-dados/galerias/<extrator>_<motor>_<precisao>.npz, feita no Pi) e o τ dado.
 As decisões não dependem do tempo nem do modo (I9), por isso rodam no notebook (D35). Grava

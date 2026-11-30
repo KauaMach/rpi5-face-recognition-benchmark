@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Confere os critérios do F1-T4, F1-T5 e F1-T6 (I10) a partir das saídas de tools/pi_f1_telemetria.sh.
+"""Confere os critérios do F1-T4, F1-T5 e F1-T6 (I10) a partir das saídas de scripts/pi_f1_telemetria.sh.
 
 Uso:
-    python tools/checar_f1.py t4 resultados/F1T4_<data>
-    python tools/checar_f1.py t5 resultados/F1T5_<data>
-    python tools/checar_f1.py t6 resultados/F1T6_<data>
+    python scripts/checar_f1.py t4 results/F1T4_<data>
+    python scripts/checar_f1.py t5 results/F1T5_<data>
+    python scripts/checar_f1.py t6 results/F1T6_<data>
 Imprime o resultado de cada critério e grava <dir>/checagem.json. Sai com código 1 se algum critério falhar.
 Toda potência e energia daqui é **estimada pelo PMIC** (D19).
 """
