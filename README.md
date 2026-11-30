@@ -1,5 +1,7 @@
 # rpi5-face-recognition-benchmark
 
+> **Repositório congelado.** O desenvolvimento continua em [rpi5-face-recognition-system](https://github.com/KauaMach/rpi5-face-recognition-system), que traz este histórico completo (tag `tcc-v2-benchmark`) e o sistema de reconhecimento construído sobre ele.
+
 **Benchmark de identificação facial 1:N em conjunto aberto no Raspberry Pi 5** — tempo por etapa, acurácia, energia estimada e temperatura, comparando detectores, extratores, motores de inferência (ONNX Runtime e NCNN), precisões (FP32 e INT8) e três otimizações de *pipeline*.
 
 *English summary: an open-set 1:N face identification benchmark for the Raspberry Pi 5. It measures per-stage latency, open-set accuracy (FNIR at fixed FPIR), PMIC-estimated energy and temperature for YuNet/SCRFD-500M detectors, MBF/EdgeFace-XS extractors, ONNX Runtime/NCNN engines and FP32/INT8, plus three pipeline optimizations (reduced-resolution detection, tracking with periodic extraction, and detection/extraction on separate cores). Code, configs and raw results are included; datasets and models are not (see `data/README.md`).*
