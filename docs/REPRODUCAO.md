@@ -1,6 +1,6 @@
 # Reprodução dos experimentos (frpi)
 
-Passo a passo para refazer, do zero, os números do TCC. Todo número vem de um script deste repositório e de um CSV em `results/`. Os registros de cada passo ficam em `docs/PROGRESSO.md`, e as decisões em `docs/DECISOES.md`.
+Passo a passo para refazer, do zero, os números do TCC. Todo número vem de um script deste repositório e de um CSV em `results/`.
 
 Duas máquinas:
 - notebook x86-64 com Linux: conversão, quantização, recortes, análise;

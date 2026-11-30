@@ -7,11 +7,12 @@ __pycache__/
 build/
 dist/
 
-# Configuração desta máquina e commit gravado pelo sync_pi.sh
+# Configuração local desta máquina (copiar dos arquivos *.exemplo.*)
 configs/caminhos.yaml
+configs/ssh_pi5.conf
 GIT_COMMIT
 
-# Modelos: ficam em ~/tcc-modelos; o SHA-256 vai em configs/modelos.sha256
+# Modelos: ficam fora do repositório (origem e SHA-256 em configs/modelos.yaml e configs/modelos.sha256)
 *.onnx
 *.param
 *.bin
@@ -20,10 +21,8 @@ GIT_COMMIT
 *.tflite
 *.table
 
-# Bases, recortes, embeddings e vídeos: ficam em ~/tcc-dados (termos de uso e LGPD)
-/dados/
-# configs/dados/ guarda só checksums e índices (texto), versionados
-!configs/dados/
+# Bases de dados, recortes, embeddings e vídeos: ficam fora do repositório (termos de uso e LGPD)
+/data/raw/
 *.npy
 *.npz
 *.jpg
@@ -45,11 +44,13 @@ GIT_COMMIT
 *.tar
 *.tar.gz
 *.tgz
+*.xz
 
-# Figuras de análise (gráficos gerados por analise/gerar_tudo.py) podem ser versionadas
-!analise/figuras/*.png
-!analise/figuras/*.pdf
-!analise/figuras/*.svg
+# PDFs ficam fora; só as figuras de análise entram
+*.pdf
+!analysis/figures/*.png
+!analysis/figures/*.pdf
+!analysis/figures/*.svg
 
 # Credenciais
 .env
@@ -58,6 +59,3 @@ GIT_COMMIT
 *.key
 id_rsa*
 id_ed25519*
-
-# SSH do Pi para os scripts (cópia local de configs/ssh_pi5.exemplo.conf)
-configs/ssh_pi5.conf

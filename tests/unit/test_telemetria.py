@@ -3,7 +3,7 @@ import pytest
 
 from frpi.telemetry import vcgencmd as vc
 
-# Saída real de `vcgencmd pmic_read_adc` no Pi 5 do estudo (docs/pi5/inventario-2026-11-28.txt, pasta do TCC).
+# Saída real de `vcgencmd pmic_read_adc` no Pi 5 do estudo.
 PMIC_REAL = """\
    3V7_WL_SW_A current(0)=0.09661707A
      3V3_SYS_A current(1)=0.08100219A

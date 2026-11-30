@@ -1,69 +1,96 @@
-# frpi — identificação facial 1:N no Raspberry Pi 5
+# rpi5-face-recognition-benchmark
 
-Código dos experimentos do TCC II *Pipeline de Reconhecimento Facial Otimizado para o Raspberry Pi 5: Avaliação de Desempenho, Acurácia e Energia* (Ciência da Computação, UFPI).
+**Benchmark de identificação facial 1:N em conjunto aberto no Raspberry Pi 5** — tempo por etapa, acurácia, energia estimada e temperatura, comparando detectores, extratores, motores de inferência (ONNX Runtime e NCNN), precisões (FP32 e INT8) e três otimizações de *pipeline*.
 
-> **Estado em 29/11/2026:** pipeline implementado e medido no Raspberry Pi 5, com resultados **preliminares** (protocolo curto: 10 execuções no E1 e 5 por nível no vídeo). Energia sempre **estimada pelo PMIC**. Ambiente de 35 °C.
+*English summary: an open-set 1:N face identification benchmark for the Raspberry Pi 5. It measures per-stage latency, open-set accuracy (FNIR at fixed FPIR), PMIC-estimated energy and temperature for YuNet/SCRFD-500M detectors, MBF/EdgeFace-XS extractors, ONNX Runtime/NCNN engines and FP32/INT8, plus three pipeline optimizations (reduced-resolution detection, tracking with periodic extraction, and detection/extraction on separate cores). Code, configs and raw results are included; datasets and models are not (see `data/README.md`).*
 
-## Objetivo
+Código do TCC II *Pipeline de Reconhecimento Facial Otimizado para o Raspberry Pi 5: Avaliação de Desempenho, Acurácia e Energia* (Ciência da Computação, UFPI). O texto do TCC é mantido fora deste repositório.
 
-Medir, no Raspberry Pi 5, o custo da identificação facial 1:N em conjunto aberto (com rejeição de desconhecidos) e recomendar uma configuração. As medidas são tempo por etapa, vazão, energia estimada pelo PMIC, temperatura e erro com desconhecidos.
+> **Resultados preliminares.** Protocolo curto: 10 execuções por configuração no microbenchmark e 5 por nível no vídeo. A energia é **estimada pelo PMIC** da placa (não mede a corrente total de entrada) e serve para comparar configurações, não como consumo absoluto. Todas as medições foram feitas com ambiente a cerca de 35 °C.
 
-**Regra:** todo número do TCC sai de um script deste repositório e de um CSV em `results/`. CSV bruto nunca é editado à mão.
+## O que o projeto mede
 
-## Máquinas
+O *pipeline* tem cinco etapas, e cada uma é cronometrada em separado:
 
-| Máquina | Papel |
-| --- | --- |
-| Raspberry Pi 5 (8 GB), Active Cooler oficial, fonte oficial Raspberry Pi (informada como de 25 W; negocia 5 A), Ethernet | Toda medição (tempo, energia estimada, temperatura) e parte dos embeddings usados nas métricas de acurácia |
-| Notebook x86-64 (Linux) | Desenvolvimento, testes, conversão e quantização dos modelos, análise e figuras |
+```
+imagem/quadro → detecção → alinhamento (112×112) → extração (vetor de 512) → busca 1:N → decisão (limiar τ)
+```
 
-Python 3.13 nas duas máquinas. As dependências ficam travadas em `requirements-*.txt`, gerados a partir de `requirements-*.in` com `uv pip compile`:
+| ID | O que mede | Saída |
+| --- | --- | --- |
+| E1 | Latência por modelo × motor × precisão × *threads* (570 execuções) | `results/E1_20261129` |
+| E2 | Acurácia 1:1 no LFW e taxa de detecção (CelebA, ChokePoint) | `results/E2_LFW_20261129`, `results/E2det_*.csv` |
+| E3 | FNIR a FPIR de 1% e 0,1% em conjunto aberto (CelebA), por grupo | `results/E3pi_20261129` |
+| E4, E4i | *Pipeline* completo sem otimizações (vídeo do ChokePoint e imagens) | `results/E4_*`, `results/E4i_*` |
+| E5 | Ablação: nenhuma → O1 (resolução reduzida) → O2 (rastreamento) → O3 (núcleos separados) | `results/E5_*` |
+| H5 | Custo do filtro por gênero e ponto de equilíbrio | `results/H5_*` |
+| E6 | 30 min contínuos com o Active Cooler (estabilidade térmica) | `results/E6_*` |
 
-| Arquivo | Uso |
-| --- | --- |
-| `requirements-dev.txt` | Notebook (x86-64), com PyTorch só para CPU (exportação do EdgeFace-XS e dependência do `pnnx`) |
-| `requirements-pi.txt` | Raspberry Pi 5 (aarch64) |
+Resumo dos resultados e vereditos das hipóteses: `docs/HIPOTESES.md`. Limitações: `docs/LIMITACOES.md`. Protocolo congelado antes das medições: `docs/PROTOCOLO.md`.
+
+**Configuração recomendada pela regra do protocolo:** SCRFD-500M em INT8 no NCNN (entrada 480×384) + MBF em FP32 no ONNX Runtime, com rastreamento (extração a cada 15 quadros) e detecção e extração em processos separados (3 e 1 núcleos): 53,6 FPS e 8,7 J estimados por pessoa no vídeo do ChokePoint.
 
 ## Estrutura
 
-| Pasta | Conteúdo |
-| --- | --- |
-| `src/frpi/` | Pacote: detecção, alinhamento, extração, galeria e busca, rastreamento, pipelines, *runners*, avaliação, telemetria e leitores |
-| `configs/` | YAML por experimento, modelos com SHA-256 e *splits* (só IDs e nomes de arquivo) |
-| `scripts/` | Utilitários: `check_env.py`, `sync_pi.sh` e, mais tarde, conversão e quantização |
-| `tests/` | Testes unitários (sem modelos nem bases) e de integração (`pytest -m integracao`) |
-| `results/` | CSV brutos, manifestos, logs de comandos e relatórios de teste |
-| `analysis/` | Scripts que geram todas as tabelas e figuras a partir dos CSV |
-| `docs/` | `PROGRESSO.md`, `DECISOES.md`, `AMBIENTE.md`, `PROTOCOLO.md` e `LIMITACOES.md` |
-
-## Experimentos e resultados (preliminares)
-
-| ID | O que mede | Saída | Resultado principal |
-| --- | --- | --- | --- |
-| E1 | Latência por modelo × motor (ONNX Runtime, NCNN) × precisão (FP32, INT8) × threads | `results/E1_20261129`, `analysis/tables/tab3_e1.csv` | INT8 nem sempre acelera (MBF ORT: 16,7 → 24,1 ms); SCRFD-500M INT8 no NCNN: 42,1 ms |
-| E2 | LFW 1:1 e detecção (CelebA, ChokePoint) | `results/E2_LFW_20261129`, `E2det_*.csv` | MBF e EdgeFace-XS FP32: 99,30% (5.885 pares) |
-| E3 | FNIR a FPIR de 1% e 0,1% × N (CelebA, conjunto aberto), por grupo | `results/E3pi_20261129` | MBF FP32, N = 1.000, k = 1: 0,126; mulheres 0,160 × homens 0,076 |
-| E4 / E4i | Pipeline completo sem otimizações (vídeo do ChokePoint / imagens) | `results/E4_*`, `E4i_*`, `analise_video_20261129` | Referência 12,2 FPS e 52,3 J/pessoa (vídeo) |
-| E5 | Ablação nenhuma → O1 → O1+O2 → O1+O2+O3 | `results/E5_*`, `analise_video_20261129` | 14,3 → 53,6 FPS e 35,6 → 8,7 J/pessoa (MBF) |
-| H5 | Filtro por gênero (custo da busca e N\*) | `results/H5_*` | N\* = 19,7 mil / 12,0 mil / 9,0 mil (classificador com 1/2/4 threads) |
-| E6 | 30 min contínuos com a ventoinha (estabilidade; H7 não testada, D39) | `results/E6_*` | ver `docs/PROGRESSO.md` |
-
-Vereditos e recomendação: `docs/HIPOTESES.md`. Limitações: `docs/LIMITACOES.md`. Decisões: `docs/DECISOES.md`.
-
-**Configuração recomendada (regra do protocolo):** SCRFD-500M INT8 no NCNN (480×384) + MBF FP32 no ONNX Runtime, rastreamento com extração a cada 15 quadros e detecção/extração em processos separados (3:1 núcleos).
-
-## Como reproduzir
-
-Passo a passo completo em `REPRODUCAO.md`: ambiente travado, dados com SHA-256, modelos, filas de medição no Pi, análise e um teste mínimo de reprodução. Em resumo:
-
-```bash
-uv venv --python 3.13 --seed .venv && .venv/bin/pip install --no-deps -r requirements-dev.txt && .venv/bin/pip install --no-deps -e .
-.venv/bin/pytest -q tests/unit
+```
+src/frpi/        pacote Python: detecção, alinhamento, extração, galeria e busca, rastreamento,
+                 pipelines (sequencial, vídeo e paralelo), runners, avaliação, telemetria e leitores de dados
+scripts/         medições no Pi (filas e orquestração), preparação de dados e modelos, quantização,
+                 checagens (I1…I11) e utilitários de acesso ao Pi
+configs/         um YAML por experimento, SHA-256 dos modelos e splits (só IDs e nomes de arquivo)
+data/            índices e somas de verificação das bases; sem dados (ver data/README.md)
+analysis/        geração das tabelas e figuras e verificação dos resultados a partir dos CSV
+results/         CSV brutos, manifestos de cada execução e relatórios de teste
+tests/           testes unitários e de integração
+docs/            protocolo, ambiente, limitações, veredito das hipóteses e guia de reprodução
 ```
 
-## Dados, modelos e licenças
+**Regra do projeto:** todo número do TCC sai de um script deste repositório e de um CSV em `results/`. CSV bruto nunca é editado à mão. Os nomes das colunas e dos arquivos de resultado estão em português.
 
-- Imagens, recortes, embeddings e modelos ficam fora do Git (`~/tcc-dados` e `~/tcc-modelos`), com o SHA-256 registrado. Nenhuma imagem de pessoa entra neste repositório.
-- Bases: CelebA, LFW e ChokePoint, cada uma com seus termos de uso.
-- Modelos: YuNet (OpenCV Zoo), SCRFD-500M e MBF (InsightFace `buffalo_sc`), EdgeFace-XS (repositório oficial) e `genderage` (InsightFace `buffalo_s`); origens e licenças em `configs/modelos.yaml`.
-- Código: licença MIT (`LICENSE`). Ela não muda as licenças dos modelos nem das bases.
+Os códigos `Dxx` citados em comentários e documentos referem-se ao registro de decisões do estudo, que não faz parte deste repositório.
+
+## Como executar o benchmark no Raspberry Pi 5
+
+Passo a passo completo em [`docs/REPRODUCAO.md`](docs/REPRODUCAO.md). Resumo:
+
+**1. Ambiente (notebook e Pi; Python 3.13).**
+
+```bash
+uv venv --python 3.13 --seed .venv
+.venv/bin/pip install --no-deps -r requirements-dev.txt    # no Pi: requirements-pi.txt
+.venv/bin/pip install --no-deps -e .
+.venv/bin/pytest -q tests/unit
+cp configs/caminhos.exemplo.yaml configs/caminhos.yaml     # ajuste os caminhos de dados e modelos
+cp configs/ssh_pi5.exemplo.conf configs/ssh_pi5.conf       # acesso ao Pi por chave SSH
+```
+
+O `--no-deps` instala exatamente os pacotes travados nos arquivos `requirements-*.txt`.
+
+**2. Pi.** Raspberry Pi 5 de 8 GB com Active Cooler e fonte oficial de 25 W. Aplique a configuração fixa (governador `performance`, Wi-Fi e Bluetooth desligados, modo console) com `scripts/pi_config_f1t2.sh`; os detalhes estão em `docs/AMBIENTE.md`.
+
+**3. Dados e modelos** (fora do repositório). Baixe CelebA, LFW e ChokePoint conforme `data/README.md` e os modelos conforme `configs/modelos.yaml`. Cada modelo tem o SHA-256 conferido a cada carga. Os INT8 são gerados por `scripts/quantize_ort.py` e `scripts/quantize_ncnn.sh`.
+
+**4. Enviar o código ao Pi e medir.** O `scripts/sync_pi.sh` exige a árvore Git limpa e grava o commit em `GIT_COMMIT`. Depois, no Pi, dentro da pasta sincronizada, rode uma fila (nada mais deve rodar no Pi durante a medição):
+
+```bash
+scripts/sync_pi.sh
+ssh pi5 'cd ~/tcc/experimentos && setsid nohup scripts/fila_pi.sh 20261129 > ~/fila.out 2>&1 < /dev/null &'   # E1
+# ou um experimento isolado:
+~/tcc/.venv/bin/python -m frpi.bench.e1 --config configs/e1.yaml --saida results/E1_<data>
+```
+
+As outras filas (`scripts/fila3_pi.sh`, `fila3b`, `fila4a`, `fila4b`, `fila6`) fazem o E2, o O1, o vídeo (E4, E5), o E4i e o E6.
+
+**5. Análise (notebook).**
+
+```bash
+python analysis/gerar_tudo.py --e1 results/E1_<data> --e3 results/E3pi_<data> ...
+python analysis/figures.py --tabelas analysis/tables --e3 results/E3pi_<data>
+python analysis/verificar_resultados.py --data <data>
+```
+
+## Licenças e dados
+
+- Código: MIT (`LICENSE`). A licença não muda as dos modelos nem as das bases.
+- Modelos: YuNet (OpenCV Zoo), SCRFD-500M e MBF (InsightFace, `buffalo_sc`), EdgeFace-XS (repositório oficial) e `genderage` (InsightFace, `buffalo_s`); origens em `configs/modelos.yaml`.
+- Bases: CelebA, LFW e ChokePoint, cada uma com seus termos de uso. Nenhuma imagem de pessoa está neste repositório.

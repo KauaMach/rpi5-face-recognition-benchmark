@@ -1,6 +1,6 @@
 # Protocolo de medição (PROTOCOLO.md) — CONGELADO (F6-T2, 29/11/2026; protocolo curto, D23)
 
-**Estado:** congelado no F6-T2 em 29/11/2026, com os valores do piloto curto (`analysis/piloto.md`; D23, D29). Antes era o rascunho do F0-T4 (28/11/2026). Os valores foram definidos no F6-T1 e congelados no F6-T2, com o commit `F6-T2: protocolo congelado` e a aprovação do autor no `DECISOES.md`. Depois do congelamento, qualquer mudança exige registro no `DECISOES.md` e aprovação do autor; resultados de antes e de depois da mudança não se misturam (plano, §0, regra 10).
+**Estado:** congelado no F6-T2 em 29/11/2026, com os valores do piloto curto (`analysis/piloto.md`; D23, D29). Antes era o rascunho do F0-T4 (28/11/2026). Os valores foram definidos no F6-T1 e congelados no F6-T2, com o commit `F6-T2: protocolo congelado`. Depois do congelamento, qualquer mudança exige registro e aprovação do autor; resultados de antes e de depois da mudança não se misturam (plano, §0, regra 10).
 
 ## 1. Condições fixas (RNF5; plano, §3.1 e F1-T2)
 

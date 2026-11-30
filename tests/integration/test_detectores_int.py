@@ -89,7 +89,7 @@ def test_fn3_mapeamento_sem_vies(detector):
 
 
 @pytest.mark.parametrize("detector", [
-    pytest.param("facedetectoryn", marks=pytest.mark.xfail(strict=True, reason="FN3 estrito falha no YuNet: IoU médio 0,89 a 0,5×; localização menos precisa em baixa resolução, sem viés de mapeamento (registrado no PROGRESSO, F5-T1)")),
+    pytest.param("facedetectoryn", marks=pytest.mark.xfail(strict=True, reason="FN3 estrito falha no YuNet: IoU médio 0,89 a 0,5×; localização menos precisa em baixa resolução, sem viés de mapeamento")),
     "scrfd_ort"])
 def test_fn3_iou_criterio_do_plano(detector):
     """Critério proposto no plano: IoU ≥ 0,9 em ≥ 90% dos rostos ≥ 60 px."""
