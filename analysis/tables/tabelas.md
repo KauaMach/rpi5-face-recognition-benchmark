@@ -226,7 +226,7 @@ FNIR médio com os INT8 calibrados no CelebA (oficiais) e no LFW (arquivados, D3
 
 ## H2 — INT8 × FP32 no extrator
 
-Redução do p50 (E1, 4 threads, IC95% combinado de forma conservadora) e perda de TPIR a FPIR de 1% (E3, N = 10³, k = 1). Regra da §7.4. Fonte do E3: resultados/E3pi_20261129. Se for o E3 do notebook, EdgeFace-XS INT8 e MBF NCNN INT8 são provisórios (paridade reprovada, D34); o definitivo usa os embeddings do Pi (E3pi).
+Redução do p50 (E1, 4 threads, IC95% combinado de forma conservadora) e perda de TPIR a FPIR de 1% (E3, N = 10³, k = 1). Regra da §7.4. Fonte do E3: results/E3pi_20261129. Se for o E3 do notebook, EdgeFace-XS INT8 e MBF NCNN INT8 são provisórios (paridade reprovada, D34); o definitivo usa os embeddings do Pi (E3pi).
 
 | extrator | motor | p50_fp32_ms | p50_int8_ms | reducao_pct | reducao_ic95 | tpir_fp32 | tpir_int8 | perda_pp | reducao_abaixo_30 | perda_ate_1pp | h2_sustentada |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

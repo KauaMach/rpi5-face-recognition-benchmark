@@ -1,6 +1,6 @@
 # Verificação dos resultados (§7.6)
 
-Gerado por `analise/verificar_resultados.py` a partir dos CSV/JSON gravados.
+Gerado por `analysis/verificar_resultados.py` a partir dos CSV/JSON gravados.
 
 ## Resumo
 
@@ -9,7 +9,7 @@ Gerado por `analise/verificar_resultados.py` a partir dos CSV/JSON gravados.
 | C1 | 63 | 0 | 0 |
 | C2 | 0 | 0 | 63 |
 | C3 | 0 | 0 | 3 |
-| C4 | 0 | 0 | 6 |
+| C4 | 0 | 0 | 8 |
 | C5 | 0 | 0 | 1 |
 | C6 | 0 | 2 | 4 |
 | C7 | 0 | 0 | 2 |

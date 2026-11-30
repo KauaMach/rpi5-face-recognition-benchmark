@@ -24,4 +24,4 @@ Resumo do ambiente em que as medições foram feitas. Os manifestos de cada exec
 
 ## Notebook (desenvolvimento, conversão, quantização, análise e *embeddings* do E3)
 
-Linux x86-64 (Fedora), 16 *threads* de CPU e 16 GB de RAM; Python 3.13. Os *embeddings* do E3 foram calculados nele e conferidos contra o Pi em 1.000 recortes por configuração; as duas configurações que não passaram na paridade foram recalculadas no Pi (ver `docs/LIMITACOES.md`).
+Linux x86-64 (Fedora), 16 *threads* de CPU e cerca de 15 GiB de RAM; Python 3.13. Os *embeddings* do E3 foram calculados nele e conferidos contra o Pi em 1.000 recortes por configuração; as duas configurações que não passaram na paridade foram recalculadas no Pi (ver `docs/LIMITACOES.md`).

@@ -134,6 +134,8 @@ C4,E3_20261129/acuracia_int8_lfw_D25.csv FPIR,ok,180 linhas; acima de alvo + 1/n
 C4,E3_20261129/acuracia_int8_lfw_D25.csv τ×N,ok,grupos com τ não crescente em N: 0
 C4,E3pi_20261129/acuracia.csv FPIR,ok,360 linhas; acima de alvo + 1/n: 0
 C4,E3pi_20261129/acuracia.csv τ×N,ok,grupos com τ não crescente em N: 0
+C4,E3pi_20261129/acuracia_int8_lfw_D25.csv FPIR,ok,180 linhas; acima de alvo + 1/n: 0
+C4,E3pi_20261129/acuracia_int8_lfw_D25.csv τ×N,ok,grupos com τ não crescente em N: 0
 C5,I5_pi_celeba_20261129.json,ok,INT8 sem operador inteiro: nenhum
 C6,edgeface_xs_ort_fp32,ok,"cos médio 1.0, mín 0.9999999 (I6: mín ≥ 0,9999)"
 C6,edgeface_xs_ort_int8,FALHOU,"cos médio 0.9725032, mín 0.7321075 (D34: média ≥ 0,999)"

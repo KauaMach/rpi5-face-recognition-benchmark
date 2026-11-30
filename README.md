@@ -70,7 +70,7 @@ O `--no-deps` instala exatamente os pacotes travados nos arquivos `requirements-
 
 **3. Dados e modelos** (fora do repositório). Baixe CelebA, LFW e ChokePoint conforme `data/README.md` e os modelos conforme `configs/modelos.yaml`. Cada modelo tem o SHA-256 conferido a cada carga. Os INT8 são gerados por `scripts/quantize_ort.py` e `scripts/quantize_ncnn.sh`.
 
-**4. Enviar o código ao Pi e medir.** O `scripts/sync_pi.sh` exige a árvore Git limpa e grava o commit em `GIT_COMMIT`. Depois, no Pi, dentro da pasta sincronizada, rode uma fila (nada mais deve rodar no Pi durante a medição):
+**4. Enviar o código ao Pi e medir.** O `scripts/sync_pi.sh` exige a árvore Git limpa, grava o commit em `GIT_COMMIT` e envia ao Pi só os arquivos versionados necessários à medição. Depois, no Pi, dentro da pasta sincronizada, rode uma fila (nada mais deve rodar no Pi durante a medição):
 
 ```bash
 scripts/sync_pi.sh
