@@ -39,7 +39,7 @@ scripts/         medições no Pi (filas e orquestração), preparação de dado
                  checagens (I1…I11) e utilitários de acesso ao Pi
 configs/         um YAML por experimento, SHA-256 dos modelos e splits (só IDs e nomes de arquivo)
 data/            índices e somas de verificação das bases; sem dados (ver data/README.md)
-analysis/        geração das tabelas e figuras e verificação dos resultados a partir dos CSV
+analysis/        geração das tabelas e figuras (em cor; versão em preto e branco em figures_cinza/) e verificação dos resultados a partir dos CSV
 results/         CSV brutos, manifestos de cada execução e relatórios de teste
 tests/           testes unitários e de integração
 docs/            protocolo, ambiente, limitações, veredito das hipóteses e guia de reprodução
@@ -85,7 +85,8 @@ As outras filas (`scripts/fila3_pi.sh`, `fila3b`, `fila4a`, `fila4b`, `fila6`) f
 
 ```bash
 python analysis/gerar_tudo.py --e1 results/E1_<data> --e3 results/E3pi_<data> ...
-python analysis/figures.py --tabelas analysis/tables --e3 results/E3pi_<data>
+python analysis/figures.py --tabelas analysis/tables --e3 results/E3pi_<data>             # figuras em cor -> analysis/figures/
+python analysis/figures.py --tabelas analysis/tables --e3 results/E3pi_<data> --estilo cinza   # versão em preto e branco -> analysis/figures_cinza/
 python analysis/verificar_resultados.py --data <data>
 ```
 

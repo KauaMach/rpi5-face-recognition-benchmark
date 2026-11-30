@@ -120,7 +120,8 @@ python scripts/h5.py preparar|acuracia|analisar ...
 ```bash
 python analysis/gerar_tudo.py --e1 results/E1_<data> results/E1o1ncnn_<data> --e2 results/E2_LFW_<data> --e3 results/E3pi_<data> \
     --e3-sens results/E3_<data>/acuracia_int8_lfw_D25.csv --e2det results/E2det_<data>.csv results/E2det_o1ncnn_<data>.csv --o1 results/O1_deteccao_<data>.csv
-python analysis/figures.py --tabelas analysis/tables --e3 results/E3pi_<data>
+python analysis/figures.py --tabelas analysis/tables --e3 results/E3pi_<data>             # figuras em cor -> analysis/figures/
+python analysis/figures.py --tabelas analysis/tables --e3 results/E3pi_<data> --estilo cinza   # versão em preto e branco -> analysis/figures_cinza/
 python analysis/video.py results/E4_<data> results/E5a_<data> results/E5_<data>
 python analysis/verificar_resultados.py --data <data>
 ```

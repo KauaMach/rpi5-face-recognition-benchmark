@@ -51,6 +51,9 @@ GIT_COMMIT
 !analysis/figures/*.png
 !analysis/figures/*.pdf
 !analysis/figures/*.svg
+!analysis/figures_cinza/*.png
+!analysis/figures_cinza/*.pdf
+!analysis/figures_cinza/*.svg
 
 # Credenciais
 .env
